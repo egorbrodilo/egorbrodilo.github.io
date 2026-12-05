@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Барбершоп «Роял» в Щёлкове - стрижки, борода, бритьё</title>
+<meta name="description" content="Барбершоп «Роял» в Щёлкове, Советская ул., 52. Мужские и детские стрижки, борода, королевское бритьё. Рейтинг 5,0 в 2ГИС. Запись онлайн и по телефону.">
+<meta property="og:title" content="Барбершоп «Роял», Щёлково">
+<meta property="og:description" content="Стрижки, борода и королевское бритьё на Советской, 52. Рейтинг 5,0 в 2ГИС.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://egorbrodilo.github.io/demo/royal-barber/img/interior.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a211c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='36' text-anchor='middle' fill='%23c9a46a'%3EР%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2a211c; --bg2:#342a24; --stone:#ece5da; --stone2:#d9cfc1;
+  --brass:#c9a46a; --ink:#1f1915; --muted:#b9ab98;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--stone);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;transition:transform .2s,background .2s}
+.btn-brass{background:var(--brass);color:var(--ink)}
+.btn-brass:hover{background:#d8b47c}
+.btn-line{border:2px solid rgba(236,229,218,.5);color:var(--stone)}
+.btn-line:hover{border-color:var(--stone)}
+.btn:active{transform:scale(.98)}
+
+/* top */
+.top{position:absolute;inset:0 0 auto 0;z-index:5}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:84px}
+.logo{font-weight:800;font-size:24px;letter-spacing:.02em;text-decoration:none}
+.logo span{color:var(--brass)}
+.top-tel{font-weight:700;text-decoration:none;font-size:17px}
+
+/* hero */
+.hero{position:relative;min-height:clamp(640px,100svh,900px);display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:120px 48px 64px max(24px,calc((100vw - 1200px)/2 + 24px));position:relative;z-index:2}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(42,33,28,0) 35%)}
+.place{display:inline-flex;gap:10px;align-items:center;color:var(--muted);font-weight:700;font-size:16px;margin-bottom:22px}
+.place b{color:var(--brass)}
+h1{font-size:clamp(46px,7vw,104px);line-height:.95;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--brass)}
+.lead{font-size:clamp(19px,1.6vw,22px);max-width:30ch;margin:26px 0 36px;color:#ddd3c5}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.rating{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+.rating div{font-size:15px;color:var(--muted);line-height:1.3}
+.rating strong{display:block;font-size:34px;color:var(--stone);font-weight:800}
+
+/* quote band */
+.band{background:var(--stone);color:var(--ink);padding:88px 0}
+.band blockquote{font-size:clamp(28px,4.2vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.01em;max-width:18ch}
+.band cite{display:block;margin-top:22px;font-style:normal;font-weight:700;font-size:17px;color:#6f6252}
+
+/* prices board */
+.prices{padding:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1;font-weight:800;letter-spacing:-.015em}
+.sec-head p{color:var(--muted);max-width:36ch}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.row{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid rgba(201,164,106,.22)}
+.row .n{font-weight:600}
+.row .dots{flex:1;border-bottom:2px dotted rgba(236,229,218,.18);transform:translateY(-5px)}
+.row .p{font-weight:800;color:var(--brass);white-space:nowrap}
+.row.hit .n::after{content:"любимое";margin-left:10px;font-size:12px;font-weight:800;color:var(--ink);background:var(--brass);padding:2px 8px;border-radius:99px;vertical-align:3px}
+.note{margin-top:28px;font-size:15px;color:var(--muted)}
+
+/* masters */
+.masters{background:var(--bg2);padding:110px 0}
+.m-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.m-photo{border-radius:28px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.m-photo img{width:100%;height:100%;object-fit:cover}
+.names{display:flex;gap:14px;margin:30px 0 22px;flex-wrap:wrap}
+.names span{font-size:clamp(30px,3.6vw,46px);font-weight:800;padding:8px 26px;border:2px solid var(--brass);border-radius:999px}
+.m-grid p{color:#ddd3c5;max-width:44ch}
+.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.perks li{list-style:none;background:rgba(236,229,218,.06);border-radius:16px;padding:16px 18px;font-weight:700;font-size:16px}
+
+/* reviews */
+.reviews{padding:110px 0}
+.r-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.r{background:var(--stone);color:var(--ink);border-radius:24px;padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:230px}
+.r:nth-child(2){background:var(--brass)}
+.r p{font-size:19px;font-weight:600;line-height:1.45}
+.r b{font-size:15px;font-weight:800}
+.r small{display:block;font-weight:600;color:#6f6252}
+.r:nth-child(2) small{color:#4a3a22}
+.r-link{margin-top:30px;display:inline-block;font-weight:700;color:var(--brass)}
+
+/* contacts */
+.contacts{background:var(--stone);color:var(--ink);padding:100px 0}
+.c-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:stretch}
+.c-info dl{display:grid;gap:22px;margin:34px 0}
+.c-info dt{font-size:14px;font-weight:800;color:#7a6b58}
+.c-info dd{font-size:21px;font-weight:700}
+.c-info dd a{text-decoration-thickness:2px;text-underline-offset:4px}
+.contacts .btn-line{border-color:rgba(31,25,21,.4);color:var(--ink)}
+.map{position:relative;border-radius:24px;overflow:hidden;min-height:380px;background:var(--stone2)}
+.map::before{content:"Щёлково, Советская ул., 52";position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#7a6b58}
+.map iframe{position:relative}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+footer{padding:40px 0 110px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* sticky call on phone */
+.sticky{display:none}
+
+@media (max-width:900px){
+  body{font-size:17px}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-photo{position:absolute;inset:0}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(42,33,28,.55) 0%,rgba(42,33,28,.82) 55%,var(--bg) 100%)}
+  .hero-text{padding:130px 22px 56px;min-height:clamp(560px,88svh,760px);justify-content:flex-end}
+  .board{grid-template-columns:1fr}
+  .m-grid,.c-grid{grid-template-columns:1fr}
+  .r-grid{grid-template-columns:1fr}
+  .perks{grid-template-columns:1fr}
+  .prices,.masters,.reviews{padding:76px 0}
+  .band{padding:64px 0}
+  .contacts{padding:72px 0}
+  .top-tel{display:none}
+  .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;gap:8px}
+  .sticky .btn{flex:1;min-height:52px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+  .sticky .btn-line{background:var(--bg);}
+}
+@media (max-width:420px){ .wrap{padding:0 18px} .rating{gap:20px} .row .n{font-size:16px} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">РОЯЛ<span>.</span></a>
+    <a class="top-tel" href="tel:+79257931151">+7 925 793-11-51</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-text">
+    <div class="place"><b>Щёлково</b> Советская ул., 52, 1 этаж</div>
+    <h1>Барбершоп <em>«Роял»</em></h1>
+    <p class="lead">Стрижки, борода и королевское бритьё. К нашим мастерам ходят годами.</p>
+    <div class="cta">
+      <a class="btn btn-brass" href="https://n933270.yclients.ru/" target="_blank" rel="noopener">Записаться онлайн</a>
+      <a class="btn btn-line" href="tel:+79257931151">Позвонить</a>
+    </div>
+    <div class="rating">
+      <div><strong>5,0</strong>рейтинг в 2ГИС</div>
+      <div><strong>38</strong>отзывов гостей</div>
+      <div><strong>30</strong>мест парковки</div>
+    </div>
+  </div>
+  <div class="hero-photo"><img src="img/hero.jpg" alt="Мастер подравнивает мужскую стрижку ножницами и расчёской" fetchpriority="high"></div>
+</section>
+
+<section class="band" aria-label="Отзыв гостя">
+  <div class="wrap">
+    <blockquote>«Стригусь у Нарека 10 лет, хожу только к нему»</blockquote>
+    <cite>Давид Мартиросян, отзыв в 2ГИС</cite>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Услуги и цены</h2>
+      <p>Цены из прайса барбершопа в 2ГИС. Точную стоимость подскажет мастер.</p>
+    </div>
+    <div class="board">
+      <div>
+        <div class="row hit"><span class="n">Мужская стрижка</span><span class="dots"></span><span class="p">1 700 ₽</span></div>
+        <div class="row"><span class="n">Мужская стрижка ножницами</span><span class="dots"></span><span class="p">1 900 ₽</span></div>
+        <div class="row"><span class="n">Стрижка машинкой</span><span class="dots"></span><span class="p">900 / 1 200 ₽</span></div>
+        <div class="row"><span class="n">Стрижка детская до 12 лет</span><span class="dots"></span><span class="p">1 700 ₽</span></div>
+        <div class="row"><span class="n">Мужская + детская стрижка</span><span class="dots"></span><span class="p">3 200 ₽</span></div>
+        <div class="row"><span class="n">Друг + Друг</span><span class="dots"></span><span class="p">3 200 ₽</span></div>
+        <div class="row"><span class="n">Укладка</span><span class="dots"></span><span class="p">500 ₽</span></div>
+        <div class="row"><span class="n">Пробор и окантовка</span><span class="dots"></span><span class="p">500 ₽</span></div>
+        <div class="row"><span class="n">Хаир тату на волосах</span><span class="dots"></span><span class="p">600-1 000 ₽</span></div>
+        <div class="row"><span class="n">Тонировка головы</span><span class="dots"></span><span class="p">1 500 ₽</span></div>
+      </div>
+      <div>
+        <div class="row hit"><span class="n">Королевское бритьё</span><span class="dots"></span><span class="p">1 500 ₽</span></div>
+        <div class="row"><span class="n">Стрижка бороды и усов</span><span class="dots"></span><span class="p">1 100 ₽</span></div>
+        <div class="row"><span class="n">Моделирование бороды</span><span class="dots"></span><span class="p">1 300 ₽</span></div>
+        <div class="row"><span class="n">Тонировка бороды</span><span class="dots"></span><span class="p">1 000 ₽</span></div>
+        <div class="row"><span class="n">Оформление бровей</span><span class="dots"></span><span class="p">600 ₽</span></div>
+        <div class="row"><span class="n">Удаление волос воском</span><span class="dots"></span><span class="p">300 ₽</span></div>
+        <div class="row"><span class="n">Чёрная маска (black mask)</span><span class="dots"></span><span class="p">1 300 ₽</span></div>
+        <div class="row"><span class="n">Спа-уход за лицом с ультразвуковой чисткой</span><span class="dots"></span><span class="p">1 500 ₽</span></div>
+      </div>
+    </div>
+    <p class="note">Оплата наличными или переводом с карты.</p>
+  </div>
+</section>
+
+<section class="masters" id="masters">
+  <div class="wrap m-grid">
+    <div class="m-photo"><img src="img/interior.jpg" alt="Интерьер барбершопа: кресла, зеркала и тёплый свет" loading="lazy"></div>
+    <div>
+      <h2>Мастера, к которым возвращаются</h2>
+      <div class="names"><span>Нарек</span><span>Мушег</span></div>
+      <p>В отзывах гости чаще всего называют их по именам. Одни ходят несколько лет, другие возвращаются даже после переезда в другой город.</p>
+      <ul class="perks">
+        <li>Кофе и напитки, пока ждёте</li>
+        <li>Удобная парковка рядом</li>
+        <li>Wi-Fi для гостей</li>
+        <li>Можно прийти с собакой</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Что пишут гости</h2>
+      <p>Рейтинг 5,0 по 39 оценкам в 2ГИС. Цитаты без правок.</p>
+    </div>
+    <div class="r-grid">
+      <article class="r">
+        <p>«Хорошое место,хожу уже 4 года к мастеру Мушегу,всегда все супер.парковка очень удобная!»</p>
+        <b>Добрый Вечер<small>2ГИС</small></b>
+      </article>
+      <article class="r">
+        <p>«Рекомендую этот салон, ребята внимательны к каждому посетителю, очень приятная атмосфера»</p>
+        <b>Катерина Саломыкова<small>2ГИС</small></b>
+      </article>
+      <article class="r">
+        <p>«Отличный барбершоп. Прихожу уже ни один год, всегда очень доволен.»</p>
+        <b>Илья Ишенин<small>2ГИС</small></b>
+      </article>
+    </div>
+    <a class="r-link" href="https://2gis.ru/shchelkovo/firm/70000001027428105/tab/reviews" target="_blank" rel="noopener">Читать все отзывы в 2ГИС</a>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="wrap c-grid">
+    <div class="c-info">
+      <h2>Как нас найти</h2>
+      <dl>
+        <div><dt>Адрес</dt><dd>Щёлково, Советская ул., 52,<br>БЦ «Советская 52», 1 этаж</dd></div>
+        <div><dt>Телефон</dt><dd><a href="tel:+79257931151">+7 925 793-11-51</a></dd></div>
+        <div><dt>Часы работы</dt><dd>Открываемся в 10:00. График по дням уточняйте по телефону</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn btn-brass" href="https://n933270.yclients.ru/" target="_blank" rel="noopener">Записаться онлайн</a>
+        <a class="btn btn-line" href="https://vk.com/barber_narek" target="_blank" rel="noopener">Написать во ВКонтакте</a>
+      </div>
+      <p style="margin-top:22px"><a href="https://yandex.ru/maps/?text=Щёлково,%20Советская%20улица,%2052" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></p>
+    </div>
+    <div class="map">
+      <iframe title="Карта: Щёлково, Советская улица, 52" loading="lazy" src="https://yandex.ru/map-widget/v1/?text=Щёлково,%20Советская%20улица,%2052&z=16"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Барбершоп «Роял», Щёлково</span>
+    <span>Демо-версия сайта для барбершопа «Роял». Подготовил Егор Бродило. Фото: Unsplash.</span>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="btn btn-brass" href="tel:+79257931151">Позвонить</a>
+  <a class="btn btn-line" href="https://n933270.yclients.ru/" target="_blank" rel="noopener">Записаться</a>
+</div>
+</body>
+</html>
