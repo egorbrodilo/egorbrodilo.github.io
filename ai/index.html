@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114864692', 'ym');
+    ym(114864692, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114864692" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-автоматизация и разработка. Егор Бродило</title>
+<meta name="description" content="Пять кейсов: система ботов для поиска заказов на 10 площадках, ИИ-автоответчики в чатах, 3D-конфигуратор руля на Blender, сайты и финансовая аналитика для селлеров.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ИИ-автоматизация и разработка: 5 кейсов">
+<meta property="og:description" content="Боты 24/7, ИИ-автоответчики, 3D-конфигуратор, сайты и аналитика. Что уже работает и как устроено.">
+<meta property="og:image" content="https://egorbrodilo.github.io/ai/img/og.jpg">
+<meta property="og:url" content="https://egorbrodilo.github.io/ai/">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233E6BFF'/%3E%3Crect x='8' y='8' width='16' height='16' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3Crect x='20' y='20' width='6' height='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../cases/case.css">
+<style>
+:root{--site:#1E1B19;--acc:#5A82FF;--acc-text:#2B52F0}
+:root[data-theme="dark"]{--acc-text:#9DB4FF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--acc-text:#9DB4FF}}
+
+/* первый экран: живой пульт */
+.intro h1{font-size:clamp(30px,3.9vw,54px);overflow-wrap:anywhere;hyphens:manual}
+.intro h1 span{font-size:.44em}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
+.nums div{padding:18px 18px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.nums b{display:block;font-family:"Unbounded";font-weight:700;font-size:clamp(26px,3vw,38px);line-height:1;color:var(--blue)}
+.nums span{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin-top:8px}
+@media (max-width:760px){.nums{grid-template-columns:1fr 1fr}}
+
+.console{border-radius:28px;background:radial-gradient(600px 300px at 80% 0%,rgba(90,130,255,.22),transparent 70%),linear-gradient(160deg,#2A2622,#1A1715);color:#EDE6DD;padding:22px;box-shadow:0 40px 90px -40px rgba(20,16,12,.8);border:1px solid rgba(255,255,255,.06)}
+.console .top{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:#B9AEA2;margin-bottom:14px}
+.console .top b{font-family:"Unbounded";font-weight:600;color:#fff;font-size:14px}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:9px;height:9px;border-radius:50%;background:#43D97A;box-shadow:0 0 0 0 rgba(67,217,122,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(67,217,122,.55)}70%{box-shadow:0 0 0 10px rgba(67,217,122,0)}100%{box-shadow:0 0 0 0 rgba(67,217,122,0)}}
+.grid10{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pf{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);font-size:14.5px;font-weight:500;transition:background .4s}
+.pf i{width:8px;height:8px;border-radius:50%;background:#43D97A;flex:none}
+.pf small{margin-left:auto;color:#9C9187;font-size:12.5px;font-weight:400;white-space:nowrap}
+.pf.hit{background:rgba(90,130,255,.28)}
+.log{margin-top:14px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px;font-size:14px;min-height:86px}
+.log p{margin:0 0 6px;display:flex;gap:10px;color:#D8CFC4;animation:in .5s ease both}
+.log p span{color:#8F857B;flex:none;font-variant-numeric:tabular-nums}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:560px){.pf small{display:none}.pf{font-size:14px;padding:10px}.console{padding:16px}.intro h1 span{font-size:max(.44em,17px)}.wheel .trio{grid-template-columns:1fr 1fr}.wheel .trio figure:last-child{display:none}}
+.console .cap{font-size:12.5px;color:#8F857B;margin-top:8px}
+
+/* кейсы */
+.case{padding:110px 0 0}
+.case-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.case-head .k{font-family:"Unbounded";font-weight:700;font-size:15px;color:#fff;background:var(--blue);border-radius:10px;padding:6px 11px;line-height:1}
+.case-head .t{color:var(--muted);font-size:15px;font-weight:500}
+.case h2{font-size:clamp(28px,3.6vw,48px);font-weight:700;max-width:18em}
+.case .lead{color:var(--muted);font-size:clamp(17px,1.4vw,19px);max-width:40em;margin:18px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:44px;align-items:start}
+@media (max-width:900px){.two{grid-template-columns:1fr;gap:28px}.case{padding-top:80px}}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{padding:15px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.list b{display:block;font-size:16.5px;margin-bottom:3px}
+.list span{color:var(--muted);font-size:15px;line-height:1.5;display:block}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stack span{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+/* схема конвейера */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:40px;counter-reset:f}
+.flow div{position:relative;padding:18px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.flow div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-family:"Unbounded";font-size:13px;font-weight:600;margin-bottom:12px}
+.flow b{display:block;font-size:16px;margin-bottom:4px}
+.flow span{color:var(--muted);font-size:14.5px;line-height:1.45;display:block}
+@media (max-width:960px){.flow{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.flow{grid-template-columns:1fr}}
+
+/* переписка: было и стало */
+.chat{border-radius:24px;background:var(--card);border:1px solid var(--line);padding:20px;box-shadow:var(--shadow)}
+.chat .who{font-size:13px;color:var(--muted);margin:0 0 6px}
+.bub{padding:12px 16px;border-radius:18px;font-size:15.5px;line-height:1.5;margin-bottom:14px;max-width:92%}
+.bub.in{background:color-mix(in srgb,var(--muted) 12%,transparent);border-bottom-left-radius:6px}
+.bub.bad{background:color-mix(in srgb,#E5484D 10%,transparent);border:1px dashed color-mix(in srgb,#E5484D 55%,transparent);margin-left:auto;border-bottom-right-radius:6px;color:var(--muted)}
+.bub.good{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.lbl{display:block;font-size:12.5px;font-weight:600;margin-bottom:4px}
+.bub.bad .lbl{color:#E5484D}
+.bub.good .lbl{color:#C9D5FF}
+.chat .note2{font-size:13px;color:var(--muted);margin:4px 0 0}
+
+/* руль */
+.wheel{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);align-items:start;gap:14px;margin-top:44px}
+.wheel figure{margin:0}
+.wheel img{border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow);width:100%}
+.wheel .side{display:grid;gap:14px;grid-template-rows:auto auto}
+.wheel .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.wheel figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.ph390{max-width:260px;margin:0 auto}
+.ph390 img{border-radius:28px;border:7px solid #1A1715}
+@media (max-width:900px){.wheel{grid-template-columns:1fr}}
+
+/* сайты и аналитика */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.tile{display:block;text-decoration:none;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tile img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.tile div{padding:14px 16px 16px}
+.tile b{display:block;font-size:16.5px}
+.tile span{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:3px}
+@media (max-width:1000px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.tiles{grid-template-columns:1fr}}
+.honest{margin-top:22px;padding:14px 18px;border-radius:14px;background:color-mix(in srgb,var(--blue) 9%,transparent);font-size:15.5px;font-weight:500}
+
+@media (prefers-reduced-motion: reduce){.live i{animation:none}.log p{animation:none}.tile{transition:none}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Егор Бродило, на главную портфолио"><svg viewBox='0 0 34 34' aria-hidden='true'><rect width='34' height='34' rx='10' fill='var(--blue)'/><rect x='9' y='9' width='16' height='16' fill='none' stroke='#fff' stroke-width='2.6'/><rect x='21.5' y='21.5' width='6' height='6' fill='#fff'/></svg><span><b>Егор Бродило</b><small>Аналитика, сайты, ИИ</small></span></a>
+    <a class="back" href="../#works">Все работы</a>
+    <button class="theme" id="theme" type="button" aria-label="Сменить тему">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn btn-main" href="#talk">Обсудить задачу</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <div class="crumbs"><a href="../">Портфолио</a> / ИИ-автоматизация и разработка</div>
+      <div class="intro-grid">
+        <div>
+          <span class="tag">Свои проекты и обезличенные заказы</span>
+          <h1>ИИ-автоматизация и разработка<span>Боты, которые работают круглые сутки, ИИ-ответы в чатах, 3D-конфигуратор, сайты и аналитика</span></h1>
+          <p class="lede">Пять кейсов о том, что уже сделано и работает. Цифры ниже взяты из самой системы, а не придуманы для красоты.</p>
+          <div class="actions"><a class="btn btn-main" href="#talk">Обсудить автоматизацию</a><a class="btn btn-ghost" href="#c1">Смотреть кейсы</a></div>
+        </div>
+        <div class="console" aria-label="Упрощённая схема работы ботов">
+          <div class="top"><b>Пульт помощников</b><span class="live"><i></i>работает 24/7</span></div>
+          <div class="grid10" id="pf">
+            <div class="pf"><i></i>Kwork<small>отклики</small></div>
+            <div class="pf"><i></i>FL.ru<small>отклики, чаты</small></div>
+            <div class="pf"><i></i>Яндекс Исполнители<small>отклики</small></div>
+            <div class="pf"><i></i>Студворк<small>ставки</small></div>
+            <div class="pf"><i></i>Заочник<small>заказы</small></div>
+            <div class="pf"><i></i>Work5<small>заказы</small></div>
+            <div class="pf"><i></i>Автор24<small>ставки</small></div>
+            <div class="pf"><i></i>eTXT<small>заказы</small></div>
+            <div class="pf"><i></i>hh.ru<small>вакансии, чаты</small></div>
+            <div class="pf"><i></i>Telegram<small>каналы, личка</small></div>
+          </div>
+          <div class="log" id="log" aria-live="off"></div>
+          <div class="cap">Упрощённая анимация: события показаны для примера, без данных клиентов.</div>
+        </div>
+      </div>
+      <div class="nums">
+        <div><b>10</b><span>площадок с заказами под наблюдением</span></div>
+        <div><b>29</b><span>фоновых служб на Mac, работают круглосуточно</span></div>
+        <div><b>64</b><span>скрипта на Python, около 30 000 строк кода</span></div>
+        <div><b>120+</b><span>записей в журнале улучшений с 25 ноября 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="case" id="c1">
+    <div class="wrap">
+      <div class="case-head"><span class="k">1</span><span class="t">Свой проект · работает с ноября 2026</span></div>
+      <h2 class="rv">Система ботов: ищет заказы и отвечает на 10 площадках</h2>
+      <p class="lead rv">Фриланс выигрывает тот, кто ответил первым и по делу. Вручную следить за десятью площадками невозможно, поэтому собрал систему помощников на Python и Claude: они сами находят подходящие заказы, отсеивают мусор, пишут отклик под конкретную задачу и докладывают мне только то, где нужно моё решение.</p>
+      <div class="flow">
+        <div class="rv"><b>Находит</b><span>Сканер ленты FL.ru проверяет новые заказы раз в 2 минуты, Telegram-каналы читаются без браузера раз в 150 секунд.</span></div>
+        <div class="rv"><b>Отсеивает</b><span>Фильтры схем и мошенников, запрещённых тем, работы «без опыта с доходом от 100 000». Деньги через «сервис» и просьбы ввести карту сразу в брак.</span></div>
+        <div class="rv"><b>Пишет</b><span>Отклик под задачу: суть одной фразой, без пересказа заказа и без шаблона с подстановкой имени.</span></div>
+        <div class="rv"><b>Следит</b><span>Каждое обещание клиенту попадает в журнал, напоминание приходит за 1,5 часа до срока.</span></div>
+        <div class="rv"><b>Докладывает</b><span>Утренняя сводка, «облачко» на экране для срочного, торг и оплату решаю сам.</span></div>
+      </div>
+      <div class="two">
+        <ul class="list rv">
+          <li><b>Реакция за минуты</b><span>Быстрый сканер будит отправку вне графика: на новый заказ FL.ru бот отвечает за минуты, раньше уходило около 25 минут.</span></li>
+          <li><b>Один браузер на всех</b><span>Боты работают через Safari по очереди: общая блокировка не даёт двум скриптам схватить одно окно, окна закрываются за собой.</span></li>
+          <li><b>Отбор Telegram-каналов</b><span>На первом прогоне 40 каналов дали 266 постов за 48 часов: 42 подходящих заказа, 20 схем отсеяно автоматически.</span></li>
+          <li><b>Система учится</b><span>Каждая правка записывается в журнал улучшений с эффектом. Ошибка бота превращается в правило для всех ботов сразу.</span></li>
+        </ul>
+        <div class="rv">
+          <p class="lead" style="margin-top:0">Что это значит для вашего бизнеса: такой же конвейер собираю под ваши заявки. Сайт, Авито, маркетплейс или Telegram: бот найдёт обращение, ответит по вашим правилам и передаст менеджеру только горячих клиентов.</p>
+          <div class="stack"><span>Python</span><span>Claude</span><span>AppleScript и JavaScript в Safari</span><span>launchd</span><span>macOS Accessibility</span><span>JSON-журналы</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="case" id="c2">
+    <div class="wrap">
+      <div class="case-head"><span class="k">2</span><span class="t">Свой проект · WhatsApp, Telegram, Kwork, FL.ru</span></div>
+      <h2 class="rv">ИИ-автоответчики, которые пишут как человек</h2>
+      <p class="lead rv">Главная беда ИИ-ответов: их сразу видно. Бот пересказывает вопрос, обещает «в течение часа» и сыплет канцеляритом. Я собрал общие правила живого языка и подключил их ко всем ботам: если правило поменялось, оно сразу действует везде.</p>
+      <div class="two">
+        <div class="chat rv" aria-label="Пример: ответ бота до и после правил">
+          <p class="who">Клиент</p>
+          <div class="bub in">Добрый день. Сможете сделать таблицу учёта продаж? И сколько по времени?</div>
+          <div class="bub bad"><span class="lbl">Типичный ИИ-ответ</span>Здравствуйте! Благодарю за обращение. Вы хотите таблицу учёта продаж и интересуетесь сроками. Я с радостью помогу и пришлю всё в течение часа!</div>
+          <div class="bub good"><span class="lbl">После правил</span>Да, сделаю. Чтобы назвать срок точно, уточню две вещи: где сейчас ведёте продажи и сколько товаров в ассортименте?</div>
+          <p class="note2">Пример составлен для иллюстрации правил, это не переписка с реальным клиентом.</p>
+        </div>
+        <ul class="list rv">
+          <li><b>Не пересказывать</b><span>Сразу к делу: «Понял», «Хорошо» или нужный вопрос. Никаких «Вы хотите…».</span></li>
+          <li><b>Не обещать время за человека</b><span>Бот не пишет «сегодня» и «в течение часа» про то, что зависит не от него. Если обещание всё же дано, оно попадает в журнал и мне приходит напоминание.</span></li>
+          <li><b>Не здороваться посреди диалога</b><span>И без длинных тире, штампов и повторов: всё, по чему узнают текст нейросети.</span></li>
+          <li><b>Простое сам, сложное человеку</b><span>Вопросы о сроках, формате и примерах бот закрывает сам. Торг, оплата, созвон и спор уходят мне.</span></li>
+          <li><b>Проверка перед отправкой</b><span>Бот смотрит историю чата: если я уже пишу этому клиенту, он молчит и не дублирует сообщение.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="case" id="c3">
+    <div class="wrap">
+      <div class="case-head"><span class="k">3</span><span class="t">Заказ · тюнинг-магазин · бренд клиента скрыт</span></div>
+      <h2 class="rv">3D-конфигуратор руля: собери свой и сразу увидь</h2>
+      <p class="lead rv">Тюнинг-магазин делает рули на заказ: карбон, кожа, алькантара, строчка, метка. Покупателю трудно представить результат по словам, поэтому модель руля собрана в Blender, каждое сочетание материалов отрендерено фотореалистично в Cycles, а на сайте покупатель переключает обод, хваты, строчку и спицы и видит готовый руль.</p>
+      <div class="wheel">
+        <figure class="rv"><img src="img/configurator.jpg" width="1200" height="833" alt="Конфигуратор руля на сайте: слева рендер руля из кованого карбона с алькантарой, справа выбор материалов и итог заказа" loading="lazy"><figcaption>Сайт: выбор материалов слева направо, итог заказа собирается сам</figcaption></figure>
+        <div class="side">
+          <figure class="rv ph390"><img src="img/configurator-phone.jpg" width="390" height="844" alt="Конфигуратор руля на телефоне шириной 390 пикселей" loading="lazy"><figcaption style="text-align:center">Телефон 390 px</figcaption></figure>
+        </div>
+      </div>
+      <div class="wheel" style="grid-template-columns:1fr;margin-top:14px">
+        <div class="trio">
+          <figure class="rv"><img src="img/wheel-carbon.jpg" width="900" height="900" alt="Рендер руля: плетёный карбон и кожа, красная строчка" loading="lazy"><figcaption>Плетёный карбон и кожа</figcaption></figure>
+          <figure class="rv"><img src="img/wheel-gold.jpg" width="900" height="900" alt="Рендер руля: кованый карбон с золотыми хлопьями и алькантара" loading="lazy"><figcaption>Кованый карбон, хлопья золото</figcaption></figure>
+          <figure class="rv"><img src="img/wheel-silver.jpg" width="900" height="900" alt="Рендер руля: кованый карбон с серебряными хлопьями" loading="lazy"><figcaption>Кованый карбон, хлопья серебро</figcaption></figure>
+        </div>
+      </div>
+      <div class="two">
+        <ul class="list rv">
+          <li><b>Слои вместо тысяч картинок</b><span>Обод, хваты, строчка и спицы рендерятся отдельными слоями и складываются на сайте, поэтому сочетаний много, а файлов мало.</span></li>
+          <li><b>Проверка сочетаний</b><span>Отдельный прогон сверяет слои между собой, чтобы стыки и тени совпадали в любом варианте.</span></li>
+        </ul>
+        <div class="rv">
+          <ul class="list">
+            <li><b>Заявка с готовым ТЗ</b><span>Покупатель указывает машину и год, а мастер получает список материалов по каждой зоне руля.</span></li>
+          </ul>
+          <div class="stack"><span>Blender</span><span>Cycles</span><span>Python</span><span>HTML, CSS, JavaScript</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="case" id="c4">
+    <div class="wrap">
+      <div class="case-head"><span class="k">4</span><span class="t">Демо-сайты с вымышленными брендами</span></div>
+      <h2 class="rv">Сайты и лендинги: от идеи до живой страницы</h2>
+      <p class="lead rv">Пишу сайты кодом без конструктора: быстрые, адаптивные, с одной сильной идеей на каждый проект. Каждый открывается вживую.</p>
+      <div class="tiles">
+        <a class="tile rv" href="../nocturne/"><img src="../img/nocturne-full.jpg" alt="Сайт парфюмерного дома «Ноктюрн»" loading="lazy"><div><b>«Ноктюрн»</b><span>Парфюмерный дом, подбор аромата</span></div></a>
+        <a class="tile rv" href="../forma/"><img src="../img/forma-full.jpg" alt="Сайт бюро интерьеров «Форма»" loading="lazy"><div><b>«Форма»</b><span>Бюро интерьеров, калькулятор</span></div></a>
+        <a class="tile rv" href="../ugli/"><img src="../img/ugli-full.jpg" alt="Сайт стейкхауса «Угли»" loading="lazy"><div><b>«Угли»</b><span>Стейкхаус, меню и бронь</span></div></a>
+        <a class="tile rv" href="../arka/"><img src="../img/arka-full.jpg" alt="Сайт межкомнатных дверей ARKA" loading="lazy"><div><b>ARKA</b><span>Двери, витрина коллекций</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="case" id="c5">
+    <div class="wrap">
+      <div class="case-head"><span class="k">5</span><span class="t">Демо на условных данных и обезличенные задачи</span></div>
+      <h2 class="rv">Финансовая аналитика и таблицы для селлеров</h2>
+      <p class="lead rv">Юнит-экономика, ДДС и ОПиУ, план-факт и живые дашборды. Все расчёты формулами, итоги сходятся с контрольными проверками.</p>
+      <div class="tiles">
+        <a class="tile rv" href="../dashboard/"><img src="../img/dashboard.jpg" alt="Живой дашборд продаж на WB и Ozon" loading="lazy"><div><b>Дашборд WB и Ozon</b><span>Фильтры, ABC-анализ, выводы</span></div></a>
+        <a class="tile rv" href="../report/"><img src="../img/w-rep1.jpg" alt="Отчёт по продажам на Wildberries" loading="lazy"><div><b>Отчёт по продажам</b><span>Куда уходит выручка селлера</span></div></a>
+        <a class="tile rv" href="../unit-economics-wb-ozon.xlsx"><img src="../img/w-unit.jpg" alt="Калькулятор юнит-экономики WB и Ozon" loading="lazy"><div><b>Юнит-экономика</b><span>Файл Excel, можно скачать</span></div></a>
+        <a class="tile rv" href="../budget-plan-fact.xlsx"><img src="../img/budget-dash.jpg" alt="Бюджет и план-факт анализ в Excel" loading="lazy"><div><b>Бюджет и план-факт</b><span>БДР, БДДС, кассовый разрыв</span></div></a>
+      </div>
+      <p class="honest rv">Бренды в демо вымышлены, цифры условные. Реальные задачи клиентов показываю только обезличенно.</p>
+    </div>
+  </section>
+
+  <section class="cta" id="talk">
+    <div class="wrap">
+      <h2 class="rv">Есть рутина, которую пора отдать боту?</h2>
+      <p class="rv">Опишите задачу в двух словах: откуда приходят заявки, кто на них отвечает и что раздражает больше всего. Предложу, что можно автоматизировать, и назову срок.</p>
+      <div class="actions rv">
+        <a class="btn btn-main" href="https://t.me/egorbrodilo" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn-ghost" href="mailto:brode0404@mail.ru">Написать на почту</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Егор Бродило · Telegram @egorbrodilo · brode0404@mail.ru</span><span>Демо с вымышленными брендами, заказы клиентов обезличены</span></div></footer>
+
+<script>
+(function(){
+  var b=document.getElementById('theme');
+  b.addEventListener('click',function(){var r=document.documentElement,cur=r.getAttribute('data-theme');if(!cur)cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var n=cur==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -5% 0px'});els.forEach(function(e){io.observe(e)})}
+  /* лента событий пульта */
+  var ev=[[1,'Новый заказ: таблица ДДС. Подходит, пишу отклик'],[0,'Заказ «доход от 100 000 без опыта». Отсеян как схема'],[9,'Новый пост в канале: нужен лендинг. Подходит'],[2,'Вопрос клиента о сроке. Ответил по правилам'],[5,'Назначен заказ. Подтвердил менеджеру'],[8,'Сообщение рекрутера. Черновик ответа готов'],[3,'Ставка сделана по профилю'],[1,'Клиент просит скидку. Передал Егору'],[6,'Новый заказ в рубрике. Проверяю условия']];
+  var log=document.getElementById('log'),pf=document.querySelectorAll('#pf .pf'),i=0;
+  function t(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+  function step(){var e=ev[i%ev.length];i++;
+    [].forEach.call(pf,function(p){p.classList.remove('hit')});pf[e[0]].classList.add('hit');
+    var p=document.createElement('p');p.innerHTML='<span>'+t()+'</span>'+pf[e[0]].firstChild.nextSibling.textContent+': '+e[1];
+    log.insertBefore(p,log.firstChild);while(log.children.length>3)log.removeChild(log.lastChild)}
+  step();step();step();
+  if(!reduce)setInterval(step,2600);
+})();
+</script>
+</body>
+</html>
