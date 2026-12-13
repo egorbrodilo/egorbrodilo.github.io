@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114864692', 'ym');
+    ym(114864692, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114864692" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Финансист для селлеров Wildberries и Ozon: учёт, юнит-экономика, дашборд. Егор Бродило</title>
+<meta name="description" content="Считаю, сколько реально зарабатывает каждый товар на WB и Ozon: ОПиУ и ДДС, юнит-экономика, живой дашборд, автоответы на отзывы через API. Абонемент 10 000-20 000 ₽ в месяц. Бесплатный разбор одного товара.">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Финансист, который автоматизирует: для селлеров WB и Ozon">
+<meta property="og:description" content="Оборот есть, а денег нет? Покажу, сколько зарабатывает каждый товар. ОПиУ и ДДС, юнит-экономика, живой дашборд, автоответы на отзывы.">
+<meta property="og:image" content="https://egorbrodilo.github.io/sellers/og.jpg">
+<meta property="og:url" content="https://egorbrodilo.github.io/sellers/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B52F0'/%3E%3Cpath d='M9 10h14M9 16h10M9 22h6' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5FC; --bg2:#E8EDF9; --card:#FFFFFF; --line:#D9E1F2; --text:#0B1431; --muted:#535E7B;
+  --blue:#2B52F0; --blue-ink:#fff; --soft:color-mix(in srgb,var(--blue) 9%,transparent);
+  --plus:#0B7A53; --minus:#C8324F; --warn:#8A5A00;
+  --shadow:0 30px 60px -34px rgba(20,40,110,.4);
+  --deep:#111C44; --deep-text:#EEF2FF; --deep-muted:#B7C3E8;
+}
+:root[data-theme="dark"]{
+  --bg:#121A2C; --bg2:#172036; --card:#1B2540; --line:rgba(160,182,255,.16); --text:#EDF1FF; --muted:#A3AFCF;
+  --blue:#6F8FFF; --blue-ink:#0B1431; --plus:#45C98F; --minus:#FF7A92; --warn:#F2B451;
+  --shadow:0 30px 60px -30px rgba(0,0,0,.6);
+  --deep:#22305A; --deep-text:#EEF2FF; --deep-muted:#C2CCEC;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121A2C; --bg2:#172036; --card:#1B2540; --line:rgba(160,182,255,.16); --text:#EDF1FF; --muted:#A3AFCF;
+    --blue:#6F8FFF; --blue-ink:#0B1431; --plus:#45C98F; --minus:#FF7A92; --warn:#F2B451;
+    --shadow:0 30px 60px -30px rgba(0,0,0,.6);
+    --deep:#22305A; --deep-text:#EEF2FF; --deep-muted:#C2CCEC;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-x:clip;transition:background .3s,color .3s}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.08}
+h2{font-size:clamp(30px,4vw,50px)}
+.sec{padding:clamp(72px,9vw,120px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:44px}
+.sec-head p{margin:0;color:var(--muted);font-size:18px;max-width:34em}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr}}
+
+/* плашка портфолио + шапка */
+.ribbon{background:var(--deep);color:var(--deep-text);font-size:14.5px}
+.ribbon .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;text-align:center}
+.ribbon a{color:#fff;font-weight:700;text-underline-offset:3px}
+.hdr{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:26px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;min-width:0}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center;flex:none}
+.brand i svg{width:18px;height:18px}
+.brand b{display:block;font-size:15.5px;line-height:1.15}
+.brand small{display:block;font-size:12.5px;color:var(--muted);line-height:1.2}
+.hdr nav{display:flex;gap:24px}
+.hdr nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--muted)}
+.hdr nav a:hover{color:var(--text)}
+.theme{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
+.theme svg{width:19px;height:19px}
+.theme .sun{display:none}
+:root[data-theme="dark"] .theme .sun{display:block}
+:root[data-theme="dark"] .theme .moon{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .theme .sun{display:block}:root:not([data-theme="light"]) .theme .moon{display:none}}
+@media (max-width:980px){.hdr nav{display:none}}
+@media (max-width:560px){.hdr .btn{display:none}.brand small{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:14px;font-weight:700;font-size:16.5px;text-decoration:none;cursor:pointer;border:0;transition:transform .2s,box-shadow .25s,background .2s}
+.btn-main{background:var(--blue);color:var(--blue-ink);box-shadow:0 14px 30px -14px var(--blue)}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--blue)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:15px}
+
+/* первый экран */
+.hero{padding:clamp(48px,7vw,92px) 0 clamp(60px,8vw,100px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(800px 420px at 85% 10%,color-mix(in srgb,var(--blue) 16%,transparent),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.who{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--blue);margin-bottom:22px}
+.who i{width:26px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(38px,5.6vw,74px)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);margin:26px 0 34px;max-width:30em}
+.lede b{color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:480px){.actions .btn{width:100%;padding:0 16px}}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:34px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--blue)}
+
+/* чек */
+.receipt{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px 26px 22px;position:relative}
+.receipt::after{content:"";position:absolute;left:18px;right:18px;bottom:-10px;height:10px;background:radial-gradient(circle at 8px 0,transparent 7px,var(--card) 7.5px) 0 0/16px 10px repeat-x;filter:drop-shadow(0 1px 0 var(--line))}
+.r-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1.5px dashed var(--line)}
+.r-top b{font-size:15px}
+.r-top span{font-size:13px;color:var(--muted);text-align:right;line-height:1.35}
+.r-turn{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 8px;font-weight:700}
+.r-turn strong{white-space:nowrap;font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em}
+.r-rows{list-style:none;margin:0;padding:0}
+.r-rows li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;transition:opacity .5s,transform .5s}
+.r-rows li span{color:var(--muted)}
+.r-rows li b{color:var(--minus);font-weight:700;white-space:nowrap}
+.js .r-rows li{opacity:0;transform:translateX(14px)}
+.js .r-rows li.on{opacity:1;transform:none}
+.r-left{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--soft)}
+.r-left span{font-weight:700;line-height:1.25}
+.r-left span small{display:block;font-weight:500;color:var(--muted);font-size:13.5px}
+.r-left strong{font-size:clamp(28px,3vw,38px);letter-spacing:-.03em;color:var(--blue);white-space:nowrap}
+@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:44px}}
+@media (max-width:420px){.receipt{padding:20px 16px 18px}.r-rows li{font-size:15px}.r-left{flex-wrap:wrap}.r-left strong{width:100%}}
+
+/* калькулятор */
+.calc-sec{background:var(--bg2)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 22px}
+.f label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.f label small{display:block;font-weight:500;color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px;min-height:52px;transition:border-color .2s}
+.inp:focus-within{border-color:var(--blue)}
+.inp input{border:0;background:none;width:100%;min-width:0;font-size:19px;font-weight:700;padding:10px 0;outline:none;-moz-appearance:textfield}
+.inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inp em{font-style:normal;color:var(--muted);font-weight:600;margin-left:8px}
+.f input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--blue);height:22px}
+.f.wide{grid-column:1/-1}
+.calc-note{margin:20px 0 0;font-size:14.5px;color:var(--muted)}
+.out{display:flex;flex-direction:column;gap:22px}
+.big{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.big small{display:block;font-weight:700;color:var(--muted);font-size:15px;margin-bottom:4px}
+.big strong{display:block;font-size:clamp(46px,6vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--plus)}
+.big strong.neg{color:var(--minus)}
+.verdict{margin:0;padding:14px 16px;border-radius:14px;font-weight:600;font-size:16px;background:color-mix(in srgb,var(--plus) 12%,transparent)}
+.verdict.thin{background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.verdict.bad{background:color-mix(in srgb,var(--minus) 13%,transparent)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi small{display:block;font-size:13.5px;color:var(--muted);font-weight:600;line-height:1.3}
+.kpi b{display:block;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;margin-top:6px}
+.split h3{font-size:16px;letter-spacing:0;margin-bottom:10px}
+.bar{display:flex;height:22px;border-radius:8px;overflow:hidden;background:var(--bg)}
+.bar i{display:block;height:100%;transition:flex-grow .35s}
+.legend{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:15px}
+.legend li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:5px 0}
+.legend li span{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.legend li span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.legend li b{white-space:nowrap}
+@media (max-width:960px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.panel{padding:20px 16px}.fields{gap:16px 12px}.kpis{grid-template-columns:1fr 1fr}.kpis .kpi:last-child{grid-column:1/-1}.legend{grid-template-columns:1fr}.inp input{font-size:17px}}
+
+/* пакеты */
+.tiers{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:18px;align-items:stretch}
+.tier{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 26px}
+.tier h3{font-size:22px;letter-spacing:-.015em}
+.tier .for{color:var(--muted);font-size:15.5px;margin:8px 0 18px}
+.tier .pr{font-size:clamp(28px,2.8vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.tier .pr small{display:block;font-size:14.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:4px}
+.tier ul{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:11px;font-size:16px}
+.tier li{position:relative;padding-left:24px}
+.tier li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:7px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+.tier .btn{margin-top:auto}
+.tier.main{background:var(--deep);color:var(--deep-text);border-color:transparent;box-shadow:var(--shadow)}
+.tier.main .for,.tier.main .pr small{color:var(--deep-muted)}
+.tier.main li::before{border-color:#8FA8FF}
+.tier.main .btn-main{background:#fff;color:#111C44;box-shadow:none}
+.tier .tag{align-self:flex-start;font-size:13.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14);margin-bottom:14px}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.terms div{padding:20px 22px;border-radius:18px;background:var(--soft)}
+.terms b{display:block;margin-bottom:4px}
+.terms span{color:var(--muted);font-size:15.5px}
+@media (max-width:980px){.tiers,.terms{grid-template-columns:1fr}}
+
+/* примеры */
+.works{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.w{grid-column:span 2;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.w.lg{grid-column:span 4;grid-row:span 2}
+.w.md{grid-column:span 2;grid-row:span 2}
+.w .pic{display:block;background:var(--bg2);border-bottom:1px solid var(--line);overflow:hidden}
+.w .pic img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;transition:transform .5s}
+.w.md .pic img{aspect-ratio:auto;height:100%}
+.w.lg .pic img{aspect-ratio:16/10}
+.w:hover .pic img{transform:scale(1.025)}
+.w .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.w h3{font-size:20px;letter-spacing:-.015em;line-height:1.2}
+.w p{margin:0;color:var(--muted);font-size:15.5px}
+.w .demo{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.w .go{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:10px}
+.w .go a{font-weight:700;color:var(--blue);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.honest{margin:22px 0 0;color:var(--muted);font-size:15.5px}
+@media (max-width:980px){.works{grid-template-columns:1fr 1fr}.w,.w.md{grid-column:span 1;grid-row:auto}.w.lg{grid-column:1/-1;grid-row:auto}.w.md .pic img{aspect-ratio:16/10;height:auto}}
+@media (max-width:600px){.works{grid-template-columns:1fr}.w,.w.lg,.w.md{grid-column:1/-1}}
+
+/* шаги */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:26px 22px 24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--blue);color:var(--blue-ink);font-weight:800;font-size:18px;margin-bottom:18px}
+.steps b{display:block;font-size:19px;line-height:1.25;margin-bottom:8px}
+.steps span{color:var(--muted);font-size:15.5px}
+.steps .free{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--plus)}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* кто считает + финал */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.about h2{font-size:clamp(28px,3.4vw,42px)}
+.about p{margin:0 0 14px;font-size:18px;color:var(--muted)}
+.about p b{color:var(--text)}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:20px}}
+.final{background:var(--deep);color:var(--deep-text);border-radius:28px;padding:clamp(34px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:28px 40px;align-items:center}
+.final h2{font-size:clamp(30px,4vw,48px)}
+.final p{margin:14px 0 0;color:var(--deep-muted);font-size:18px;max-width:34em}
+.final .btn-main{background:#fff;color:#111C44;box-shadow:none;min-height:60px;font-size:17.5px}
+.final .alt{display:block;margin-top:12px;text-align:center;color:var(--deep-muted);font-size:15px}
+.final .alt a{color:#fff}
+@media (max-width:860px){.final{grid-template-columns:1fr}.final .btn-main{width:100%}}
+footer{padding:36px 0 46px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:var(--text)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .js .r-rows li{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><div class="wrap"><span>Из портфолио <a href="https://egorbrodilo.github.io/">Егора Бродило</a>: сайты, аналитика, ИИ-автоматизация</span></div></div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="https://egorbrodilo.github.io/" aria-label="Егор Бродило, на главную портфолио">
+      <i><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></i>
+      <span><b>Егор Бродило</b><small>Финансы селлеров WB и Ozon</small></span>
+    </a>
+    <nav aria-label="Разделы">
+      <a href="#calc">Калькулятор</a><a href="#plans">Пакеты</a><a href="#works">Примеры</a><a href="#how">Как работаем</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Переключить светлую и тёмную тему">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn btn-main btn-sm" href="https://t.me/egorbrodilo" target="_blank" rel="noopener">Разобрать товар</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="who"><i></i>Финансист, который автоматизирует</div>
+        <h1>Оборот есть, а&nbsp;денег нет? <em>Покажу, где&nbsp;они.</em></h1>
+        <p class="lede">Считаю, <b>сколько реально зарабатывает каждый товар</b> на Wildberries и Ozon: с комиссией, логистикой, хранением, рекламой и налогом. Настраиваю учёт, который обновляется сам, и снимаю с вас рутину вроде ответов на отзывы.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="https://t.me/egorbrodilo" target="_blank" rel="noopener">Бесплатный разбор одного товара</a>
+          <a class="btn btn-ghost" href="#calc">Посчитать свой товар</a>
+        </div>
+        <ul class="facts">
+          <li>ОПиУ и ДДС</li><li>Юнит-экономика</li><li>Живой дашборд</li><li>Автоответы на отзывы</li>
+        </ul>
+      </div>
+
+      <figure class="receipt" id="receipt" aria-label="Условный пример: куда уходит оборот 1 000 000 рублей">
+        <div class="r-top"><b>Куда ушёл миллион</b><span>условный пример,<br>не данные клиента</span></div>
+        <div class="r-turn"><span>Оборот за месяц</span><strong>1 000 000 ₽</strong></div>
+        <ul class="r-rows">
+          <li><span>Комиссия площадки</span><b>-245 000</b></li>
+          <li><span>Себестоимость товара</span><b>-330 000</b></li>
+          <li><span>Логистика и возвраты</span><b>-110 000</b></li>
+          <li><span>Реклама</span><b>-100 000</b></li>
+          <li><span>Постоянные расходы</span><b>-70 000</b></li>
+          <li><span>Налог 6%</span><b>-60 000</b></li>
+          <li><span>Хранение</span><b>-15 000</b></li>
+        </ul>
+        <div class="r-left"><span>Осталось вам<small>7 ₽ с каждых 100 ₽ оборота</small></span><strong id="r-total">70 000 ₽</strong></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec calc-sec" id="calc">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Сколько вы зарабатываете с&nbsp;одной продажи</h2>
+        <p>Подставьте цифры своего товара. Калькулятор покажет прибыль с единицы, маржу и цену, ниже которой товар работает в минус. Цифры по умолчанию условные.</p>
+      </div>
+
+      <div class="calc">
+        <form class="panel" id="calc-form" onsubmit="return false" aria-label="Данные товара">
+          <div class="fields">
+            <div class="f"><label for="price">Цена продажи <small>после скидок</small></label><div class="inp"><input id="price" data-k="price" type="number" inputmode="decimal" min="1" step="10" value="1990"><em>₽</em></div><input type="range" data-r="price" min="100" max="10000" step="10" value="1990" aria-label="Цена продажи, ползунок"></div>
+            <div class="f"><label for="cost">Себестоимость <small>с доставкой на склад</small></label><div class="inp"><input id="cost" data-k="cost" type="number" inputmode="decimal" min="0" step="10" value="650"><em>₽</em></div><input type="range" data-r="cost" min="0" max="6000" step="10" value="650" aria-label="Себестоимость, ползунок"></div>
+            <div class="f"><label for="comm">Комиссия <small>площадки, % от цены</small></label><div class="inp"><input id="comm" data-k="comm" type="number" inputmode="decimal" min="0" max="60" step="0.5" value="24.5"><em>%</em></div><input type="range" data-r="comm" min="0" max="45" step="0.5" value="24.5" aria-label="Комиссия, ползунок"></div>
+            <div class="f"><label for="log">Логистика <small>на продажу</small></label><div class="inp"><input id="log" data-k="log" type="number" inputmode="decimal" min="0" step="5" value="110"><em>₽</em></div><input type="range" data-r="log" min="0" max="600" step="5" value="110" aria-label="Логистика, ползунок"></div>
+            <div class="f"><label for="stor">Хранение <small>на единицу</small></label><div class="inp"><input id="stor" data-k="stor" type="number" inputmode="decimal" min="0" step="1" value="12"><em>₽</em></div><input type="range" data-r="stor" min="0" max="200" step="1" value="12" aria-label="Хранение, ползунок"></div>
+            <div class="f"><label for="ads">Реклама <small>доля от цены</small></label><div class="inp"><input id="ads" data-k="ads" type="number" inputmode="decimal" min="0" max="80" step="0.5" value="10"><em>%</em></div><input type="range" data-r="ads" min="0" max="40" step="0.5" value="10" aria-label="Реклама, ползунок"></div>
+            <div class="f"><label for="tax">Налог <small>УСН «доходы» 6%</small></label><div class="inp"><input id="tax" data-k="tax" type="number" inputmode="decimal" min="0" max="30" step="1" value="6"><em>%</em></div></div>
+            <div class="f"><label for="fix">Постоянные <small>расходы в месяц</small></label><div class="inp"><input id="fix" data-k="fix" type="number" inputmode="decimal" min="0" step="1000" value="60000"><em>₽</em></div></div>
+          </div>
+          <p class="calc-note">Это упрощённая версия. В полном расчёте я учитываю ещё невыкупы и обратную логистику, приёмку, эквайринг, штрафы и удержания из отчёта о реализации. <a href="../unit-economics-wb-ozon.xlsx" download>Скачать калькулятор в Excel</a>.</p>
+        </form>
+
+        <div class="panel out" aria-live="polite">
+          <div class="big">
+            <div><small>Прибыль с одной продажи</small><strong id="o-profit">0 ₽</strong></div>
+          </div>
+          <p class="verdict" id="o-verdict"></p>
+          <div class="kpis">
+            <div class="kpi"><small>Маржа</small><b id="o-margin"></b></div>
+            <div class="kpi"><small>Цена без убытка</small><b id="o-bep"></b></div>
+            <div class="kpi"><small>Продаж в месяц, чтобы покрыть постоянные расходы</small><b id="o-units"></b></div>
+          </div>
+          <div class="split">
+            <h3>Куда уходит цена товара</h3>
+            <div class="bar" id="o-bar" aria-hidden="true"></div>
+            <ul class="legend" id="o-legend"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Что входит в работу</h2>
+        <p>Можно начать с разового разбора и остановиться на нём. Можно один раз настроить учёт и вести его самим. А можно отдать финансы мне на абонемент.</p>
+      </div>
+      <div class="tiers">
+        <article class="tier">
+          <h3>Разовый разбор</h3>
+          <p class="for">Понять, какие товары зарабатывают, а какие съедают прибыль</p>
+          <div class="pr">от 5 000 ₽<small>один раз</small></div>
+          <ul>
+            <li>юнит-экономика ваших товаров по отчёту о реализации</li>
+            <li>список убыточных и «пустых» SKU</li>
+            <li>где теряются деньги: комиссия, логистика, реклама, возвраты</li>
+            <li>конкретные шаги: цена, реклама, что вывести из ассортимента</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://t.me/egorbrodilo" target="_blank" rel="noopener">Заказать разбор</a>
+        </article>
+        <article class="tier">
+          <h3>Внедрение учёта</h3>
+          <p class="for">Один раз собрать систему, которую дальше ведёте сами</p>
+          <div class="pr">от 25 000 ₽<small>один раз</small></div>
+          <ul>
+            <li>ОПиУ и ДДС под ваш магазин в Google Таблицах или Excel</li>
+            <li>загрузка отчётов WB и Ozon по API, без ручного копирования</li>
+            <li>справочник себестоимости и юнит-экономика по каждому SKU</li>
+            <li>дашборд, который открывается с телефона</li>
+            <li>инструкция и созвон: как всем этим пользоваться</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://t.me/egorbrodilo" target="_blank" rel="noopener">Обсудить внедрение</a>
+        </article>
+        <article class="tier main">
+          <span class="tag">Абонемент</span>
+          <h3>Финансист на абонементе</h3>
+          <p class="for">Цифры по магазину каждый месяц, без найма финансиста в штат</p>
+          <div class="pr">от 15 000 ₽<small>в месяц: «Контроль» 15 000, «Финансист» 30 000, «Финдиректор» 50 000. Первым 2 клиентам скидка на 2 месяца</small></div>
+          <ul>
+            <li>ежемесячный ОПиУ и ДДС: прибыль и движение денег</li>
+            <li>живой дашборд по WB и Ozon, обновляется сам</li>
+            <li>разбор убыточных SKU каждый месяц и что с ними делать</li>
+            <li>автоответы на отзывы через API: по вашим правилам и в вашем тоне, негатив сначала вам на согласование</li>
+            <li>вопросы в чате в течение месяца</li>
+            <li><a href="../#plan-seller">сравнить три тарифа</a></li>
+          </ul>
+          <a class="btn btn-main" href="https://t.me/egorbrodilo" target="_blank" rel="noopener">Начать с бесплатного разбора</a>
+        </article>
+      </div>
+      <div class="terms">
+        <div><b>Доступ к деньгам не нужен</b><span>Для отчётов хватает токена API только на чтение и вашей себестоимости. Для автоответов нужен отдельный токен с доступом к отзывам.</span></div>
+        <div><b>Оплата помесячно</b><span>Абонемент оплачивается за месяц вперёд, первый месяц включает настройку без отдельного платежа. Работаю как самозанятый и выдаю чек.</span></div>
+        <div><b>Сначала бесплатно</b><span>Разберу один ваш товар до оплаты, чтобы вы увидели подход на своих цифрах.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec calc-sec" id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Примеры работ</h2>
+        <p>Это демо на вымышленных данных: магазины и цифры придуманы, совпадения с реальными магазинами случайны. Так выглядит то, что вы получите на своих отчётах.</p>
+      </div>
+      <div class="works">
+        <article class="w lg">
+          <a class="pic" href="../dashboard/" tabindex="-1" aria-hidden="true"><img src="../img/dashboard.jpg" width="1200" height="750" alt="" loading="lazy"></a>
+          <div class="body">
+            <span class="demo">Демо, данные вымышлены</span>
+            <h3>Живой дашборд продаж WB и Ozon</h3>
+            <p>Магазин домашнего текстиля: фильтры по площадке, месяцам и категории, выручка, прибыль, доля рекламы, ABC-анализ товаров и выводы, которые меняются вместе с фильтром.</p>
+            <div class="go"><a href="../dashboard/">Открыть дашборд</a></div>
+          </div>
+        </article>
+        <article class="w md">
+          <a class="pic" href="../report/" tabindex="-1" aria-hidden="true"><img src="../img/w-rep1.jpg" width="640" height="632" alt="" loading="lazy"></a>
+          <div class="body">
+            <span class="demo">Демо, данные вымышлены</span>
+            <h3>Отчёт по продажам на Wildberries</h3>
+            <p>Куда уходит прибыль, какие товары её съедают и что поменять в ближайший месяц.</p>
+            <div class="go"><a href="../report/">Читать отчёт</a></div>
+          </div>
+        </article>
+        <article class="w">
+          <div class="pic"><img src="../img/w-dds.jpg" width="640" height="400" alt="Лист ДДС из примера: движение денег по месяцам" loading="lazy"></div>
+          <div class="body">
+            <span class="demo">Демо, данные вымышлены</span>
+            <h3>ДДС и ОПиУ</h3>
+            <p>Движение денег и прибыль по месяцам: видно, почему на счёте меньше, чем в отчёте о прибыли.</p>
+            <div class="go"><a href="../dds-opiu-primer.xlsx" download>Скачать пример, .xlsx</a></div>
+          </div>
+        </article>
+        <article class="w">
+          <div class="pic"><img src="../img/w-unit.jpg" width="640" height="560" alt="Калькулятор юнит-экономики WB и Ozon в Excel" loading="lazy"></div>
+          <div class="body">
+            <span class="demo">Демо, данные вымышлены</span>
+            <h3>Юнит-экономика WB и Ozon</h3>
+            <p>Полная версия калькулятора выше: все статьи расходов и обе площадки.</p>
+            <div class="go"><a href="../unit-economics-wb-ozon.xlsx" download>Скачать пример, .xlsx</a></div>
+          </div>
+        </article>
+        <article class="w">
+          <div class="pic"><img src="../img/budget-dash.jpg" width="1600" height="1000" alt="Дашборд план-факт: выручка, прибыль и деньги по месяцам" loading="lazy"></div>
+          <div class="body">
+            <span class="demo">Демо, данные вымышлены</span>
+            <h3>Бюджет и план-факт</h3>
+            <p>Бюджет на год, план против факта и предупреждение о кассовом разрыве за месяцы до него.</p>
+            <div class="go"><a href="../budget-plan-fact.xlsx" download>Скачать пример, .xlsx</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Как работаем</h2>
+        <p>От первого сообщения до первого отчёта обычно несколько дней: точный срок назову после разбора.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Разбираю один товар</b><span>Присылаете цену, себестоимость и отчёт о реализации по одному SKU. Показываю, сколько он зарабатывает на самом деле.</span><span class="free">Бесплатно</span></li>
+        <li><b>Договариваемся о формате</b><span>Разбор, внедрение или абонемент. Вы даёте токен API только на чтение и себестоимость товаров.</span></li>
+        <li><b>Настраиваю учёт</b><span>Подключаю отчёты WB и Ozon, собираю ОПиУ, ДДС, юнит-экономику и дашборд. Показываю, где что смотреть.</span></li>
+        <li><b>Каждый месяц: цифры и решения</b><span>Отчёт по прибыли и деньгам, разбор убыточных SKU, автоответы на отзывы. Вы решаете, я считаю.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="about">
+        <h2>Кто считает ваши деньги</h2>
+        <div>
+          <p><b>Егор Бродило</b>, магистрант Московского международного университета по направлению «Цифровая экономика и управление финансами предприятия».</p>
+          <p>Соединяю две вещи: финансовый учёт и автоматизацию. Отчёты собираются по API без ручного копирования, а вы получаете цифры, по которым можно принимать решения. Другие мои работы: сайты, дашборды, ИИ-помощники, в <a href="https://egorbrodilo.github.io/">портфолио</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <div>
+          <h2>Начнём с одного товара</h2>
+          <p>Напишите в Telegram и пришлите цену, себестоимость и отчёт о реализации по одному SKU. Разберу бесплатно и покажу, сколько он зарабатывает.</p>
+        </div>
+        <div>
+          <a class="btn btn-main" href="https://t.me/egorbrodilo" target="_blank" rel="noopener">Бесплатный разбор одного товара</a>
+          <span class="alt">или почта <a href="mailto:brode0404@mail.ru">brode0404@mail.ru</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Егор Бродило. Финансы и автоматизация для селлеров WB и Ozon</span>
+    <span><a href="https://egorbrodilo.github.io/">Всё портфолио</a> · <a href="https://t.me/egorbrodilo" target="_blank" rel="noopener">Telegram</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* тема */
+  $('#theme').addEventListener('click',function(){
+    var root=document.documentElement, cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'), nx=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',nx); try{localStorage.setItem('theme',nx)}catch(e){}
+  });
+
+  var rub=function(n){var s=Math.round(Math.abs(n)).toLocaleString('ru-RU');return (n<-0.5?'-':'')+s+' ₽'};
+  var pct=function(n){var v=(Math.abs(n)*100).toFixed(1).replace('.',',');return (n<0?'-':'')+v+'%'};
+
+  /* сцена первого экрана: строки списываются по очереди, остаток считается вниз */
+  var rec=$('#receipt'), rows=$$('.r-rows li',rec), total=$('#r-total');
+  var vals=[245000,330000,110000,100000,70000,60000,15000];
+  if(!reduce && 'IntersectionObserver' in window){
+    document.documentElement.classList.add('js');
+    total.textContent='1 000 000 ₽';
+    var played=false;
+    new IntersectionObserver(function(es,ob){es.forEach(function(e){
+      if(!e.isIntersecting||played)return; played=true; ob.disconnect();
+      var left=1000000;
+      rows.forEach(function(li,i){setTimeout(function(){
+        li.classList.add('on');
+        var from=left, to=left-vals[i], t0=performance.now(); left=to;
+        (function tick(t){var k=Math.min((t-t0)/450,1);total.textContent=rub(from+(to-from)*k);if(k<1)requestAnimationFrame(tick)})(t0);
+        setTimeout(function(){if(i===rows.length-1||left===to)total.textContent=rub(left)},500);
+      },400+i*520)});
+    })},{threshold:.35}).observe(rec);
+  }
+
+  /* калькулятор */
+  var form=$('#calc-form');
+  function read(){var v={};$$('input[data-k]',form).forEach(function(i){v[i.dataset.k]=Math.max(parseFloat(String(i.value).replace(',','.'))||0,0)});return v}
+  var colors={cost:'#8C9BBF',comm:'#5B7BFF',log:'#A07CF2',stor:'#5BB6D6',ads:'#F0A04B',tax:'#E06B86',profit:'#1FA36E'};
+  function calc(){
+    var v=read(), p=v.price;
+    var comm=p*v.comm/100, ads=p*v.ads/100, tax=p*v.tax/100;
+    var profit=p-v.cost-comm-v.log-v.stor-ads-tax;
+    var share=(v.comm+v.ads+v.tax)/100, bep=share<1?(v.cost+v.log+v.stor)/(1-share):Infinity;
+    var pe=$('#o-profit'); pe.textContent=rub(profit); pe.classList.toggle('neg',profit<0);
+    var m=p>0?profit/p:0;
+    $('#o-margin').textContent=p>0?pct(m):'-';
+    $('#o-bep').textContent=isFinite(bep)?rub(Math.ceil(bep)):'нет';
+    $('#o-units').textContent=profit>0?Math.ceil(v.fix/profit).toLocaleString('ru-RU')+' шт.':'не окупится';
+    var vd=$('#o-verdict');
+    vd.className='verdict';
+    if(profit<=0){vd.classList.add('bad');vd.textContent=isFinite(bep)?'Каждая продажа уносит '+rub(-profit).replace('-','')+'. Без убытка этот товар продаётся от '+rub(Math.ceil(bep))+'.':'Расходы в процентах съедают всю цену: при таких комиссии, рекламе и налоге товар не окупится.'}
+    else if(m<0.1){vd.classList.add('thin');vd.textContent='Прибыль тонкая: скидка в акции или рост рекламы на пару процентов уведут товар в минус.'}
+    else{vd.textContent='Товар зарабатывает. Проверьте, учтены ли невыкупы и обратная логистика: на них часто теряется часть прибыли.'}
+    var parts=[['Себестоимость',v.cost,colors.cost],['Комиссия',comm,colors.comm],['Логистика',v.log,colors.log],['Хранение',v.stor,colors.stor],['Реклама',ads,colors.ads],['Налог',tax,colors.tax],['Прибыль',Math.max(profit,0),colors.profit]];
+    $('#o-bar').innerHTML=parts.map(function(x){return '<i style="flex:'+Math.max(x[1],0).toFixed(2)+' 1 0;background:'+x[2]+'"></i>'}).join('');
+    $('#o-legend').innerHTML=parts.map(function(x,i){var val=i===6?profit:x[1];return '<li style="--c:'+x[2]+'"><span>'+x[0]+'</span><b>'+rub(val)+'</b></li>'}).join('');
+  }
+  $$('input[data-k]',form).forEach(function(i){i.addEventListener('input',function(){var r=$('input[data-r="'+i.dataset.k+'"]',form);if(r)r.value=i.value;calc()})});
+  $$('input[data-r]',form).forEach(function(r){r.addEventListener('input',function(){$('input[data-k="'+r.dataset.r+'"]',form).value=r.value;calc()})});
+  calc();
+})();
+</script>
+</body>
+</html>
