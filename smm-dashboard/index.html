@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дашборд SMM и блогера: демо. Егор Бродило</title>
+<meta name="description" content="Живой дашборд SMM-специалиста и блогера: Telegram, VK, YouTube, Instagram*, TikTok. Подписчики, охват, ER, стоимость подписчика, рекламные интеграции, лучшее время публикаций и выводы под фильтр. Аккаунт и данные вымышлены.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Дашборд SMM и блогера: 5 площадок в одном окне">
+<meta property="og:description" content="Подписчики, охват, ER по форматам, тепловая карта времени публикаций, воронка продаж и рекламные интеграции. Демо на вымышленных данных.">
+<meta property="og:image" content="https://egorbrodilo.github.io/smm-dashboard/og.jpg">
+<meta property="og:url" content="https://egorbrodilo.github.io/smm-dashboard/">
+<meta name="theme-color" content="#0F1C42">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232457F0'/%3E%3Ccircle cx='11' cy='12' r='4' fill='%23fff'/%3E%3Cpath d='M18 23V17M23 23V11M8 23h3' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){ var t = null; try { t = localStorage.getItem('smmdash-theme'); } catch(e){}
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t); })();
+</script>
+<style>
+:root{
+  --bg:#EEF3FB; --panel:#FFFFFF; --soft:#F4F7FD; --line:#DAE3F2; --ink:#0D1733; --muted:#4F5E7E;
+  --blue:#2457F0; --good:#0B7A53; --bad:#C23050; --warn:#8F5400; --amber:#E39A22;
+  --grid:#E3E9F5; --heat:36,87,240; --dot:#FFFFFF;
+  --shadow:0 18px 40px -28px rgba(20,40,110,.45);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0B1530; --panel:#111F44; --soft:#172852; --line:#26396B; --ink:#EAF0FD; --muted:#A6B5DA;
+  --blue:#7096FF; --good:#43CF93; --bad:#FF8199; --warn:#F5BA57; --amber:#F2B04A;
+  --grid:#20325F; --heat:122,160,255; --dot:#111F44;
+  --shadow:0 18px 40px -24px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-x:clip;transition:background .25s,color .25s}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+@media (max-width:640px){.wrap{padding:0 14px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* шапка */
+.top{background:#0F1C42;color:#fff;padding:18px 0 100px;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 320px at 88% -20%,rgba(42,163,224,.40),transparent 70%),radial-gradient(560px 280px at -5% 120%,rgba(36,87,240,.55),transparent 70%)}
+.top .wrap{position:relative}
+.bar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.bar>a{font-size:14.5px;color:#C9D5F7;text-decoration:none}
+.bar>a:hover{color:#fff}
+.demo{margin-left:auto;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none}
+.demo:hover{background:rgba(255,255,255,.2)}
+.theme{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.theme svg{width:15px;height:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:34px}
+.who{display:flex;gap:18px;align-items:flex-start}
+.ava{flex:none;width:64px;height:64px;border-radius:20px;background:linear-gradient(140deg,#FFC870,#F08A4B);display:grid;place-items:center;font-weight:800;font-size:23px;color:#3A1E05;box-shadow:0 10px 24px -10px rgba(240,138,75,.7)}
+.top h1{font-size:clamp(28px,3.8vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.025em;margin:0 0 10px}
+.top .lead{margin:0;color:#C9D5F7;max-width:40em;font-size:clamp(15.5px,1.25vw,17px)}
+.passport{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 18px}
+.passport .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.passport .big b{font-size:clamp(30px,3.2vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.passport .big span{color:#C9D5F7;font-size:14.5px}
+.pbar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin:14px 0 10px}
+.pbar i{display:block;height:100%}
+.plist{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:#DCE4FA;font-weight:600}
+.plist span{display:inline-flex;align-items:center;gap:6px}
+.plist i{width:9px;height:9px;border-radius:50%}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+@media (max-width:520px){.who{flex-direction:column;gap:12px}.ava{width:52px;height:52px;border-radius:16px;font-size:19px}.demo{margin-left:0}}
+
+/* фильтры */
+.filters{position:sticky;top:0;z-index:20;margin-top:-64px}
+.fbox{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;padding:16px 18px;border-radius:20px;background:var(--panel);box-shadow:var(--shadow);border:1px solid var(--line)}
+.fl{display:grid;gap:6px}
+.fl>span{font-size:13px;font-weight:700;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line);gap:2px}
+.seg button{border:0;background:none;padding:8px 13px;border-radius:9px;font-weight:700;font-size:15px;cursor:pointer;color:var(--muted);min-height:38px;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px -2px rgba(20,40,110,.3)}
+[data-theme="dark"] .seg button[aria-pressed="true"]{background:#24397A}
+.seg button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.reset{margin-left:auto;border:1px solid var(--line);background:none;border-radius:12px;min-height:46px;padding:0 16px;font-weight:700;cursor:pointer;color:var(--muted)}
+.reset:hover{color:var(--ink);border-color:var(--ink)}
+@media (max-width:1000px){.filters{position:relative}}
+@media (max-width:760px){
+  .fbox{gap:12px}.fl{width:100%}
+  .seg{display:grid;width:100%}
+  #pl.seg{grid-template-columns:repeat(3,1fr)}
+  #per.seg{grid-template-columns:repeat(3,1fr)}
+  .seg button{padding:8px 6px;font-size:14.5px}
+  .reset{margin-left:0;width:100%}
+}
+
+/* KPI */
+main{padding:22px 0 30px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.kpi{position:relative;padding:18px 18px 14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);overflow:hidden;min-width:0}
+.kpi small{display:block;font-size:13.5px;font-weight:700;color:var(--muted)}
+.kpi b{display:block;font-size:clamp(23px,2vw,30px);font-weight:800;letter-spacing:-.02em;margin:6px 0 2px;line-height:1.15;white-space:nowrap}
+.kpi .d{display:block;font-size:13px;font-weight:700;line-height:1.35}
+.kpi .d.up{color:var(--good)}.kpi .d.down{color:var(--bad)}.kpi .d.flat{color:var(--muted)}
+.kpi svg{display:block;width:100%;height:34px;margin-top:8px}
+@media (max-width:1200px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:14px 14px 12px}}
+
+/* панели */
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.grid.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid.g1{grid-template-columns:minmax(0,1fr)}
+@media (max-width:980px){.grid,.grid.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}
+@media (max-width:640px){.panel{padding:16px}}
+.panel h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
+.panel .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+
+/* графики */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend i.line{height:3px;border-radius:2px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .col{cursor:pointer;outline:none}
+.chart .col:focus-visible rect.hit{stroke:var(--blue);stroke-width:2}
+.chart .col:hover rect.hit{fill:var(--soft)}
+.gl{stroke:var(--grid)}
+.ax{fill:var(--muted);font-weight:600;font-family:Manrope,system-ui,sans-serif}
+.tip{position:absolute;z-index:5;pointer-events:none;min-width:200px;padding:12px 14px;border-radius:12px;background:#0F1C42;color:#fff;font-size:13.5px;box-shadow:0 14px 30px -12px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s;border:1px solid rgba(255,255,255,.12)}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font-size:14.5px;margin-bottom:6px}
+.tip div{display:flex;justify-content:space-between;gap:14px}
+.tip span{color:#C2CEF2}
+
+/* ER по форматам */
+.fmts{display:grid;gap:14px}
+.fmt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.fmt:last-child{border-bottom:0;padding-bottom:0}
+.fmt h3{margin:0;font-size:15.5px;font-weight:800}
+.fmt h3 small{font-weight:600;color:var(--muted);font-size:13px;margin-left:6px}
+.fmt .er{font-size:22px;font-weight:800;letter-spacing:-.02em;text-align:right;line-height:1.1}
+.fmt .er small{display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:0}
+.bars{grid-column:1/-1;display:grid;gap:5px}
+.br{display:grid;grid-template-columns:118px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13px;color:var(--muted);font-weight:600}
+.br .t{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.br .t i{display:block;height:100%;border-radius:5px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.br b{text-align:right;color:var(--ink);font-weight:800}
+@media (max-width:420px){.br{grid-template-columns:auto minmax(0,1fr) 40px;gap:8px;font-size:12.5px}.br span{white-space:nowrap}}
+
+/* тепловая карта */
+.heat{display:grid;grid-template-columns:30px repeat(9,minmax(0,1fr));gap:3px;position:relative}
+.heat .hl{font-size:12px;font-weight:700;color:var(--muted);display:grid;place-items:center;min-height:22px}
+.heat .hl.d{place-items:center start}
+.cell{aspect-ratio:1.25;border-radius:6px;border:0;padding:0;cursor:pointer;background:rgba(var(--heat),.1);position:relative;min-height:24px}
+.cell.best{box-shadow:0 0 0 2px var(--amber) inset}
+.cell.best::after{content:"";position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.hscale{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--muted);font-weight:600;flex-wrap:wrap}
+.hscale i{display:block;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,rgba(var(--heat),.1),rgba(var(--heat),1))}
+.hbest{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:14.5px}
+.hbest b{font-weight:800}
+
+/* воронка */
+.funnel{display:grid;gap:6px}
+.fs{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.fs .shape{height:54px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;color:#fff;transition:width .5s cubic-bezier(.2,.8,.2,1);min-width:0;max-width:100%}
+.fs .shape span{font-size:14px;font-weight:700;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs .shape b{font-size:18px;font-weight:800;white-space:nowrap}
+.conv{justify-self:center;font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+.conv::before{content:"";width:2px;height:12px;background:var(--line);display:inline-block}
+.conv.weak{color:var(--bad)}
+.frev{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+.frev b{font-weight:800}
+@media (max-width:420px){.fs .shape{padding:0 12px}.fs .shape span{font-size:13px}.fs .shape b{font-size:16px}}
+
+/* выводы */
+.notes{background:linear-gradient(160deg,#18307A,#0F1C42);color:#fff;border:0}
+[data-theme="dark"] .notes{background:linear-gradient(160deg,#1C3584,#132456);border:1px solid #2C4790}
+.notes h2{color:#fff}
+.notes .sub{color:#B5C4F5}
+.notes ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:n}
+.notes li{counter-increment:n;position:relative;padding:14px 16px 14px 52px;border-radius:14px;background:rgba(255,255,255,.08);font-size:15.5px;line-height:1.5}
+.notes li::before{content:counter(n);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:800;font-size:13.5px}
+.notes li b{color:#FFD58A;font-weight:800}
+.notes li.flash{animation:flash .6s}
+@keyframes flash{from{background:rgba(255,213,138,.22)}}
+
+/* таблицы */
+.tblhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--soft)}
+.chip.warn{color:var(--warn)}
+.tw{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:14px;-webkit-overflow-scrolling:touch}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+#posts{min-width:720px}#ads{min-width:860px}
+.t th{position:sticky;top:0;background:var(--soft);text-align:right;font-size:13px;color:var(--muted);font-weight:700;padding:0;border-bottom:1px solid var(--line);white-space:nowrap;z-index:2}
+.t th>span{display:block;padding:11px 12px}
+.t th button{all:unset;display:block;width:100%;box-sizing:border-box;padding:11px 12px;cursor:pointer;text-align:inherit}
+.t th button:hover{color:var(--ink)}
+.t th button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.t th[aria-sort] button{color:var(--ink)}
+.t th[aria-sort] button::after{content:"";display:inline-block;margin-left:6px;border:5px solid transparent;vertical-align:1px}
+.t th[aria-sort="descending"] button::after{border-top-color:var(--ink);border-bottom:0}
+.t th[aria-sort="ascending"] button::after{border-bottom-color:var(--ink);border-top:0}
+.t th:first-child,.t td:first-child{text-align:left;position:sticky;left:0;z-index:1}
+.t th:first-child{z-index:3}
+.t td{padding:10px 12px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;background:var(--panel)}
+.t tr:first-child td{border-top:0}
+.t td:first-child{white-space:normal;min-width:230px;max-width:300px;font-weight:700}
+.t td:first-child small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+.t td.l,.t th.l{text-align:left}
+.t td small.n{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+.pt{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.pt i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.st{display:inline-block;font-size:12.5px;font-weight:800;padding:4px 9px;border-radius:999px}
+.st.ok{background:rgba(11,122,83,.12);color:var(--good)}
+.st.half{background:rgba(36,87,240,.12);color:var(--blue)}
+.st.wait{background:rgba(227,154,34,.16);color:var(--warn)}
+[data-theme="dark"] .st.ok{background:rgba(67,207,147,.14)}
+[data-theme="dark"] .st.half{background:rgba(112,150,255,.16)}
+@media (max-width:520px){.t td:first-child{min-width:170px;max-width:190px;font-size:13.5px}table.t{font-size:13.5px}}
+.foot{color:var(--muted);font-size:13.5px;margin:12px 0 0}
+
+/* призыв */
+.cta{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px;border-radius:24px;background:linear-gradient(135deg,#2457F0,#1A3BB8 60%,#14307F);color:#fff;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(42,163,224,.55),transparent 70%)}
+.cta>*{position:relative;z-index:1}
+.cta h2{font-size:clamp(24px,2.6vw,34px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.cta p{margin:0;color:#DCE5FF;font-size:16px;max-width:36em}
+.cta ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.cta li{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.1);font-size:15px;font-weight:600}
+.cta li b{font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:14px;background:#fff;color:#14307F;font-weight:800;font-size:16.5px;text-decoration:none;margin-top:20px;box-shadow:0 12px 24px -12px rgba(0,0,0,.5);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid #FFD58A;outline-offset:3px}
+@media (max-width:860px){.cta{grid-template-columns:1fr;padding:22px}.btn{width:100%}}
+
+footer{padding:24px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:grid;gap:8px}
+footer .row{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+footer a{color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114864692', 'ym');
+    ym(114864692, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114864692" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a href="https://egorbrodilo.github.io/">Егор Бродило, портфолио</a>
+      <a class="demo" href="https://egorbrodilo.github.io/">Демо из портфолио Егора Бродило, данные вымышлены</a>
+      <button class="theme" type="button" id="theme" aria-label="Переключить тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 13.2A8.5 8.5 0 1 1 10.8 3a6.6 6.6 0 0 0 10.2 10.2z"/></svg><span id="themeL">Тёмная тема</span></button>
+    </div>
+    <div class="hero">
+      <div class="who">
+        <div class="ava" aria-hidden="true">КМ</div>
+        <div>
+          <h1>Кухня Марины: статистика блога</h1>
+          <p class="lead">Вымышленный кулинарный аккаунт на пяти площадках. Выберите площадку и период: подписчики, охват, форматы, лучшее время публикаций, интеграции и выводы пересчитаются сразу.</p>
+        </div>
+      </div>
+      <div class="passport" aria-live="polite">
+        <div class="big"><b id="pTotal">0</b><span id="pCap">подписчиков на 5 площадках</span></div>
+        <div class="pbar" id="pBar" aria-hidden="true"></div>
+        <div class="plist" id="pList"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="wrap">
+    <div class="fbox" role="group" aria-label="Фильтры">
+      <div class="fl"><span id="l-pl">Площадка</span>
+        <div class="seg" id="pl" role="group" aria-labelledby="l-pl"></div>
+      </div>
+      <div class="fl"><span id="l-per">Период</span>
+        <div class="seg" id="per" role="group" aria-labelledby="l-per">
+          <button type="button" data-v="3" aria-pressed="false">3 мес.</button>
+          <button type="button" data-v="6" aria-pressed="true">6 мес.</button>
+          <button type="button" data-v="12" aria-pressed="false">12 мес.</button>
+        </div>
+      </div>
+      <button class="reset" type="button" id="reset">Сбросить фильтры</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section class="kpis" id="kpis" aria-label="Ключевые показатели" aria-live="polite"></section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Рост подписчиков и охвата</h2>
+        <p class="sub">Наведите или нажмите на месяц, чтобы увидеть цифры</p>
+        <div class="legend" id="legend1"></div>
+        <div class="chart" id="chart1"><div class="tip" id="tip1" role="status"></div></div>
+      </section>
+      <section class="panel notes" aria-live="polite">
+        <h2>Выводы</h2>
+        <p class="sub" id="notesSub">Меняются вместе с фильтром</p>
+        <ol id="notes"></ol>
+      </section>
+    </div>
+
+    <div class="grid g2">
+      <section class="panel">
+        <h2>ER по форматам</h2>
+        <p class="sub">Вовлечённость и вклад формата: доля в охвате против доли в публикациях</p>
+        <div class="fmts" id="fmts"></div>
+      </section>
+      <section class="panel">
+        <h2>Лучшее время для публикаций</h2>
+        <p class="sub">Средний ER публикаций по дням недели и часам выхода (время московское)</p>
+        <div class="chart"><div class="heat" id="heat" role="grid" aria-label="Тепловая карта ER по дням и часам"></div><div class="tip" id="tip2" role="status"></div></div>
+        <div class="hscale"><span>ниже</span><i></i><span>выше ER</span></div>
+        <p class="hbest" id="hbest"></p>
+      </section>
+    </div>
+
+    <div class="grid g2">
+      <section class="panel">
+        <h2>Воронка: от охвата до продажи курса</h2>
+        <p class="sub">Свой продукт блога: онлайн-курс «Ужин за 30 минут», 2 490 ₽ (вымышлен)</p>
+        <div class="funnel" id="funnel"></div>
+        <div class="frev" id="frev"></div>
+      </section>
+      <section class="panel">
+        <h2>Доход от интеграций по месяцам</h2>
+        <p class="sub">Сумма договоров по месяцу выхода рекламы</p>
+        <div class="legend"><span><i style="background:var(--blue)"></i>Оплачено</span><span><i style="background:var(--amber)"></i>Ждём оплату</span></div>
+        <div class="chart" id="chart3"><div class="tip" id="tip3" role="status"></div></div>
+      </section>
+    </div>
+
+    <div class="grid g1">
+      <section class="panel">
+        <div class="tblhead">
+          <div><h2>Рекламные интеграции</h2><p class="sub" style="margin:0">Рекламодатели вымышлены. Нажмите на заголовок столбца, чтобы отсортировать</p></div>
+          <div class="chips" id="adsum"></div>
+        </div>
+        <div class="tw" tabindex="0" aria-label="Таблица интеграций, прокручивается"><table class="t" id="ads"><caption class="sr">Рекламные интеграции за выбранный период</caption><thead></thead><tbody></tbody></table></div>
+        <p class="foot">CPM: цена интеграции за 1 000 просмотров рекламной публикации. Предоплата 50%: вторая половина приходит после выхода и отчёта.</p>
+      </section>
+    </div>
+
+    <div class="grid g1">
+      <section class="panel">
+        <div class="tblhead">
+          <div><h2>Топ-15 публикаций</h2><p class="sub" style="margin:0" id="postsSub">Сортировка по охвату, ER, сохранениям и переходам: нажмите на заголовок</p></div>
+          <div class="chips" id="postsum"></div>
+        </div>
+        <div class="tw" tabindex="0" aria-label="Таблица публикаций, прокручивается"><table class="t" id="posts"><caption class="sr">Лучшие публикации за выбранный период</caption><thead></thead><tbody></tbody></table></div>
+      </section>
+    </div>
+
+    <section class="cta" aria-labelledby="ctaH">
+      <div>
+        <h2 id="ctaH">Такой отчёт можно собрать по вашему аккаунту</h2>
+        <p>Подключаю VK API, статистику Telegram и TGStat, YouTube Analytics, выгрузки из Instagram* и TikTok. Данные обновляются автоматически, дашборд открывается по ссылке с телефона и компьютера. Подходит блогеру, SMM-специалисту, агентству и продюсеру.</p>
+        <a class="btn" href="https://t.me/egorbrodilo" target="_blank" rel="noopener">Хочу такой отчёт по своему аккаунту</a>
+      </div>
+      <ul>
+        <li><b>Все площадки в одном окне:</b> подписчики, охват, ER и стоимость подписчика</li>
+        <li><b>Учёт интеграций:</b> цены, CPM, кто оплатил и кто ещё должен</li>
+        <li><b>Выводы под фильтр:</b> какой формат и какое время дают результат</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><span><a href="https://egorbrodilo.github.io/">Демо из портфолио Егора Бродило</a>, данные вымышлены. Аккаунт «Кухня Марины», курс и рекламодатели придуманы, совпадения случайны.</span><span>Telegram <a href="https://t.me/egorbrodilo" target="_blank" rel="noopener">@egorbrodilo</a></span></div>
+    <div>*Instagram принадлежит Meta, признанной экстремистской в РФ.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  /* ---------- детерминированные данные ---------- */
+  function rr(){ var x = 2166136261 >>> 0; for (var i = 0; i < arguments.length; i++){ x ^= (arguments[i] * 2654435761) >>> 0; x = Math.imul(x, 16777619) >>> 0; x ^= x >>> 13; x = Math.imul(x, 1274126177) >>> 0; }
+    x ^= x >>> 16; return (x >>> 0) / 4294967296; }
+
+  var MON = ['Дек','Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя'];
+  var MONF = ['Декабрь 2025','Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь'];
+  var MONL = ['декабрь 2025','январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь'];
+  var MONP = ['декабре','январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре'];
+  var S = [1.25,1.12,0.98,0.95,0.98,0.94,0.86,0.84,0.95,1.04,1.08,1.14];
+  var DAYS = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], DAYF = ['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'];
+  var DF = [.93,.96,1.0,1.02,.9,1.07,1.13];
+  var FM = ['Reels/Shorts','Посты и видео','Сторис','Стримы'];
+  var FMS = ['короткие видео (Reels, Shorts, клипы)','посты и длинные видео','сторис','стримы'];
+  var FMC = ['#2457F0','#2AA3E0','#9B7BEA','#E39A22'];
+  var PL = [
+    {k:'tg',n:'Telegram',c:'#2AA3E0',f0:41800,g:.032,spend:90000,ctr:.012,ad:38000,adN:3,adF:'Пост',adR:.40,fmtN:['','Пост','Сторис','Стрим'],
+     fm:[0,26,30,1],rr:[0,.42,.18,.08],er:[0,.045,.03,.09],hf:[1.25,1.05,.85,.9,.8,.9,1.2,1.05,.7]},
+    {k:'vk',n:'VK',c:'#4C75A3',f0:28600,g:.018,spend:60000,ctr:.006,ad:18000,adN:1.6,adF:'Клип',adR:.33,fmtN:['Клип','Пост','Сторис','Стрим'],
+     fm:[10,14,20,1],rr:[.35,.22,.1,.05],er:[.06,.035,.025,.08],hf:[.8,.9,.95,1,.85,1.05,1.25,1.15,.8]},
+    {k:'yt',n:'YouTube',c:'#E5484D',f0:73400,g:.026,spend:80000,ctr:.008,ad:95000,adN:1,adF:'Интеграция в видео',adR:.42,fmtN:['Shorts','Видео','','Стрим'],
+     fm:[12,4,0,1],rr:[.28,.45,0,.06],er:[.055,.07,0,.1],hf:[.7,.9,1.15,1.1,.95,1,1.2,1.1,.85]},
+    {k:'ig',n:'Instagram*',c:'#C2459B',f0:118500,g:.014,spend:70000,ctr:.004,ad:55000,adN:2,adF:'Reels',adR:.4,fmtN:['Reels','Пост','Сторис','Эфир'],
+     fm:[14,10,60,1],rr:[.45,.16,.09,.03],er:[.075,.04,.02,.07],hf:[.9,1,.95,1.05,.85,1,1.25,1.2,.9]},
+    {k:'tt',n:'TikTok',c:'#0FA89A',f0:156000,g:.045,spend:60000,ctr:.002,ad:32000,adN:1.5,adF:'Видео',adR:.5,fmtN:['Видео','','Сторис','Эфир'],
+     fm:[24,0,10,2],rr:[.55,0,.06,.04],er:[.085,0,.03,.06],hf:[.6,.75,.85,.95,.9,1,1.15,1.3,1.25]}
+  ];
+  var ADV = [['Мельница Ольхово','мука и смеси для выпечки'],['Посуда «Клён»','посуда'],['Пряный двор','специи'],['Сыроварня «Ясная»','фермерские сыры'],['Корзина дня','доставка продуктов'],['Вольта','кухонная техника'],['Тихий лист','чай'],['Школа кондитеров «Безе»','онлайн-обучение'],['Лавка «Полдень»','фермерские продукты'],['Ножи «Острый край»','кухонные ножи']];
+  var SEASON = [
+    ['Утка с яблоками к Новому году','Мандариновый кекс','Сельдь под шубой рулетом','Оливье без майонеза','Глинтвейн без алкоголя','Пряники с глазурью'],
+    ['Блины на кефире: 3 ошибки','Пельмени своими руками','Щи из квашеной капусты','Наполеон без раскатки','Куличи без миксера','Суп-пюре из чечевицы'],
+    ['Окрошка двух видов','Шашлык из курицы в духовке','Варенье-пятиминутка из клубники','Холодник за 15 минут','Заготовки из кабачков','Лимонад из огурца и мяты'],
+    ['Тыквенный латте дома','Пирог с капустой на кефире','Рататуй в рукаве','Грибной суп из сушёных','Шарлотка без миксера','Лечо на зиму']
+  ];
+  var UNI = ['Сырники как в кофейне','Борщ за 40 минут','Паста с тыквой и шалфеем','Хачапури по-аджарски дома','Плов в казане на плите','Чизкейк без выпечки','Котлеты, которые не разваливаются','Лазанья на неделю вперёд','Шакшука на завтрак','Курица терияки за 20 минут','Меню на неделю за 3 000 ₽','Хлеб без замеса','Пицца на сковороде','Медовик за вечер','Ленивые голубцы','Гранола за 15 минут'];
+  function seasonOf(m){ return m <= 2 ? (m === 0 ? 0 : 1) : m <= 5 ? 1 : m <= 8 ? 2 : 3; }
+
+  var DATA = PL.map(function(p, pi){
+    var fol = p.f0, out = [];
+    for (var m = 0; m < 12; m++){
+      var s = S[m];
+      var net = Math.round(fol * p.g * (0.6 + 0.4 * s) * (0.75 + 0.5 * rr(pi, m, 1)));
+      fol += net;
+      var o = {fol:fol, net:net, spend:Math.round(p.spend * (0.75 + 0.5 * rr(pi, m, 3)) / 1000) * 1000, n:[0,0,0,0], R:[0,0,0,0], E:[0,0,0,0], SV:[0,0,0,0]};
+      for (var f = 0; f < 4; f++){
+        if (!p.fm[f]) continue;
+        var n = Math.max(1, Math.round(p.fm[f] * (0.85 + 0.3 * rr(pi, m, 10 + f))));
+        var reach = Math.round(n * fol * p.rr[f] * s * (0.85 + 0.3 * rr(pi, m, 20 + f)));
+        var er = p.er[f] * (0.88 + 0.24 * rr(pi, m, 30 + f)) * (f === 0 ? 1 + m * 0.012 : 1) * (f === 2 ? 1 - m * 0.008 : 1);
+        o.n[f] = n; o.R[f] = reach; o.E[f] = reach * er; o.SV[f] = reach * er * (f === 1 ? .3 : f === 0 ? .2 : .05);
+      }
+      o.reach = o.R.reduce(sum, 0); o.eng = o.E.reduce(sum, 0); o.posts = o.n.reduce(sum, 0);
+      o.clicks = Math.round(o.reach * p.ctr * (0.85 + 0.3 * rr(pi, m, 40)));
+      o.leads = Math.round(o.clicks * (0.075 + 0.03 * rr(pi, m, 41)));
+      o.sales = Math.round(o.leads * (0.26 + 0.1 * rr(pi, m, 42)));
+      out.push(o);
+    }
+    return out;
+  });
+  PL.forEach(function(p, pi){ var R = 0, E = 0; DATA[pi].forEach(function(o){ R += o.reach; E += o.eng; }); p.erAvg = E / R; });
+
+  var ADS = [];
+  PL.forEach(function(p, pi){
+    for (var m = 0; m < 12; m++){
+      var cnt = Math.floor(p.adN * (0.55 + 0.9 * rr(pi, m, 50)) + rr(pi, m, 51));
+      for (var j = 0; j < cnt; j++){
+        var fol = DATA[pi][m].fol, r = rr(pi, m, 60 + j);
+        var price = Math.round(p.ad * (0.85 + 0.4 * rr(pi, m, 70 + j)) * Math.pow(fol / p.f0, 0.7) / 1000) * 1000;
+        var reach = Math.round(fol * p.adR * (0.8 + 0.45 * rr(pi, m, 80 + j)) * (0.9 + 0.1 * S[m]));
+        var st = 'ok';
+        if (m === 11) st = r < .5 ? 'wait' : 'half';
+        else if (m === 10) st = r < .3 ? 'wait' : 'ok';
+        var day = 2 + Math.floor(rr(pi, m, 90 + j) * 26);
+        ADS.push({p:pi, m:m, day:day, adv:Math.floor(rr(pi, m, 95 + j) * ADV.length), fmt:p.adF, price:price, reach:reach, cpm:price / reach * 1000, st:st,
+          paid: st === 'ok' ? price : st === 'half' ? price / 2 : 0, date:m * 100 + day});
+      }
+    }
+  });
+
+  var POSTS = [];
+  PL.forEach(function(p, pi){
+    for (var m = 0; m < 12; m++){
+      for (var j = 0; j < 4; j++){
+        var w = p.fm.map(function(v, f){ return v * p.rr[f] * (f === 0 ? 2 : 1); }), tw = w.reduce(sum, 0), x = rr(pi, m, 200 + j) * tw, f = 0;
+        while (f < 3 && x > w[f]){ x -= w[f]; f++; }
+        if (!p.fm[f]) f = p.fm.indexOf(Math.max.apply(null, p.fm));
+        var fol = DATA[pi][m].fol, reach = Math.round(fol * p.rr[f] * S[m] * (1.4 + 1.8 * rr(pi, m, 210 + j)));
+        var er = p.er[f] * (1.1 + 0.7 * rr(pi, m, 220 + j));
+        var useSeason = rr(pi, m, 230 + j) < .55, title = useSeason ? SEASON[seasonOf(m)][Math.floor(rr(pi, m, 240 + j) * 6)] : UNI[Math.floor(rr(pi, m, 250 + j) * UNI.length)];
+        POSTS.push({p:pi, m:m, f:f, day:1 + Math.floor(rr(pi, m, 260 + j) * 28), title:title, reach:reach, er:er,
+          saves:Math.round(reach * er * (f === 1 ? .3 : f === 0 ? .2 : .06) * (0.8 + 0.5 * rr(pi, m, 270 + j))),
+          clicks:Math.round(reach * p.ctr * (0.8 + 1.4 * rr(pi, m, 280 + j)))});
+      }
+    }
+  });
+  function sum(a, b){ return a + b; }
+
+  /* ---------- форматирование ---------- */
+  function nf(n, d){ return n.toLocaleString('ru-RU', {minimumFractionDigits:d||0, maximumFractionDigits:d||0}).replace(/\s/g, ' '); }
+  function cp(n){ var a = Math.abs(n); if (a >= 1e6) return nf(n / 1e6, a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2) + ' млн'; if (a >= 1e4) return nf(n / 1e3) + ' тыс.'; if (a >= 1e3) return nf(n / 1e3, 1) + ' тыс.'; return nf(n); }
+  function money(n){ return cp(Math.round(n)) + ' ₽'; }
+  function pct(x, d){ return nf(x * 100, d == null ? 1 : d) + '%'; }
+  function pp(x){ return (x >= 0 ? '+' : '-') + nf(Math.abs(x * 100), 1) + ' п.п.'; }
+  function chg(a, b){ return a ? (b - a) / Math.abs(a) : 0; }
+  function signed(x){ return (x >= 0 ? '+' : '-') + nf(Math.abs(x * 100), 0) + '%'; }
+  function plural(n, a, b, c){ var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; }
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  var $ = function(s){ return document.querySelector(s); };
+
+  /* ---------- состояние ---------- */
+  var st = {p:'all', per:6}, qs = new URLSearchParams(location.search);
+  if (/^[0-4]$/.test(qs.get('p') || '')) st.p = qs.get('p');
+  if (['3','6','12'].indexOf(qs.get('per')) >= 0) st.per = +qs.get('per');
+  if (qs.get('theme') === 'dark' || qs.get('theme') === 'light') document.documentElement.setAttribute('data-theme', qs.get('theme'));
+  var sortP = {k:'reach', dir:-1}, sortA = {k:'date', dir:-1};
+  function PS(){ return st.p === 'all' ? [0,1,2,3,4] : [+st.p]; }
+  function M0(){ return 12 - st.per; }
+
+  var plBox = $('#pl');
+  plBox.innerHTML = '<button type="button" data-v="all" aria-pressed="true">Все</button>' + PL.map(function(p, i){ return '<button type="button" data-v="' + i + '" aria-pressed="false"><i style="background:' + p.c + '"></i>' + p.n + '</button>'; }).join('');
+  plBox.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; st.p = b.dataset.v; render(); });
+  $('#per').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; st.per = +b.dataset.v; render(); });
+  $('#reset').addEventListener('click', function(){ st = {p:'all', per:6}; render(); });
+  function syncUI(){
+    [].forEach.call(plBox.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', b.dataset.v === st.p ? 'true' : 'false'); });
+    [].forEach.call(document.querySelectorAll('#per button'), function(b){ b.setAttribute('aria-pressed', +b.dataset.v === st.per ? 'true' : 'false'); });
+  }
+
+  /* тема */
+  function setThemeLabel(){ var d = document.documentElement.getAttribute('data-theme') === 'dark'; $('#themeL').textContent = d ? 'Светлая тема' : 'Тёмная тема'; }
+  $('#theme').addEventListener('click', function(){ var d = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', d); try { localStorage.setItem('smmdash-theme', d); } catch(e){} setThemeLabel(); if (last) heatmap(last); });
+  setThemeLabel();
+
+  /* ---------- агрегаты ---------- */
+  function monthAgg(m, ps){
+    var a = {fol:0, net:0, spend:0, reach:0, eng:0, posts:0, clicks:0, leads:0, sales:0, n:[0,0,0,0], R:[0,0,0,0], E:[0,0,0,0], rev:0, cnt:0, paid:0, byP:[]};
+    ps.forEach(function(pi){ var o = DATA[pi][m];
+      a.fol += o.fol; a.net += o.net; a.spend += o.spend; a.reach += o.reach; a.eng += o.eng; a.posts += o.posts; a.clicks += o.clicks; a.leads += o.leads; a.sales += o.sales;
+      for (var f = 0; f < 4; f++){ a.n[f] += o.n[f]; a.R[f] += o.R[f]; a.E[f] += o.E[f]; }
+      a.byP.push({pi:pi, reach:o.reach, fol:o.fol}); });
+    ADS.forEach(function(x){ if (x.m === m && ps.indexOf(x.p) >= 0){ a.rev += x.price; a.cnt++; a.paid += x.paid; } });
+    a.er = a.reach ? a.eng / a.reach : 0; a.cpf = a.net ? a.spend / a.net : 0; a.avg = a.cnt ? a.rev / a.cnt : 0;
+    return a;
+  }
+  function compute(){
+    var ps = PS(), m0 = M0(), months = [], all = [];
+    for (var m = 0; m < 12; m++) all.push(monthAgg(m, ps));
+    months = all.slice(m0);
+    var t = {net:0, spend:0, reach:0, eng:0, posts:0, clicks:0, leads:0, sales:0, n:[0,0,0,0], R:[0,0,0,0], E:[0,0,0,0], rev:0, cnt:0, paid:0};
+    months.forEach(function(a){ ['net','spend','reach','eng','posts','clicks','leads','sales','rev','cnt','paid'].forEach(function(k){ t[k] += a[k]; }); for (var f = 0; f < 4; f++){ t.n[f] += a.n[f]; t.R[f] += a.R[f]; t.E[f] += a.E[f]; } });
+    t.folEnd = months[months.length - 1].fol; t.folStart = t.folEnd - t.net;
+    t.er = t.reach ? t.eng / t.reach : 0; t.cpf = t.net ? t.spend / t.net : 0; t.avg = t.cnt ? t.rev / t.cnt : 0;
+    var perP = PL.map(function(p, pi){ var a = {pi:pi, net:0, spend:0, reach:0, eng:0, rev:0, adReach:0, cnt:0};
+      for (var m = m0; m < 12; m++){ var o = DATA[pi][m]; a.net += o.net; a.spend += o.spend; a.reach += o.reach; a.eng += o.eng; }
+      ADS.forEach(function(x){ if (x.p === pi && x.m >= m0){ a.rev += x.price; a.adReach += x.reach; a.cnt++; } });
+      a.folEnd = DATA[pi][11].fol; a.folStart = a.folEnd - a.net; a.growth = a.net / a.folStart; a.cpf = a.spend / a.net; a.cpm = a.adReach ? a.rev / a.adReach * 1000 : 0; return a; });
+    return {ps:ps, m0:m0, months:months, t:t, perP:perP, heat:heat(ps, m0)};
+  }
+  function heat(ps, m0){
+    var H = [];
+    for (var d = 0; d < 7; d++){ var row = [];
+      for (var h = 0; h < 9; h++){ var num = 0, den = 0;
+        for (var m = m0; m < 12; m++) ps.forEach(function(pi){ var p = PL[pi], w = DATA[pi][m].reach;
+          num += w * p.erAvg * DF[d] * p.hf[h] * (0.86 + 0.28 * rr(pi, m, 300 + d * 9 + h)); den += w; });
+        row.push(num / den); }
+      H.push(row); }
+    return H;
+  }
+
+  /* ---------- шапка-паспорт ---------- */
+  function passport(){
+    var tot = 0, f = PL.map(function(p, i){ var v = DATA[i][11].fol; tot += v; return v; });
+    $('#pTotal').textContent = nf(tot);
+    $('#pBar').innerHTML = PL.map(function(p, i){ return '<i style="flex:' + f[i] + ' 1 0;background:' + p.c + ';opacity:' + (st.p === 'all' || +st.p === i ? 1 : .3) + '"></i>'; }).join('');
+    $('#pList').innerHTML = PL.map(function(p, i){ return '<span><i style="background:' + p.c + '"></i>' + p.n + ' ' + cp(f[i]) + '</span>'; }).join('');
+  }
+
+  /* ---------- KPI ---------- */
+  function spark(vals, color){
+    var w = 200, h = 34, mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), rg = (mx - mn) || 1;
+    var pts = vals.map(function(v, i){ return (vals.length > 1 ? i * w / (vals.length - 1) : w / 2).toFixed(1) + ',' + (h - 4 - (v - mn) / rg * (h - 8)).toFixed(1); });
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="' + color + '" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" points="' + pts.join(' ') + '"/></svg>';
+  }
+  function kpis(R){
+    var ms = R.months, f = ms[0], l = ms[ms.length - 1], t = R.t, lab = MON[11] + ' к ' + MON[R.m0].toLowerCase() + ': ';
+    function delta(a, b, isPct, goodUp){
+      var d = isPct ? b - a : chg(a, b), good = goodUp ? d >= 0 : d <= 0;
+      if (Math.abs(d) < (isPct ? .0005 : .005)) return '<span class="d flat">' + lab + 'без изменений</span>';
+      return '<span class="d ' + (good ? 'up' : 'down') + '">' + lab + (isPct ? pp(d) : signed(d)) + '</span>'; }
+    var tiles = [
+      ['Подписчики', nf(t.folEnd), '<span class="d up">+' + nf(t.net) + ' за период (' + signed(t.net / t.folStart) + ')</span>', ms.map(function(a){ return a.fol; }), '#2457F0'],
+      ['Охват публикаций', cp(t.reach), delta(f.reach, l.reach, false, true), ms.map(function(a){ return a.reach; }), '#2AA3E0'],
+      ['ER по охвату', pct(t.er, 2), delta(f.er, l.er, true, true), ms.map(function(a){ return a.er; }), '#0E8A5F'],
+      ['Стоимость подписчика', nf(t.cpf, t.cpf < 100 ? 1 : 0) + ' ₽', delta(f.cpf, l.cpf, false, false), ms.map(function(a){ return a.cpf; }), '#9B7BEA'],
+      ['Доход от интеграций', money(t.rev), delta(f.rev, l.rev, false, true), ms.map(function(a){ return a.rev; }), '#E39A22'],
+      ['Чек интеграции', money(t.avg), '<span class="d flat">' + t.cnt + ' ' + plural(t.cnt, 'интеграция', 'интеграции', 'интеграций') + ' за период</span>', ms.map(function(a){ return a.avg; }), '#C2459B']
+    ];
+    $('#kpis').innerHTML = tiles.map(function(x){ return '<div class="kpi"><small>' + x[0] + '</small><b>' + x[1] + '</b>' + x[2] + spark(x[3], x[4]) + '</div>'; }).join('');
+  }
+
+  /* ---------- общие для графиков ---------- */
+  function niceStep(x){ if (x <= 0) return 1; var p = Math.pow(10, Math.floor(Math.log10(x))), n = x / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
+  function axis(v){ if (v >= 1e6) return nf(v / 1e6, v % 1e6 ? 1 : 0) + ' млн'; if (v >= 1e3) return nf(v / 1e3) + ' тыс.'; return nf(v); }
+  function placeTip(tip, box, cx, topY){
+    var W = box.clientWidth, tw = tip.offsetWidth, left = Math.min(Math.max(cx - tw / 2, 0), W - tw);
+    tip.style.left = left + 'px'; tip.style.top = Math.max(topY - tip.offsetHeight - 10, 0) + 'px'; }
+  function bindCols(box, tip, fill){
+    [].forEach.call(box.querySelectorAll('.col'), function(g){
+      function show(){ var r = fill(+g.dataset.j); tip.innerHTML = r.html; tip.classList.add('on'); placeTip(tip, box, r.x, r.y); }
+      g.addEventListener('mouseenter', show); g.addEventListener('focus', show); g.addEventListener('click', show);
+      g.addEventListener('mouseleave', function(){ tip.classList.remove('on'); }); g.addEventListener('blur', function(){ tip.classList.remove('on'); });
+    });
+  }
+
+  /* ---------- график 1: охват и подписчики ---------- */
+  var box1 = $('#chart1'), tip1 = $('#tip1');
+  function chart1(R){
+    var ms = R.months, ps = R.ps, stack = ps.length > 1;
+    $('#legend1').innerHTML = (stack ? ps.map(function(pi){ return '<span><i style="background:' + PL[pi].c + '"></i>' + PL[pi].n + '</span>'; }).join('') : '<span><i style="background:' + PL[ps[0]].c + '"></i>Охват ' + PL[ps[0]].n + '</span>') +
+      '<span><i class="line" style="background:var(--ink)"></i>Подписчики</span>';
+    var old0 = box1.querySelector('svg'); if (old0) old0.remove();
+    var W = Math.max(box1.clientWidth, 280), small = W < 520, H = small ? 260 : (W < 700 ? 320 : 400);
+    if (innerWidth > 980){ var pan = box1.parentNode, free = pan.getBoundingClientRect().bottom - box1.getBoundingClientRect().top - 22; if (free > H) H = Math.min(Math.round(free), 640); }
+    var pl = small ? 46 : 58, pr = small ? 50 : 62, pt = 14, pb = 30;
+    var maxR = Math.max.apply(null, ms.map(function(a){ return a.reach; })), step = niceStep(maxR / 4), top = Math.ceil(maxR / step) * step;
+    var y = function(v){ return pt + (H - pt - pb) * (1 - v / top); };
+    var fols = ms.map(function(a){ return a.fol; }), fs = [ms[0].fol - ms[0].net].concat(fols), fmin = Math.min.apply(null, fs), fmax = Math.max.apply(null, fs);
+    var fstep = niceStep((fmax - fmin) / 3 || 1), flo = Math.floor(fmin / fstep) * fstep, fhi = flo + fstep * 4;
+    if (fhi < fmax) fhi = Math.ceil(fmax / fstep) * fstep;
+    var y2 = function(v){ return pt + (H - pt - pb) * (1 - (v - flo) / (fhi - flo)); };
+    var cw = (W - pl - pr) / ms.length, bw = Math.min(cw * .58, 56);
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Охват по месяцам и число подписчиков">';
+    for (var g = 0; g <= top + 1; g += step){
+      s += '<line class="gl" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(g) + '" y2="' + y(g) + '"/>';
+      s += '<text class="ax" x="' + (pl - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end" font-size="12">' + axis(g) + '</text>';
+      var fv = flo + (fhi - flo) * g / top;
+      s += '<text class="ax" x="' + (W - pr + 8) + '" y="' + (y(g) + 4) + '" font-size="12">' + axis(fv) + '</text>';
+    }
+    var line = [], every = small && ms.length > 6 ? 2 : 1;
+    ms.forEach(function(a, j){
+      var m = R.m0 + j, cx = pl + cw * j + cw / 2, x = cx - bw / 2, acc = 0;
+      s += '<g class="col" tabindex="0" data-j="' + j + '" aria-label="' + MONF[m] + ': охват ' + cp(a.reach) + ', подписчиков ' + nf(a.fol) + '">';
+      s += '<rect class="hit" x="' + (pl + cw * j + 1) + '" y="' + pt + '" width="' + (cw - 2) + '" height="' + (H - pt - pb) + '" rx="8" fill="transparent"/>';
+      a.byP.forEach(function(b, k){ var y0 = y(acc), y1 = y(acc + b.reach); acc += b.reach;
+        s += '<rect x="' + x + '" y="' + y1 + '" width="' + bw + '" height="' + Math.max(y0 - y1 - (k ? 1.5 : 0), 0) + '" fill="' + PL[b.pi].c + '" rx="3"/>'; });
+      if (j % every === 0 || j === ms.length - 1) s += '<text class="ax" x="' + cx + '" y="' + (H - 9) + '" text-anchor="middle" font-size="12.5" style="font-weight:700">' + MON[m] + '</text>';
+      s += '</g>';
+      line.push([cx, y2(a.fol)]);
+    });
+    var pts = line.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    s += '<polyline fill="none" stroke="var(--panel)" style="stroke:var(--panel)" stroke-width="7" stroke-linejoin="round" points="' + pts + '"/>';
+    s += '<polyline fill="none" style="stroke:var(--ink)" stroke-width="3" stroke-linejoin="round" points="' + pts + '"/>';
+    line.forEach(function(p){ s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" style="fill:var(--dot);stroke:var(--ink)" stroke-width="2.5" pointer-events="none"/>'; });
+    s += '</svg>';
+    var old = box1.querySelector('svg'); if (old) old.remove();
+    box1.insertAdjacentHTML('afterbegin', s); tip1.classList.remove('on');
+    bindCols(box1, tip1, function(j){ var a = ms[j], m = R.m0 + j, h = '<b>' + MONF[m] + '</b>';
+      if (stack) a.byP.forEach(function(b){ h += '<div><span>' + PL[b.pi].n + '</span>' + cp(b.reach) + '</div>'; });
+      h += '<div><span>Охват</span>' + cp(a.reach) + '</div><div><span>Подписчики</span>' + nf(a.fol) + '</div><div><span>Прирост</span>+' + nf(a.net) + '</div><div><span>ER</span>' + pct(a.er, 2) + '</div>';
+      return {html:h, x:pl + cw * j + cw / 2, y:Math.min(y(a.reach), y2(a.fol))}; });
+  }
+
+  /* ---------- ER по форматам ---------- */
+  function formats(R){
+    var t = R.t;
+    $('#fmts').innerHTML = [0,1,2,3].filter(function(f){ return t.n[f] > 0; }).map(function(f){
+      var er = t.E[f] / t.R[f], rs = t.R[f] / t.reach, ns = t.n[f] / t.posts;
+      return '<div class="fmt"><h3>' + FM[f] + '<small>' + nf(t.n[f]) + ' ' + plural(t.n[f], 'публикация', 'публикации', 'публикаций') + '</small></h3><div class="er">' + pct(er, 1) + '<small>ER</small></div>' +
+        '<div class="bars"><div class="br"><span>Доля охвата</span><div class="t"><i style="width:' + (rs * 100).toFixed(1) + '%;background:' + FMC[f] + '"></i></div><b>' + pct(rs, 0) + '</b></div>' +
+        '<div class="br"><span>Доля публикаций</span><div class="t"><i style="width:' + (ns * 100).toFixed(1) + '%;background:' + FMC[f] + ';opacity:.45"></i></div><b>' + pct(ns, 0) + '</b></div></div></div>';
+    }).join('');
+  }
+
+  /* ---------- тепловая карта ---------- */
+  var tip2 = $('#tip2');
+  function heatmap(R){
+    var Hm = R.heat, mn = Infinity, mx = -Infinity, best = [0,0], tot = 0;
+    Hm.forEach(function(row, d){ row.forEach(function(v, h){ tot += v; if (v < mn) mn = v; if (v > mx){ mx = v; best = [d, h]; } }); });
+    var avg = tot / 63, s = '<div class="hl" aria-hidden="true"></div>';
+    for (var h = 0; h < 9; h++) s += '<div class="hl" aria-hidden="true">' + ('0' + (7 + 2 * h)).slice(-2) + '</div>';
+    Hm.forEach(function(row, d){
+      s += '<div class="hl d">' + DAYS[d] + '</div>';
+      row.forEach(function(v, h){ var lo = document.documentElement.getAttribute('data-theme') === 'dark' ? .2 : .1, a = lo + (1 - lo) * (v - mn) / ((mx - mn) || 1), isB = d === best[0] && h === best[1];
+        s += '<button type="button" class="cell' + (isB ? ' best' : '') + '" data-d="' + d + '" data-h="' + h + '" style="background:rgba(var(--heat),' + a.toFixed(3) + ')" aria-label="' + DAYF[d] + ', ' + slot(h) + ': ER ' + pct(v, 2) + '"></button>'; });
+    });
+    var box = $('#heat'); box.innerHTML = s; tip2.classList.remove('on');
+    [].forEach.call(box.querySelectorAll('.cell'), function(c){
+      function show(){ var d = +c.dataset.d, h = +c.dataset.h, v = Hm[d][h];
+        tip2.innerHTML = '<b>' + cap(DAYF[d]) + ', ' + slot(h) + '</b><div><span>Средний ER</span>' + pct(v, 2) + '</div><div><span>К среднему</span>' + signed(v / avg - 1) + '</div>';
+        tip2.classList.add('on'); var wrap = tip2.parentNode, rb = wrap.getBoundingClientRect(), cb = c.getBoundingClientRect();
+        placeTip(tip2, wrap, cb.left - rb.left + cb.width / 2, cb.top - rb.top); }
+      c.addEventListener('mouseenter', show); c.addEventListener('focus', show); c.addEventListener('click', show);
+      c.addEventListener('mouseleave', function(){ tip2.classList.remove('on'); }); c.addEventListener('blur', function(){ tip2.classList.remove('on'); });
+    });
+    var worst = [0,0]; Hm.forEach(function(row, d){ row.forEach(function(v, h){ if (v === mn) worst = [d, h]; }); });
+    $('#hbest').innerHTML = 'Лучшее окно: <b>' + DAYF[best[0]] + ', ' + slot(best[1]) + '</b>, ER ' + pct(mx, 2) + ', это в ' + nf(mx / avg, 1) + ' раза выше среднего. Слабее всего ' + DAYF[worst[0]] + ', ' + slot(worst[1]) + '.';
+    R.best = {d:best[0], h:best[1], v:mx, avg:avg};
+  }
+  function slot(h){ var a = 7 + 2 * h, b = a + 2; return ('0' + a).slice(-2) + ':00-' + (b === 25 ? '01' : ('0' + b).slice(-2)) + ':00'; }
+
+  /* ---------- воронка ---------- */
+  function funnel(R){
+    var t = R.t, steps = [['Охват', t.reach], ['Переходы по ссылке', t.clicks], ['Заявки на урок', t.leads], ['Покупки курса', t.sales]];
+    var widths = innerWidth < 520 ? [100, 90, 80, 70] : [100, 82, 66, 52], cols = ['#2457F0', '#2A6FE6', '#2A8FD8', '#0FA89A'];
+    var conv = [t.clicks / t.reach, t.leads / t.clicks, t.sales / t.leads], bench = [.008, .08, .28], weak = -1, wr = 1;
+    conv.forEach(function(c, i){ var r = c / bench[i]; if (r < wr){ wr = r; weak = i; } });
+    var s = '';
+    steps.forEach(function(x, i){
+      s += '<div class="fs"><div class="shape" style="width:' + widths[i] + '%;background:' + cols[i] + '"><span>' + x[0] + '</span><b>' + (i ? nf(x[1]) : cp(x[1])) + '</b></div></div>';
+      if (i < 3) s += '<div class="conv' + (i === weak ? ' weak' : '') + '">конверсия ' + pct(conv[i], conv[i] < .01 ? 2 : 1) + (i === weak ? ', слабое место' : '') + '</div>';
+    });
+    $('#funnel').innerHTML = s;
+    $('#frev').innerHTML = '<span>Выручка курса: <b>' + money(t.sales * 2490) + '</b></span><span>С 1 000 охвата: <b>' + nf(t.sales * 2490 / t.reach * 1000, 1) + ' ₽</b></span>';
+    R.funnel = {conv:conv, weak:weak, bench:bench};
+  }
+
+  /* ---------- доход от интеграций ---------- */
+  var box3 = $('#chart3'), tip3 = $('#tip3');
+  function chart3(R){
+    var ms = R.months, W = Math.max(box3.clientWidth, 260), small = W < 520, H = small ? 220 : 280, pl = small ? 46 : 58, pr = 6, pt = 12, pb = 28;
+    var max = Math.max.apply(null, ms.map(function(a){ return a.rev; })) || 1, step = niceStep(max / 4), top = Math.ceil(max / step) * step;
+    var y = function(v){ return pt + (H - pt - pb) * (1 - v / top); }, cw = (W - pl - pr) / ms.length, bw = Math.min(cw * .58, 48), every = small && ms.length > 6 ? 2 : 1;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Доход от интеграций по месяцам">';
+    for (var g = 0; g <= top + 1; g += step){ s += '<line class="gl" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text class="ax" x="' + (pl - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end" font-size="12">' + axis(g) + '</text>'; }
+    ms.forEach(function(a, j){ var m = R.m0 + j, cx = pl + cw * j + cw / 2, x = cx - bw / 2, yp = y(a.paid), yr = y(a.rev);
+      s += '<g class="col" tabindex="0" data-j="' + j + '" aria-label="' + MONF[m] + ': ' + money(a.rev) + ', оплачено ' + money(a.paid) + '">';
+      s += '<rect class="hit" x="' + (pl + cw * j + 1) + '" y="' + pt + '" width="' + (cw - 2) + '" height="' + (H - pt - pb) + '" rx="8" fill="transparent"/>';
+      if (a.paid) s += '<rect x="' + x + '" y="' + yp + '" width="' + bw + '" height="' + (y(0) - yp) + '" style="fill:var(--blue)" rx="3"/>';
+      if (a.rev > a.paid) s += '<rect x="' + x + '" y="' + yr + '" width="' + bw + '" height="' + Math.max(yp - yr - (a.paid ? 1.5 : 0), 0) + '" style="fill:var(--amber)" rx="3"/>';
+      if (j % every === 0 || j === ms.length - 1) s += '<text class="ax" x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12.5" style="font-weight:700">' + MON[m] + '</text>';
+      s += '</g>'; });
+    s += '</svg>';
+    var old = box3.querySelector('svg'); if (old) old.remove();
+    box3.insertAdjacentHTML('afterbegin', s); tip3.classList.remove('on');
+    bindCols(box3, tip3, function(j){ var a = ms[j], m = R.m0 + j;
+      return {html:'<b>' + MONF[m] + '</b><div><span>Интеграций</span>' + a.cnt + '</div><div><span>Сумма</span>' + money(a.rev) + '</div><div><span>Оплачено</span>' + money(a.paid) + '</div>' + (a.rev > a.paid ? '<div><span>Ждём</span>' + money(a.rev - a.paid) + '</div>' : '') + '<div><span>Средний чек</span>' + money(a.avg) + '</div>',
+        x:pl + cw * j + cw / 2, y:y(a.rev)}; });
+  }
+
+  /* ---------- таблицы ---------- */
+  function head(table, cols, so){
+    table.querySelector('thead').innerHTML = '<tr>' + cols.map(function(c){
+      if (!c[2]) return '<th scope="col"><span>' + c[1] + '</span></th>';
+      return '<th scope="col"' + (c[0] === so.k ? ' aria-sort="' + (so.dir < 0 ? 'descending' : 'ascending') + '"' : '') + '><button type="button" data-k="' + c[0] + '">' + c[1] + '</button></th>'; }).join('') + '</tr>';
+  }
+  function sortable(table, so, redraw){
+    table.addEventListener('click', function(e){ var b = e.target.closest('th button'); if (!b) return; var k = b.dataset.k;
+      if (so.k === k) so.dir *= -1; else { so.k = k; so.dir = (k === 'adv' || k === 'stn') ? 1 : -1; }
+      redraw(); var nb = table.querySelector('th button[data-k="' + k + '"]'); if (nb) nb.focus(); });
+  }
+  var STN = {ok:'Оплачено', half:'Предоплата 50%', wait:'Ждём оплату'}, STO = {wait:0, half:1, ok:2};
+  var ACOLS = [['adv','Рекламодатель',1], ['p','Площадка',1], ['date','Выход',1], ['price','Цена',1], ['reach','Охват',1], ['cpm','CPM',1], ['stn','Статус оплаты',1]];
+  function adsTable(R){
+    var tb = $('#ads'), k = sortA.k, d = sortA.dir;
+    var list = ADS.filter(function(x){ return x.m >= R.m0 && R.ps.indexOf(x.p) >= 0; }).map(function(x){ x.advn = ADV[x.adv][0]; x.stn = STO[x.st]; return x; });
+    list.sort(function(a, b){ var x = k === 'adv' ? a.advn : a[k], y = k === 'adv' ? b.advn : b[k]; if (typeof x === 'string') return x.localeCompare(y, 'ru') * d; return (x - y) * d || (b.date - a.date); });
+    head(tb, ACOLS, sortA);
+    tb.querySelector('tbody').innerHTML = list.length ? list.map(function(x){ var p = PL[x.p];
+      return '<tr><td>' + ADV[x.adv][0] + '<small>' + ADV[x.adv][1] + '</small></td><td class="l"><span class="pt"><i style="background:' + p.c + '"></i>' + p.n + '</span><small class="n">' + x.fmt + '</small></td><td>' + x.day + ' ' + MON[x.m].toLowerCase() + '.</td><td>' + nf(x.price) + ' ₽</td><td>' + cp(x.reach) + '</td><td>' + nf(x.cpm) + ' ₽</td><td><span class="st ' + x.st + '">' + STN[x.st] + '</span></td></tr>'; }).join('')
+      : '<tr><td colspan="7">Интеграций за период нет</td></tr>';
+    var rev = 0, paid = 0, wait = 0, reach = 0; list.forEach(function(x){ rev += x.price; paid += x.paid; reach += x.reach; if (x.st !== 'ok') wait++; });
+    $('#adsum').innerHTML = '<span class="chip">Договоров на ' + money(rev) + '</span><span class="chip">Средний CPM ' + nf(reach ? rev / reach * 1000 : 0) + ' ₽</span>' + (rev > paid ? '<span class="chip warn">Ждём ' + money(rev - paid) + ' от ' + wait + ' ' + plural(wait, 'рекламодателя', 'рекламодателей', 'рекламодателей') + '</span>' : '');
+    R.ads = {rev:rev, paid:paid, wait:wait, reach:reach};
+  }
+  var PCOLS = [['title','Публикация',0], ['reach','Охват',1], ['er','ER',1], ['saves','Сохранения',1], ['clicks','Переходы',1]];
+  function postsTable(R){
+    var tb = $('#posts'), k = sortP.k;
+    var list = POSTS.filter(function(x){ return x.m >= R.m0 && R.ps.indexOf(x.p) >= 0; });
+    list.sort(function(a, b){ return b[k] - a[k]; });
+    if (R.ps.length > 1){ var cnt = {}; list = list.filter(function(x){ cnt[x.p] = (cnt[x.p] || 0) + 1; return cnt[x.p] <= 3; }); }
+    list = list.slice(0, 15);
+    if (sortP.dir > 0) list.reverse();
+    head(tb, PCOLS, sortP);
+    tb.querySelector('tbody').innerHTML = list.map(function(x){ var p = PL[x.p];
+      return '<tr><td>' + x.title + '<small><span class="pt" style="font-weight:600"><i style="background:' + p.c + '"></i>' + p.n + '</span> · ' + p.fmtN[x.f] + ' · ' + x.day + ' ' + MON[x.m].toLowerCase() + '.</small></td><td>' + cp(x.reach) + '</td><td>' + pct(x.er, 1) + '</td><td>' + nf(x.saves) + '</td><td>' + nf(x.clicks) + '</td></tr>'; }).join('');
+    $('#postsSub').textContent = (R.ps.length > 1 ? 'Лучшие 3 с каждой площадки. ' : '') + 'Сортировка по охвату, ER, сохранениям и переходам: нажмите на заголовок';
+    var shortN = list.filter(function(x){ return x.f === 0; }).length;
+    $('#postsum').innerHTML = '<span class="chip">Коротких видео в топе: ' + shortN + ' из ' + list.length + '</span>';
+  }
+  sortable($('#ads'), sortA, function(){ adsTable(last); });
+  sortable($('#posts'), sortP, function(){ postsTable(last); });
+
+  /* ---------- выводы ---------- */
+  function notes(R){
+    var out = [], t = R.t, ps = R.ps, one = ps.length === 1, name = one ? PL[ps[0]].n : 'по всем площадкам';
+    // 1. формат с лучшей отдачей
+    var bestF = -1, ratio = 0;
+    [0,1,2,3].forEach(function(f){ if (!t.n[f]) return; var r = (t.R[f] / t.reach) / (t.n[f] / t.posts); if (r > ratio){ ratio = r; bestF = f; } });
+    if (bestF >= 0){
+      var rs = t.R[bestF] / t.reach, ns = t.n[bestF] / t.posts;
+      out.push((bestF === 0 ? 'Reels/Shorts' : cap(FMS[bestF])) + ' дают <b>' + pct(rs, 0) + ' охвата</b> при ' + pct(ns, 0) + ' публикаций' + (one ? ' в ' + PL[ps[0]].n : '') + '. ' +
+        (bestF === 0 ? 'Сдвиньте контент-план: 2-3 коротких видео в неделю дадут больше охвата, чем столько же сторис.' : 'Этот формат стоит делать чаще, а слабые форматы сократить.'));
+    }
+    var weakF = -1, wer = 1; [0,1,2,3].forEach(function(f){ if (t.n[f] / t.posts > .2){ var e = t.E[f] / t.R[f]; if (e < wer){ wer = e; weakF = f; } } });
+    if (weakF >= 0 && weakF !== bestF && wer < t.er * .7) out.push(cap(FMS[weakF]) + ': ' + pct(t.n[weakF] / t.posts, 0) + ' публикаций, но ER всего <b>' + pct(wer, 1) + '</b> против ' + pct(t.er, 1) + ' в среднем. Добавьте опросы и вопросы, чтобы зрители реагировали.');
+    // 2. время
+    var b = R.best; out.push('Лучшее время выхода: <b>' + DAYF[b.d] + ', ' + slot(b.h) + '</b>. ER там в ' + nf(b.v / b.avg, 1) + ' раза выше среднего: ставьте на это окно главную публикацию недели.');
+    // 3. рост
+    if (!one){
+      var pp2 = R.perP.slice().sort(function(a, b){ return b.growth - a.growth; }), fast = pp2[0], slow = pp2[pp2.length - 1], cheap = R.perP.slice().sort(function(a, b){ return a.cpf - b.cpf; })[0];
+      out.push(PL[fast.pi].n + ' растёт быстрее всех: <b>' + signed(fast.growth) + '</b> подписчиков за период, медленнее всего ' + PL[slow.pi].n + ' (' + signed(slow.growth) + '). Самый дешёвый подписчик в ' + PL[cheap.pi].n + ': ' + nf(cheap.cpf) + ' ₽.');
+    } else {
+      var ms = R.months, f0 = ms[0], l0 = ms[ms.length - 1];
+      out.push(PL[ps[0]].n + ': <b>+' + nf(t.net) + '</b> подписчиков (' + signed(t.net / t.folStart) + '). Стоимость подписчика ' + (l0.cpf > f0.cpf * 1.05 ? 'выросла' : l0.cpf < f0.cpf * .95 ? 'снизилась' : 'держится') + ': ' + nf(f0.cpf) + ' ₽ в ' + MONP[R.m0] + ' и ' + nf(l0.cpf) + ' ₽ в ноябре.');
+    }
+    // 4. интеграции
+    if (R.ads && R.ads.rev){
+      var wait = R.ads.rev - R.ads.paid;
+      if (!one){ var cp2 = R.perP.filter(function(a){ return a.cnt; }).sort(function(a, b){ return b.cpm - a.cpm; });
+        if (cp2.length > 1) out.push('Интеграции принесли <b>' + money(R.ads.rev) + '</b>. Дороже всего 1 000 просмотров продаётся в ' + PL[cp2[0].pi].n + ' (CPM ' + nf(cp2[0].cpm) + ' ₽), дешевле в ' + PL[cp2[cp2.length - 1].pi].n + ' (' + nf(cp2[cp2.length - 1].cpm) + ' ₽): там можно поднять прайс.'); }
+      else out.push('Интеграции в ' + PL[ps[0]].n + ' принесли <b>' + money(R.ads.rev) + '</b>, средний чек ' + money(t.avg) + ', CPM ' + nf(R.ads.rev / R.ads.reach * 1000) + ' ₽.');
+      if (wait > 0) out.push('Ждём оплату <b>' + money(wait) + '</b> от ' + R.ads.wait + ' ' + plural(R.ads.wait, 'рекламодателя', 'рекламодателей', 'рекламодателей') + ' за октябрь и ноябрь. Отправьте отчёты по охвату и напомните о сроках.');
+    }
+    // 5. воронка
+    var F = R.funnel, c = F.conv;
+    if (F.weak === 0) out.push('Слабое место воронки: из охвата на ссылку переходит <b>' + pct(c[0], 2) + '</b>. Ставьте ссылку на бесплатный урок в первые строки, в закреп и в конец коротких видео.');
+    else if (F.weak === 1) out.push('Переходы есть, но заявку оставляет только <b>' + pct(c[1], 1) + '</b>. Упростите страницу урока: одно поле и понятная выгода.');
+    else if (F.weak === 2) out.push('До оплаты курса доходит <b>' + pct(c[2], 1) + '</b> заявок. Нужна короткая цепочка писем или сообщений после бесплатного урока.');
+    $('#notes').innerHTML = out.slice(0, 6).map(function(x){ return '<li class="flash">' + x + '</li>'; }).join('');
+    $('#notesSub').textContent = (st.per === 12 ? 'Декабрь 2025 - ноябрь 2026' : cap(MONL[R.m0]) + ' - ноябрь 2026') + ', ' + (one ? PL[ps[0]].n : 'все площадки');
+  }
+
+  var last;
+  function render(){ syncUI(); passport(); last = compute(); kpis(last); formats(last); heatmap(last); funnel(last); chart3(last); adsTable(last); postsTable(last); notes(last); chart1(last); }
+  var rt, lw = innerWidth; addEventListener('resize', function(){ if (innerWidth === lw) return; lw = innerWidth; clearTimeout(rt); rt = setTimeout(function(){ chart1(last); chart3(last); }, 120); });
+  render();
+})();
+</script>
+</body>
+</html>
