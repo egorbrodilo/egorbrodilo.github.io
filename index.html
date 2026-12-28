@@ -17,14 +17,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Егор Бродило: сложные сайты, 3D, презентации и аналитика. Быстро</title>
-<meta name="description" content="Делаю то, что другим кажется невозможным, и быстро: 3D-конфигуратор руля меньше чем за сутки, сайты без шаблонов, карточки WB и Ozon, презентации, аналитика и ИИ-автоматизация.">
+<meta name="description" content="Делаю то, что другим кажется невозможным, и быстро: четыре сайта меньше чем за час, каждый с нуля и без шаблонов, карточки WB и Ozon, презентации, аналитика и ИИ-автоматизация.">
 <script>
 (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
 </script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Егор Бродило: делаю то, что другим кажется невозможным. Быстро">
-<meta property="og:description" content="3D-конфигуратор руля меньше чем за сутки, сайты без шаблонов, карточки, презентации и ИИ-автоматизация.">
-<meta property="og:image" content="https://egorbrodilo.github.io/img/og-home.jpg">
+<meta property="og:description" content="Четыре сайта меньше чем за час, каждый с нуля и без шаблонов, карточки, презентации и ИИ-автоматизация.">
+<meta property="og:image" content="https://egorbrodilo.github.io/img/og-home4.jpg">
 <meta property="og:url" content="https://egorbrodilo.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -449,14 +449,16 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
 .river-tilt{display:flex;flex-direction:column;gap:18px;transform:rotateX(var(--rx,16deg)) rotateY(var(--ry,0deg)) rotateZ(-4deg) scale(1.08);transform-origin:50% 20%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);opacity:0;animation:stfade 1.4s .25s forwards}
 @keyframes stfade{to{opacity:1}}
 .row{--h:210px;position:relative;transform:translate3d(var(--shift,0px),0,0)}
-.track{display:flex;gap:18px;width:max-content;animation:flow var(--dur,80s) linear infinite}
+.track{display:flex;gap:18px;padding:0 18px 0 0;width:max-content;animation:flow calc(var(--dur,80s)*2) linear infinite}
 .row[data-dir="rev"] .track{animation-direction:reverse}
+.row[data-dir="rev"]{margin-left:-400px}
 .river.paused .track{animation-play-state:paused}
 .row:hover .track{animation-play-state:paused}
 @keyframes flow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .tile{position:relative;flex:none;height:var(--h);border-radius:18px;overflow:hidden;background:#2A2622;text-decoration:none;color:#fff;
   box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 50px -28px rgba(0,0,0,.7);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
-.tile.t-l{aspect-ratio:854/480}.tile.t-w{aspect-ratio:16/10}.tile.t-sq{aspect-ratio:1}.tile.t-p{aspect-ratio:3/4}
+/* ширина числом: с aspect-ratio Safari неверно считает max-content, и строка пустела */
+.tile.t-l{width:calc(var(--h)*1.779)}.tile.t-w{width:calc(var(--h)*1.6)}.tile.t-sq{width:var(--h)}.tile.t-p{width:calc(var(--h)*.75)}
 .tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1);outline:1px solid rgba(255,255,255,.08);outline-offset:-1px;border-radius:inherit}
 .tile .cap{position:absolute;left:10px;right:10px;bottom:10px;padding:10px 12px;border-radius:12px;background:rgba(24,21,19,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   opacity:0;transform:translateY(8px);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1);line-height:1.25}
@@ -538,7 +540,7 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
   .river{min-height:0;height:330px;margin-top:34px;-webkit-mask-image:none;mask-image:none}
   .river-tilt{transform:rotateX(10deg) rotateZ(-4deg) scale(1.12);gap:12px}
   .row{--h:142px}
-  .track{gap:12px}
+  .track{gap:12px;padding-right:12px}
   .row-3{display:none}
   .tile{border-radius:13px}
   .tile .cap{display:none}
@@ -556,6 +558,21 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
   .river-pause{display:none}
   .tile,.tile img{transition:none}
 }
+/* ===== 28.12: четыре сайта вживую ===== */
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:clamp(30px,4.5vh,56px)}
+.q{position:relative;display:block;color:#F6F1EA;text-decoration:none;opacity:0;animation:stfade .7s forwards}
+.q:nth-child(1){animation-delay:.35s}.q:nth-child(2){animation-delay:.45s}.q:nth-child(3){animation-delay:.55s}.q:nth-child(4){animation-delay:.65s}
+.q-v{display:block;aspect-ratio:9/16;overflow:hidden;background:#2A2622}
+.q video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.q-v::after{content:"";position:absolute;inset:0;aspect-ratio:9/16;box-shadow:inset 0 0 0 0 var(--c);transition:box-shadow .3s}
+.q:hover video{transform:scale(1.025)}
+.q:hover .q-v::after,.q:focus-visible .q-v::after{box-shadow:inset 0 0 0 5px var(--c)}
+.q-t{display:block;padding:16px 16px 4px}
+.q-t b{display:block;font-family:"Manrope",sans-serif;font-size:clamp(19px,1.7vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.q-t>span{display:block;margin-top:4px;font-size:16px;color:#C9BFB3}
+.quad-n{margin-top:22px;font-size:15px;color:#BDB2A6}
+@media (max-width:760px){.quad{grid-template-columns:1fr 1fr;row-gap:18px}.q-t{padding:12px 12px 0}.q-t>span{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.q{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -592,18 +609,25 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
       <p class="status"><i></i>Беру новые проекты</p>
       <h1 id="hero-title"><span class="ln"><span>Делаю то, что другим</span></span><span class="ln"><span>кажется невозможным.</span></span><span class="ln"><span>Быстро.</span></span></h1>
       <div class="stage-side">
-        <p class="lede">3D-конфигуратор руля собрал меньше чем за сутки, 16 превью для YouTube сделал за вечер. Каждый проект с нуля под задачу: без шаблонов и конструкторов, на ИИ-разработке и своей системе автоматизации.</p>
+        <p class="lede">Четыре сайта ниже собраны вживую меньше чем за час: 90 правок подряд, без шаблонов и конструкторов. Откройте любой и попробуйте сами.</p>
         <div class="actions">
-          <a class="btn st-main" href="#cases">Смотреть работы</a>
+          <a class="btn st-main" href="#works">Все работы</a>
           <a class="btn st-ghost" href="#contact">Обсудить задачу</a>
         </div>
       </div>
     </div>
+    <div class="quad" id="quad">
+      <a class="q" style="--c:#F0501E" href="massa/" aria-label="Открыть сайт «Масса»: Архитектурное бюро"><span class="q-v"><video muted loop playsinline preload="none" poster="img/four/massa.webp" src="img/four/massa.mp4" width="720" height="1280" aria-hidden="true" tabindex="-1"></video></span><span class="q-t"><b>Масса</b><span>Архитектурное бюро</span></span></a>
+      <a class="q" style="--c:#1C6BEB" href="oblaka/" aria-label="Открыть сайт «Выше облаков»: Отель в горах"><span class="q-v"><video muted loop playsinline preload="none" poster="img/four/oblaka.webp" src="img/four/oblaka.mp4" width="720" height="1280" aria-hidden="true" tabindex="-1"></video></span><span class="q-t"><b>Выше облаков</b><span>Отель в горах</span></span></a>
+      <a class="q" style="--c:#C22557" href="bokal/" aria-label="Открыть сайт «Третий бокал»: Винный бар"><span class="q-v"><video muted loop playsinline preload="none" poster="img/four/bokal.webp" src="img/four/bokal.mp4" width="720" height="1280" aria-hidden="true" tabindex="-1"></video></span><span class="q-t"><b>Третий бокал</b><span>Винный бар</span></span></a>
+      <a class="q" style="--c:#0A8F6B" href="sidim/" aria-label="Открыть сайт «Сидим»: Мебель"><span class="q-v"><video muted loop playsinline preload="none" poster="img/four/sidim.webp" src="img/four/sidim.mp4" width="720" height="1280" aria-hidden="true" tabindex="-1"></video></span><span class="q-t"><b>Сидим</b><span>Мебель</span></span></a>
+    </div>
+    <p class="wrap quad-n">Демо, бренды вымышлены. Сайты работают на компьютере и телефоне.</p>
     <div class="river" id="river" role="region" aria-label="Лента работ: наведите, чтобы рассмотреть">
       <div class="river-tilt" id="riverTilt">
-        <div class="row" data-dir="fwd" style="--dur:86s"><div class="track"><a class="tile t-w" href="ai/#c3"><img src="img/flow/configurator.webp" width="691" height="480" alt="3D-конфигуратор руля. Сайт тюнинг-магазина" loading="eager" decoding="async"><span class="cap"><b>3D-конфигуратор руля</b><span>Сайт тюнинг-магазина</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-perfume-1.webp" width="360" height="480" alt="Парфюм «Ноктюрн». Карточка WB и Ozon" loading="eager" decoding="async"><span class="cap"><b>Парфюм «Ноктюрн»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-l" href="#case-yt"><img src="img/flow/yt-11.webp" width="854" height="480" alt="Превью для YouTube. Деловой канал" loading="eager" decoding="async"><span class="cap"><b>Превью для YouTube</b><span>Деловой канал</span></span></a><a class="tile t-w" href="nocturne/"><img src="img/flow/site-nocturne.webp" width="768" height="480" alt="«Ноктюрн». Сайт парфюмерного дома" loading="eager" decoding="async"><span class="cap"><b>«Ноктюрн»</b><span>Сайт парфюмерного дома</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-jewel-1.webp" width="360" height="480" alt="Кольца «Грань». Карточка WB и Ozon" loading="eager" decoding="async"><span class="cap"><b>Кольца «Грань»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-sq" href="ai/#c3"><img src="img/flow/wheel-gold.webp" width="480" height="480" alt="Руль, кованый карбон. Фотореалистичный рендер" loading="lazy" decoding="async"><span class="cap"><b>Руль, кованый карбон</b><span>Фотореалистичный рендер</span></span></a><a class="tile t-l" href="#case-yt"><img src="img/flow/yt-13.webp" width="854" height="480" alt="Превью для YouTube. Деловой канал" loading="lazy" decoding="async"><span class="cap"><b>Превью для YouTube</b><span>Деловой канал</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-coffee-1.webp" width="360" height="480" alt="Кофе «Помол». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Кофе «Помол»</b><span>Карточка WB и Ozon</span></span></a></div></div>
-        <div class="row" data-dir="rev" style="--dur:74s"><div class="track"><a class="tile t-w" href="forma/"><img src="img/flow/site-forma.webp" width="768" height="480" alt="«Форма». Сайт бюро интерьеров" loading="eager" decoding="async"><span class="cap"><b>«Форма»</b><span>Сайт бюро интерьеров</span></span></a><a class="tile t-sq" href="ai/#c3"><img src="img/flow/wheel-carbon.webp" width="480" height="480" alt="Руль, плетёный карбон. Рендер в Blender" loading="eager" decoding="async"><span class="cap"><b>Руль, плетёный карбон</b><span>Рендер в Blender</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-serum-1.webp" width="360" height="480" alt="Сыворотка «Лума». Карточка WB и Ozon" loading="eager" decoding="async"><span class="cap"><b>Сыворотка «Лума»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-l" href="#case-yt"><img src="img/flow/yt-12.webp" width="854" height="480" alt="Превью для YouTube. Реальное фото, контраст" loading="eager" decoding="async"><span class="cap"><b>Превью для YouTube</b><span>Реальное фото, контраст</span></span></a><a class="tile t-w" href="dashboard/"><img src="img/flow/dashboard.webp" width="768" height="480" alt="Дашборд WB и Ozon. Живая аналитика" loading="eager" decoding="async"><span class="cap"><b>Дашборд WB и Ozon</b><span>Живая аналитика</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-candle-1.webp" width="360" height="480" alt="Свеча «Зола». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Свеча «Зола»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-w" href="ugli/"><img src="img/flow/site-ugli.webp" width="768" height="480" alt="«Угли». Сайт стейкхауса" loading="lazy" decoding="async"><span class="cap"><b>«Угли»</b><span>Сайт стейкхауса</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-watch-1.webp" width="360" height="480" alt="Часы «Пульс». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Часы «Пульс»</b><span>Карточка WB и Ozon</span></span></a></div></div>
-        <div class="row row-3" data-dir="fwd" style="--dur:96s"><div class="track"><a class="tile t-p" href="#w-cards"><img src="img/flow/card-phones-1.webp" width="360" height="480" alt="Наушники «Волна». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Наушники «Волна»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-l" href="#case-yt"><img src="img/flow/yt-16.webp" width="854" height="480" alt="Превью для YouTube. Было и стало" loading="lazy" decoding="async"><span class="cap"><b>Превью для YouTube</b><span>Было и стало</span></span></a><a class="tile t-sq" href="ai/#c3"><img src="img/flow/wheel-silver.webp" width="480" height="480" alt="Руль, карбон и алькантара. Рендер в Blender" loading="lazy" decoding="async"><span class="cap"><b>Руль, карбон и алькантара</b><span>Рендер в Blender</span></span></a><a class="tile t-w" href="arka/"><img src="img/flow/site-arka.webp" width="768" height="480" alt="ARKA. Сайт межкомнатных дверей" loading="lazy" decoding="async"><span class="cap"><b>ARKA</b><span>Сайт межкомнатных дверей</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-cer-1.webp" width="360" height="480" alt="Керамика «Обжиг». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Керамика «Обжиг»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-perfume-2.webp" width="360" height="480" alt="Коллекция ароматов. Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Коллекция ароматов</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-acc-1.webp" width="360" height="480" alt="Сумка «Крой». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Сумка «Крой»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-knit-1.webp" width="360" height="480" alt="Трикотаж «Петля». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Трикотаж «Петля»</b><span>Карточка WB и Ozon</span></span></a></div></div>
+        <div class="row" data-dir="fwd" style="--dur:86s"><div class="track"><a class="tile t-w" href="oblaka/"><img src="img/flow/site-oblaka.webp" width="768" height="480" alt="«Выше облаков». Отель в горах" loading="lazy" decoding="async"><span class="cap"><b>«Выше облаков»</b><span>Отель в горах</span></span></a><a class="tile t-l" href="#case-yt"><img src="img/flow/yt-11.webp" width="854" height="480" alt="Превью для YouTube. Деловой канал" loading="eager" decoding="async"><span class="cap"><b>Превью для YouTube</b><span>Деловой канал</span></span></a><a class="tile t-w" href="sidim/"><img src="img/flow/site-sidim.webp" width="768" height="480" alt="«Сидим». Мебель" loading="lazy" decoding="async"><span class="cap"><b>«Сидим»</b><span>Мебель</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-jewel-1.webp" width="360" height="480" alt="Кольца «Грань». Карточка WB и Ozon" loading="eager" decoding="async"><span class="cap"><b>Кольца «Грань»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-w" href="bokal/"><img src="img/flow/site-bokal.webp" width="768" height="480" alt="«Третий бокал». Винный бар" loading="lazy" decoding="async"><span class="cap"><b>«Третий бокал»</b><span>Винный бар</span></span></a><a class="tile t-l" href="#case-yt"><img src="img/flow/yt-13.webp" width="854" height="480" alt="Превью для YouTube. Деловой канал" loading="lazy" decoding="async"><span class="cap"><b>Превью для YouTube</b><span>Деловой канал</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-coffee-1.webp" width="360" height="480" alt="Кофе «Помол». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Кофе «Помол»</b><span>Карточка WB и Ozon</span></span></a></div></div>
+        <div class="row" data-dir="rev" style="--dur:74s"><div class="track"><a class="tile t-w" href="forma/"><img src="img/flow/site-forma.webp" width="768" height="480" alt="«Форма». Сайт бюро интерьеров" loading="eager" decoding="async"><span class="cap"><b>«Форма»</b><span>Сайт бюро интерьеров</span></span></a><a class="tile t-w" href="massa/"><img src="img/flow/site-massa.webp" width="768" height="480" alt="«Масса». Архитектурное бюро" loading="lazy" decoding="async"><span class="cap"><b>«Масса»</b><span>Архитектурное бюро</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-serum-1.webp" width="360" height="480" alt="Сыворотка «Лума». Карточка WB и Ozon" loading="eager" decoding="async"><span class="cap"><b>Сыворотка «Лума»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-l" href="#case-yt"><img src="img/flow/yt-12.webp" width="854" height="480" alt="Превью для YouTube. Реальное фото, контраст" loading="eager" decoding="async"><span class="cap"><b>Превью для YouTube</b><span>Реальное фото, контраст</span></span></a><a class="tile t-w" href="dashboard/"><img src="img/flow/dashboard.webp" width="768" height="480" alt="Дашборд WB и Ozon. Живая аналитика" loading="eager" decoding="async"><span class="cap"><b>Дашборд WB и Ozon</b><span>Живая аналитика</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-candle-1.webp" width="360" height="480" alt="Свеча «Зола». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Свеча «Зола»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-w" href="ugli/"><img src="img/flow/site-ugli.webp" width="768" height="480" alt="«Угли». Сайт стейкхауса" loading="lazy" decoding="async"><span class="cap"><b>«Угли»</b><span>Сайт стейкхауса</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-watch-1.webp" width="360" height="480" alt="Часы «Пульс». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Часы «Пульс»</b><span>Карточка WB и Ozon</span></span></a></div></div>
+        <div class="row row-3" data-dir="fwd" style="--dur:96s"><div class="track"><a class="tile t-p" href="#w-cards"><img src="img/flow/card-phones-1.webp" width="360" height="480" alt="Наушники «Волна». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Наушники «Волна»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-l" href="#case-yt"><img src="img/flow/yt-16.webp" width="854" height="480" alt="Превью для YouTube. Было и стало" loading="lazy" decoding="async"><span class="cap"><b>Превью для YouTube</b><span>Было и стало</span></span></a><a class="tile t-w" href="oblaka/"><img src="img/flow/site-oblaka.webp" width="768" height="480" alt="«Выше облаков». Отель в горах" loading="lazy" decoding="async"><span class="cap"><b>«Выше облаков»</b><span>Отель в горах</span></span></a><a class="tile t-w" href="arka/"><img src="img/flow/site-arka.webp" width="768" height="480" alt="ARKA. Сайт межкомнатных дверей" loading="lazy" decoding="async"><span class="cap"><b>ARKA</b><span>Сайт межкомнатных дверей</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-cer-1.webp" width="360" height="480" alt="Керамика «Обжиг». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Керамика «Обжиг»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-acc-1.webp" width="360" height="480" alt="Сумка «Крой». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Сумка «Крой»</b><span>Карточка WB и Ozon</span></span></a><a class="tile t-p" href="#w-cards"><img src="img/flow/card-knit-1.webp" width="360" height="480" alt="Трикотаж «Петля». Карточка WB и Ozon" loading="lazy" decoding="async"><span class="cap"><b>Трикотаж «Петля»</b><span>Карточка WB и Ozon</span></span></a></div></div>
       </div>
     </div>
     <div class="wrap river-ctl"><button class="river-pause" id="riverPause" type="button" aria-pressed="false">Остановить ленту</button></div>
@@ -637,19 +661,6 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
         <h2 id="cases-title">Избранные проекты</h2>
         <p>Задача, решение и реальный срок. Все остальные работы ниже, в разделе <a href="#works">«Работы»</a>.</p>
       </div>
-      <article class="case" id="case-wheel">
-        <div class="case-media"><div class="m-duo"><img class="m-main" src="img/flow/f-configurator.webp" width="1200" height="833" alt="Конфигуратор руля на сайте: слева рендер, справа выбор материалов" loading="lazy" decoding="async"><img class="m-phone" src="img/flow/f-configurator-ph.webp" width="390" height="844" alt="Конфигуратор на телефоне" loading="lazy" decoding="async"></div></div>
-        <div class="case-text">
-          <p class="who">Тюнинг-магазин, бренд клиента скрыт</p>
-          <h3>3D-конфигуратор руля</h3>
-          <dl>
-            <div><dt>Задача</dt><dd>Покупатель заказывает руль из карбона, кожи и алькантары, но не может представить результат по описанию.</dd></div>
-            <div><dt>Что сделали</dt><dd>Модель в Blender, фотореалистичные рендеры слоями в Cycles и конфигуратор на сайте: покупатель переключает обод, хваты, строчку и спицы, а мастер получает готовое ТЗ.</dd></div>
-          </dl>
-          <p class="term"><b>Меньше суток</b><span>сайт и конфигуратор, 12 версий рендера</span></p>
-          <div class="case-links"><a class="btn st-dark" href="ai/#c3">Как устроено</a></div>
-        </div>
-      </article>
       <article class="case" id="case-yt">
         <div class="case-media"><div class="m-stack"><img class="m-a" src="img/flow/f-yt-11.webp" width="1280" height="720" alt="Превью: было 4000+ магазинов, закрыто" loading="lazy" decoding="async"><img class="m-b" src="img/flow/f-yt-13.webp" width="1280" height="720" alt="Превью: 105 млрд и банкротство" loading="lazy" decoding="async"></div></div>
         <div class="case-text">
@@ -663,21 +674,8 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
           <div class="case-links"><a class="btn st-dark" href="#contact">Обсудить превью</a></div>
         </div>
       </article>
-      <article class="case" id="case-sites">
-        <div class="case-media"><div class="m-duo"><img class="m-main" src="img/flow/f-nocturne.webp" width="1440" height="900" alt="Сайт «Ноктюрн»: флакон на постаменте" loading="lazy" decoding="async"><img class="m-phone" src="img/flow/f-nocturne-ph.webp" width="390" height="844" alt="«Ноктюрн» на телефоне" loading="lazy" decoding="async"></div></div>
-        <div class="case-text">
-          <p class="who">Демо-проекты, бренды вымышлены</p>
-          <h3>Сайты с характером</h3>
-          <dl>
-            <div><dt>Задача</dt><dd>Показать, как выглядит сайт для парфюмерии, интерьеров и ресторана, если делать его под бренд, а не из шаблона.</dd></div>
-            <div><dt>Что сделали</dt><dd>Три сайта кодом без конструктора: подбор аромата, калькулятор ремонта, меню и бронь. Свои анимации и адаптив от 360 px.</dd></div>
-          </dl>
-          <p class="term"><b>Один день</b><span>три сайта: «Ноктюрн», «Форма», «Угли»</span></p>
-          <div class="case-links"><a class="btn st-dark" href="nocturne/">Открыть «Ноктюрн»</a><a class="btn st-line" href="#w-sites">Все сайты</a></div>
-        </div>
-      </article>
       <article class="case" id="case-cards">
-        <div class="case-media"><div class="m-trio"><img class="" src="img/flow/f-card-perfume-1.webp" width="600" height="800" alt="Карточка парфюма" loading="lazy" decoding="async"><img class="" src="img/flow/f-card-jewel-1.webp" width="600" height="800" alt="Карточка колец" loading="lazy" decoding="async"><img class="" src="img/flow/f-card-coffee-1.webp" width="600" height="800" alt="Карточка кофе" loading="lazy" decoding="async"></div></div>
+        <div class="case-media"><div class="m-trio"><img class="" src="img/flow/f-card-cer-1.webp" width="600" height="800" alt="Карточка керамики" loading="lazy" decoding="async"><img class="" src="img/flow/f-card-jewel-1.webp" width="600" height="800" alt="Карточка колец" loading="lazy" decoding="async"><img class="" src="img/flow/f-card-coffee-1.webp" width="600" height="800" alt="Карточка кофе" loading="lazy" decoding="async"></div></div>
         <div class="case-text">
           <p class="who">Демо, бренды вымышлены</p>
           <h3>Карточки для WB и Ozon</h3>
@@ -686,7 +684,7 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
             <div><dt>Что сделали</dt><dd>Товар крупно, свет и мягкие тени как в студии, две-три выгоды без мелкого текста. Чужие логотипы убраны, этикетки свои.</dd></div>
           </dl>
           <p class="term"><b>Один вечер</b><span>три набора: украшения, керамика, кофе</span></p>
-          <div class="case-links"><a class="btn st-dark" href="#w-cards">Все 14 наборов</a></div>
+          <div class="case-links"><a class="btn st-dark" href="#w-cards">Все 12 наборов</a></div>
         </div>
       </article>
     </div>
@@ -994,20 +992,61 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
         </div>
       </article>
 
-      <div class="dir rv" id="w-sites"><h3>Сайты</h3><span>8 работ, все открываются вживую</span></div>
+      <div class="dir rv" id="w-sites"><h3>Сайты</h3><span>11 работ, все открываются вживую</span></div>
 
-      <article class="work">
+      <article class="work" id="w-massa">
         <div class="media rv"><div class="devices shot">
-          <div class="laptop"><div class="scr"><img src="img/nocturne-full.jpg" alt="Сайт «Ноктюрн» целиком"></div><div class="base"></div></div>
-          <div class="phone"><div class="pscr"><img src="img/nocturne-phfull.jpg" alt="Сайт «Ноктюрн» на телефоне"></div></div>
+          <div class="laptop"><div class="scr"><img src="img/massa-full.jpg" alt="Бюро «Масса»: сайт на компьютере" loading="lazy"></div><div class="base"></div></div>
+          <div class="phone"><div class="pscr"><img src="img/massa-phfull.jpg" alt="Бюро «Масса»: сайт на телефоне" loading="lazy"></div></div>
         </div></div>
         <div class="rv">
           <span class="tag">Демо-сайт, бренд вымышлен</span>
-          <h4>Парфюмерный дом «Ноктюрн»</h4>
-          <p>Тёмный люкс для нишевой парфюмерии: тяжёлые флаконы, тёплый свет и плотная типографика. Тот же бренд, что на карточках ниже.</p>
-          <ul><li>заставка, дым на холсте и свет, который идёт за курсором;</li><li>коллекция из трёх ароматов и пирамида нот, которая перестраивается под выбранный аромат;</li><li>подбор аромата по трём вопросам с анимированным результатом;</li><li>горизонтальная прокрутка «Ремесло» и форма подписки.</li></ul>
-          <p class="res">Всё на чистом коде без библиотек, адаптив до 360 px, вес 1,6 МБ.</p>
-          <div class="links"><a class="btn btn-main" href="nocturne/" target="_blank" rel="noopener">Открыть сайт</a><a class="btn btn-ghost" href="cases/nocturne.html">Кейс →</a></div>
+          <h4>Бюро «Масса»</h4>
+          <p>Сайт архитектурного бюро, где первый экран это одно слово, а сквозь буквы видно здание.</p>
+          <ul><li>прокрутка заводит камеру внутрь буквы, и дом раскрывается на весь экран;</li><li>граница утра и вечера идёт по фасаду за ползунком;</li><li>два проекта, «Клин» и «Стена», с названиями прямо на бетоне.</li></ul>
+          <div class="links"><a class="btn btn-main" href="massa/" target="_blank" rel="noopener">Открыть сайт</a></div>
+        </div>
+      </article>
+
+      <article class="work flip" id="w-oblaka">
+        <div class="media rv"><div class="devices shot">
+          <div class="laptop"><div class="scr"><img src="img/oblaka-full.jpg" alt="Отель «Выше облаков»: сайт на компьютере" loading="lazy"></div><div class="base"></div></div>
+          <div class="phone"><div class="pscr"><img src="img/oblaka-phfull.jpg" alt="Отель «Выше облаков»: сайт на телефоне" loading="lazy"></div></div>
+        </div></div>
+        <div class="rv">
+          <span class="tag">Демо-сайт, бренд вымышлен</span>
+          <h4>Отель «Выше облаков»</h4>
+          <p>Гость выбирает час, а сайт показывает, что он в это время увидит из окна.</p>
+          <ul><li>ползунок от 06:30 до 23:30: рассвет, лыжи, закат и Млечный Путь;</li><li>календарь с выбором дат приезда и отъезда;</li><li>заявка собирается в готовый текст.</li></ul>
+          <div class="links"><a class="btn btn-main" href="oblaka/" target="_blank" rel="noopener">Открыть сайт</a></div>
+        </div>
+      </article>
+
+      <article class="work" id="w-bokal">
+        <div class="media rv"><div class="devices shot">
+          <div class="laptop"><div class="scr"><img src="img/bokal-full.jpg" alt="Винный бар «Третий бокал»: сайт на компьютере" loading="lazy"></div><div class="base"></div></div>
+          <div class="phone"><div class="pscr"><img src="img/bokal-phfull.jpg" alt="Винный бар «Третий бокал»: сайт на телефоне" loading="lazy"></div></div>
+        </div></div>
+        <div class="rv">
+          <span class="tag">Демо-сайт, бренд вымышлен</span>
+          <h4>Винный бар «Третий бокал»</h4>
+          <p>Вечер в три бокала. Чем дальше, тем темнее и спокойнее сайт.</p>
+          <ul><li>цвет, заголовок и блюдо меняются вместе с бокалом;</li><li>подсказка, что подать к выбранному вину;</li><li>бронь одной фразой: на сколько, когда и какой бокал налить первым.</li></ul>
+          <div class="links"><a class="btn btn-main" href="bokal/" target="_blank" rel="noopener">Открыть сайт</a></div>
+        </div>
+      </article>
+
+      <article class="work flip" id="w-sidim">
+        <div class="media rv"><div class="devices shot">
+          <div class="laptop"><div class="scr"><img src="img/sidim-full.jpg" alt="Мебель «Сидим»: сайт на компьютере" loading="lazy"></div><div class="base"></div></div>
+          <div class="phone"><div class="pscr"><img src="img/sidim-phfull.jpg" alt="Мебель «Сидим»: сайт на телефоне" loading="lazy"></div></div>
+        </div></div>
+        <div class="rv">
+          <span class="tag">Демо-сайт, бренд вымышлен</span>
+          <h4>Мебель «Сидим»</h4>
+          <p>Магазин, где вместо каталога четыре глагола: плюхнись, присядь, устройся, растянись.</p>
+          <ul><li>весь экран перекрашивается под выбранный предмет;</li><li>листается стрелками, пальцем и клавиатурой;</li><li>корзина считает не только рубли, но и сколько гостей сядет.</li></ul>
+          <div class="links"><a class="btn btn-main" href="sidim/" target="_blank" rel="noopener">Открыть сайт</a></div>
         </div>
       </article>
 
@@ -1119,7 +1158,7 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
       </article>
     </div>
 
-    <div class="wrap"><div class="dir rv" id="w-cards"><h3>Карточки для маркетплейсов</h3><span>14 наборов, бренды вымышлены</span></div></div>
+    <div class="wrap"><div class="dir rv" id="w-cards"><h3>Карточки для маркетплейсов</h3><span>12 наборов, бренды вымышлены</span></div></div>
     <div class="hs" id="hs">
       <div class="hs-pin">
         <div class="track" id="track" data-g>
@@ -1151,11 +1190,6 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
           <div class="tile"><button data-src="img/cards/art-1.jpg"><img src="img/cards/art-1.jpg" alt="Картины «Пробел»: на стене" loading="lazy"></button></div>
           <div class="tile"><button data-src="img/cards/art-2.jpg"><img src="img/cards/art-2.jpg" alt="Картины «Пробел»: размеры" loading="lazy"></button></div>
           <div class="tile"><button data-src="img/cards/art-3.jpg"><img src="img/cards/art-3.jpg" alt="Картины «Пробел»: серия" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Парфюм «Ноктюрн»</h4><p>Редакционный минимализм: камень, воздух и тяжёлые флаконы. Тот же бренд, что на сайте.</p></div>
-          <div class="tile"><button data-src="img/cards/perfume-1.jpg"><img src="img/cards/perfume-1.jpg" alt="Парфюм «Ноктюрн»: обложка" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/perfume-2.jpg"><img src="img/cards/perfume-2.jpg" alt="Парфюм «Ноктюрн»: пирамида нот" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/perfume-3.jpg"><img src="img/cards/perfume-3.jpg" alt="Парфюм «Ноктюрн»: стойкость" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/perfume-4.jpg"><img src="img/cards/perfume-4.jpg" alt="Парфюм «Ноктюрн»: о флаконе" loading="lazy"></button></div>
           <div class="tile txt"><h4>Сыворотка «Лума»</h4><p>Аптечный янтарный флакон, известняк и дневной свет. Этикетка оформлена под бренд.</p></div>
           <div class="tile"><button data-src="img/cards/serum-1.jpg"><img src="img/cards/serum-1.jpg" alt="Сыворотка «Лума»: обложка" loading="lazy"></button></div>
           <div class="tile"><button data-src="img/cards/serum-2.jpg"><img src="img/cards/serum-2.jpg" alt="Сыворотка «Лума»: что даёт коже" loading="lazy"></button></div>
@@ -1181,11 +1215,6 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
           <div class="tile"><button data-src="img/spk2.jpg"><img src="img/spk2.jpg" alt="Портативная колонка: преимущества" loading="lazy"></button></div>
           <div class="tile"><button data-src="img/spk3.jpg"><img src="img/spk3.jpg" alt="Портативная колонка: характеристики" loading="lazy"></button></div>
           <div class="tile"><button data-src="img/spk4.jpg"><img src="img/spk4.jpg" alt="Портативная колонка: комплектация" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Керамическая ваза</h4><p>Размеры отмечены по контуру вазы, отдельный слайд с уходом.</p></div>
-          <div class="tile"><button data-src="img/vase1.jpg"><img src="img/vase1.jpg" alt="Керамическая ваза: главное фото" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/vase2.jpg"><img src="img/vase2.jpg" alt="Керамическая ваза: преимущества" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/vase3.jpg"><img src="img/vase3.jpg" alt="Керамическая ваза: размеры" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/vase4.jpg"><img src="img/vase4.jpg" alt="Керамическая ваза: уход" loading="lazy"></button></div>
           <div class="tile txt"><h4>Ваш товар</h4><p>Делаю на ваших фото, без перерисовки товара нейросетью. Юнит-экономику посчитаю в подарок.</p></div>
         </div>
       </div>
@@ -1677,7 +1706,7 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
     var mobile=matchMedia('(max-width:640px)').matches;
     // вторая копия для бесконечной ленты (не для скринридера и не в фокусе)
     rows.forEach(function(r){var t=r.querySelector('.track'),c=[].slice.call(t.children);
-      c.forEach(function(n){var k=n.cloneNode(true);k.setAttribute('aria-hidden','true');k.setAttribute('tabindex','-1');var im=k.querySelector('img');if(im){im.alt='';im.loading='lazy'}t.appendChild(k)})});
+      [1,2,3].forEach(function(){c.forEach(function(n){var k=n.cloneNode(true);k.setAttribute('aria-hidden','true');k.setAttribute('tabindex','-1');var im=k.querySelector('img');if(im){im.alt='';im.loading='lazy'}t.appendChild(k)})})});
     if(reduce)return;
     // пауза
     var pb=document.getElementById('riverPause');
@@ -1688,7 +1717,7 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
     // прокрутка подталкивает ряды в разные стороны
     var stage=document.getElementById('hero'), ticking=false, vis=true;
     new IntersectionObserver(function(e){vis=e[0].isIntersecting;rows.forEach(function(r){r.querySelector('.track').style.animationPlayState=vis?'':'paused'})}).observe(stage);
-    function shift(){ticking=false;if(!vis)return;var y=Math.min(scrollY,1200);
+    function shift(){ticking=false;if(!vis)return;var y=Math.max(0,Math.min(innerHeight-river.getBoundingClientRect().top,1200));
       rows.forEach(function(r,i){r.style.setProperty('--shift',((i%2?1:-1)*y*(mobile?.18:.32))+'px')})}
     addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(shift)}},{passive:true});
     // наклон плоскости за курсором
@@ -1702,6 +1731,11 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
   /* шапка над тёмным первым экраном */
   (function(){var h=document.getElementById('hdr'),s=document.getElementById('hero');if(!h||!s)return;
     function f(){h.classList.toggle('ondark',scrollY<=20)}addEventListener('scroll',f,{passive:true});f()})();
+</script>
+<script>
+(function(){var v=[].slice.call(document.querySelectorAll('#quad video'));if(!v.length||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else e.target.pause()})},{threshold:.08});
+  v.forEach(function(x){x.muted=true;io.observe(x)})})();
 </script>
 </body>
 </html>

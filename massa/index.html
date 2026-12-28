@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Масса. Архитектурное бюро</title>
+<link rel="preload" href="Onest.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Масса. Архитектурное бюро">
+<meta property="og:image" content="https://egorbrodilo.github.io/img/four/massa-og.jpg">
+<meta name="theme-color" content="#222">
+<style>
+@font-face{font-family:Onest;src:url(Onest.woff2);font-weight:100 900;font-display:block}
+:root{--beton:#dcd7cd;--grafit:#25272a;--sinii:#1f35ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--beton);color:var(--grafit);font:500 18px/1.45 Onest,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#massa{position:relative;height:320vh}
+#kadr{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#56657c}
+#kadr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36%}
+#kadr img{transform:scale(var(--z,1));transform-origin:50% 40%}
+.sloi{position:absolute;inset:0;overflow:hidden}
+#vecher{--m:linear-gradient(100deg,#000 calc(50% + (var(--x,100vw) - 50vw)*.985 - 3.5vw),transparent calc(50% + (var(--x,100vw) - 50vw)*.985 + 3.5vw));-webkit-mask-image:var(--m);mask-image:var(--m);color:#fff}
+.slovo{position:absolute;top:clamp(24px,5.4vh,60px);right:24px;width:min(40vw,640px)}
+.slovo h2,.slovo strong{display:block;font-size:clamp(44px,5.4vw,96px);font-weight:800;letter-spacing:-.045em;line-height:.94}
+.slovo p{margin-top:20px;font-size:20px;font-weight:600;line-height:1.35;letter-spacing:-.015em;max-width:19em}
+#chasy{position:absolute;left:0;right:0;bottom:0;height:76px;background:var(--beton);display:block;cursor:ew-resize}
+#vremya{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#metka{position:absolute;left:0;bottom:0;width:132px;height:92px;display:grid;place-items:center;background:var(--sinii);color:#fff;font-size:34px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;pointer-events:none;transform:translateX(clamp(0px,calc(var(--x,100vw) - 66px),calc(100vw - 132px)))}
+#vremya:focus-visible~#metka{outline:4px solid var(--grafit);outline-offset:-4px}
+#podskazka{position:absolute;top:0;height:76px;display:flex;align-items:center;font-size:20px;font-weight:700;letter-spacing:-.02em;pointer-events:none;left:24px}
+#chasy.sleva #podskazka{left:auto;right:24px}
+.slovo,#chasy{opacity:var(--ot,0)}
+#chasy{transform:translateY(calc((1 - var(--ot,0))*76px))}
+#kadr{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#bukvy svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#bukvy path{fill:var(--beton);fill-rule:evenodd}
+#bukvy .tel{display:none}
+#vvod{position:absolute;left:62vw;right:24px;bottom:24px;display:grid;gap:24px;justify-items:start}
+#vvod p{font-size:clamp(24px,2.65vw,46px);font-weight:700;letter-spacing:-.035em;line-height:1.06;max-width:13.2em;text-wrap:balance}
+.knopka{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;background:var(--sinii);color:#fff;border:0;font:700 18px/1 Onest,sans-serif;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:background .2s}
+.knopka:hover{background:var(--grafit)}
+:focus-visible{outline:3px solid var(--sinii);outline-offset:4px}
+#menu{position:absolute;top:22px;right:24px;display:grid;gap:4px;text-align:right;font-size:17px;font-weight:700;letter-spacing:-.02em}
+#menu a{text-decoration:none;padding:3px 0}
+#menu a:hover{color:var(--sinii)}
+#svet{position:absolute;top:190vh}
+#klin{position:relative}
+.stenka{position:relative;height:112vh;min-height:760px;overflow:hidden}
+.stenka img,.stenka svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#klin path{fill:#e4dfd5;mix-blend-mode:hard-light;opacity:.93}
+.plita{position:absolute;right:0;bottom:0;width:min(46vw,700px);background:var(--beton);padding:36px 24px 40px 40px}
+#klin h2{font-size:clamp(34px,3.6vw,64px);font-weight:800;letter-spacing:-.045em;line-height:.98}
+.plita p{margin-top:18px;font-size:20px;font-weight:600;line-height:1.35;letter-spacing:-.015em;max-width:27em;text-wrap:pretty}
+#stena{position:relative;background:#c4c3bf;display:grid;grid-template-columns:repeat(12,1fr);align-items:end}
+#stena img{grid-area:1/1/2/8;width:100%;height:120vh;min-height:860px;object-fit:cover;object-position:0 78%;display:block}
+#stena h2{grid-area:1/1/2/13;align-self:center;margin-left:15vw;font-size:28vw;font-weight:900;letter-spacing:-.042em;line-height:.8;position:relative}
+#stena p{grid-area:1/8/2/13;padding:0 24px 48px 40px;font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.025em;text-wrap:pretty}
+#pochta{background:var(--sinii);color:#fff;min-height:100vh;padding:48px 24px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+#pochta h2{font-size:clamp(34px,4.4vw,80px);font-weight:800;letter-spacing:-.04em;line-height:1;max-width:15em;text-wrap:balance}
+#adres{font-size:9.95vw;font-weight:900;letter-spacing:-.06em;line-height:1;text-decoration:none;white-space:nowrap;margin-left:-.05em}
+#adres:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em}
+.niz{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;font-size:17px;font-weight:600}
+.niz p{max-width:34em}
+#pochta .knopka{background:var(--beton);color:var(--grafit)}
+#pochta .knopka:hover{background:#fff}
+#pochta :focus-visible{outline-color:#fff}
+.net{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+::selection{background:var(--sinii);color:#fff}
+#pochta ::selection{background:var(--grafit)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.knopka{transition:none}#svet{top:200vh}}
+@media (max-width:760px){
+#bukvy .shir{display:none}#bukvy .tel{display:block}
+#menu{top:auto;bottom:auto;right:18px;top:calc(134vw - 124px);font-size:17px;gap:0}
+#menu a{padding:4px 0}
+#vvod{top:max(141vw,calc(100svh - 212px));left:18px;right:18px;bottom:auto;gap:18px}
+#vvod p{font-size:27px}
+#kadr img{object-position:34% 50%}
+.slovo{top:22px;left:18px;right:18px;width:auto}
+.slovo h2,.slovo strong{font-size:44px}
+.slovo p{font-size:17px;margin-top:12px}
+#podskazka,#chasy.sleva #podskazka{left:18px;right:auto;font-size:17px;height:60px;top:0}
+#chasy{height:120px}
+#metka{width:104px;height:60px;font-size:27px;transform:translateX(clamp(0px,calc(var(--x,100vw) - 52px),calc(100vw - 104px)))}
+#klin .stenka{height:150vw;min-height:0}
+.stenka img{object-position:0 50%}
+.plita{position:static;width:auto;padding:28px 18px 44px}
+.plita p,#stena p{font-size:18px}
+#stena{display:block}
+#stena img{height:150vw;min-height:0;object-position:0 70%}
+#stena h2{position:absolute;top:84vw;left:18vw;margin:0;font-size:25.5vw}
+#stena p{padding:36px 18px 48px}
+#pochta{padding:36px 18px 24px;min-height:88vh}
+#pochta h2{font-size:38px}
+#adres{font-size:9.45vw}
+.niz{grid-template-columns:1fr;gap:20px;justify-items:start;font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="massa">
+<h1 class="net">Архитектурное бюро «Масса»</h1>
+<div id="kadr">
+<div class="sloi" id="utro"><img src="img/belyi-utro.webp" alt="Белый бетонный дом с нависающим верхним объёмом">
+<div class="slovo"><h2>Дом проверяют светом</h2><p>Утром фасад ровный и холодный, вечером один бок держит тепло.</p></div></div>
+<div class="sloi" id="vecher" aria-hidden="true"><img src="img/belyi-vecher.webp" alt="">
+<div class="slovo"><strong>Дом проверяют светом</strong><p>Утром фасад ровный и холодный, вечером один бок держит тепло.</p></div></div>
+<label id="chasy"><span class="net">Время суток</span><input id="vremya" type="range" min="0" max="100" step="1" value="100"><span id="metka">21:00</span><span id="podskazka">Проведите по дому: утро станет вечером</span></label>
+<div id="bukvy" aria-hidden="true">
+<svg class="shir" viewBox="0 0 1440 900" preserveAspectRatio="xMinYMid meet"><path d="M-3000-3000H6000V6000H-3000ZM24.0 443.0L24.0 24.0L159.5 24.0L261.9 207.5L363.7 24.0L493.9 24.0L493.9 443.0L386.8 443.0L386.8 176.1L280.8 360.1L238.8 360.1L131.1 176.1L131.1 443.0ZM499.8 443.0L667.9 24.0L776.8 24.0L943.1 443.0L827.7 443.0L807.0 383.8L635.9 383.8L614.6 443.0ZM669.7 287.4L773.2 287.4L722.3 143.5ZM1133.6 447.7Q1068.5 447.7 1021.8 422.0Q975.0 396.2 950.2 348.6Q925.3 301.0 925.3 235.9Q925.3 169.0 951.1 120.2Q976.8 71.3 1023.3 45.0Q1069.7 18.7 1131.9 18.7Q1181.0 18.7 1221.5 36.4Q1262.1 54.2 1287.5 89.7Q1313.0 125.2 1317.7 179.6L1216.5 179.6Q1209.4 151.2 1189.9 135.6Q1170.3 119.9 1135.4 119.9Q1098.1 119.9 1076.2 136.4Q1054.3 153.0 1045.2 178.5Q1036.0 203.9 1036.0 231.1Q1036.0 258.4 1045.8 285.0Q1055.5 311.6 1077.7 329.1Q1099.9 346.5 1137.2 346.5Q1159.7 346.5 1176.2 339.7Q1192.8 332.9 1203.8 319.6Q1214.7 306.3 1218.9 287.4L1322.4 287.4Q1318.9 340.6 1291.7 376.4Q1264.4 412.2 1222.7 430.0Q1181.0 447.7 1133.6 447.7ZM232.3 880.7Q167.2 880.7 120.5 855.0Q73.7 829.2 48.9 781.6Q24.0 734.0 24.0 668.9Q24.0 602.0 49.7 553.2Q75.5 504.3 121.9 478.0Q168.4 451.7 230.5 451.7Q279.7 451.7 320.2 469.4Q360.7 487.2 386.2 522.7Q411.6 558.2 416.4 612.6L315.2 612.6Q308.1 584.2 288.5 568.6Q269.0 552.9 234.1 552.9Q196.8 552.9 174.9 569.4Q153.0 586.0 143.8 611.5Q134.7 636.9 134.7 664.1Q134.7 691.4 144.4 718.0Q154.2 744.6 176.4 762.1Q198.6 779.5 235.9 779.5Q258.4 779.5 274.9 772.7Q291.5 765.9 302.4 752.6Q313.4 739.3 317.5 720.4L421.1 720.4Q417.6 773.6 390.3 809.4Q363.1 845.2 321.4 863.0Q279.7 880.7 232.3 880.7ZM403.3 876.0L571.4 457.0L680.3 457.0L846.6 876.0L731.2 876.0L710.5 816.8L539.5 816.8L518.2 876.0ZM573.2 720.4L676.8 720.4L625.9 576.5Z"/></svg>
+<svg class="tel" viewBox="0 0 390 844" preserveAspectRatio="xMinYMin meet"><path d="M-3000-3000H6000V6000H-3000ZM18.0 179.4L18.0 18.0L70.2 18.0L109.6 88.7L148.8 18.0L199.0 18.0L199.0 179.4L157.7 179.4L157.7 76.6L116.9 147.5L100.7 147.5L59.3 76.6L59.3 179.4ZM201.3 179.4L266.0 18.0L307.9 18.0L372.0 179.4L327.6 179.4L319.6 156.6L253.7 156.6L245.5 179.4ZM266.7 119.4L306.6 119.4L287.0 64.0ZM98.2 352.6Q73.2 352.6 55.2 342.7Q37.1 332.8 27.6 314.4Q18.0 296.1 18.0 271.0Q18.0 245.2 27.9 226.4Q37.8 207.6 55.7 197.5Q73.6 187.3 97.6 187.3Q116.5 187.3 132.1 194.2Q147.7 201.0 157.5 214.7Q167.3 228.4 169.1 249.3L130.1 249.3Q127.4 238.4 119.9 232.4Q112.4 226.3 98.9 226.3Q84.6 226.3 76.1 232.7Q67.7 239.1 64.2 248.9Q60.6 258.7 60.6 269.2Q60.6 279.7 64.4 289.9Q68.1 300.2 76.7 306.9Q85.2 313.6 99.6 313.6Q108.3 313.6 114.6 311.0Q121.0 308.4 125.2 303.2Q129.5 298.1 131.1 290.8L171.0 290.8Q169.6 311.3 159.1 325.1Q148.6 338.9 132.5 345.8Q116.5 352.6 98.2 352.6ZM253.9 352.6Q228.8 352.6 210.8 342.7Q192.8 332.8 183.3 314.4Q173.7 296.1 173.7 271.0Q173.7 245.2 183.6 226.4Q193.5 207.6 211.4 197.5Q229.3 187.3 253.2 187.3Q272.2 187.3 287.8 194.2Q303.4 201.0 313.2 214.7Q323.0 228.4 324.8 249.3L285.8 249.3Q283.1 238.4 275.6 232.4Q268.1 226.3 254.6 226.3Q240.2 226.3 231.8 232.7Q223.4 239.1 219.8 248.9Q216.3 258.7 216.3 269.2Q216.3 279.7 220.1 289.9Q223.8 300.2 232.4 306.9Q240.9 313.6 255.3 313.6Q264.0 313.6 270.3 311.0Q276.7 308.4 280.9 303.2Q285.2 298.1 286.7 290.8L326.6 290.8Q325.3 311.3 314.8 325.1Q304.3 338.9 288.2 345.8Q272.2 352.6 253.9 352.6ZM18.0 522.2L82.7 360.8L124.7 360.8L188.7 522.2L144.3 522.2L136.3 499.4L70.4 499.4L62.2 522.2ZM83.4 462.2L123.3 462.2L103.7 406.8Z"/></svg>
+</div>
+<div id="titul">
+<nav id="menu" aria-label="Разделы"><a href="#svet">Свет</a><a href="#klin">Клин</a><a href="#stena">Стена</a><a href="#pochta">Почта</a></nav>
+<div id="vvod"><p>Архитектурное бюро. Работаем с бетоном, светом и тяжёлой формой.</p><a class="knopka" href="#svet">Открыть дом</a></div>
+</div>
+</div>
+<div id="svet"></div>
+</section>
+<section id="klin">
+<div class="stenka"><img src="img/klin.webp" alt="Бетонная стена с клиновидным проходом, за ним залитый солнцем двор">
+<svg viewBox="0 0 1400 1191" preserveAspectRatio="xMidYMid slice" id="nadpis" aria-hidden="true"><path d="M22.0 516.8L22.0 226.3L75.1 261.0L75.1 367.4L101.9 382.3L141.1 304.0L189.7 335.6L140.2 428.2L189.3 583.7L139.7 563.9L102.9 446.6L75.1 432.8L75.1 538.1ZM203.4 530.6Q215.5 536.2 219.9 528.3Q224.2 520.6 225.4 504.9Q226.3 496.9 226.5 487.6Q226.7 478.2 226.8 469.0Q226.9 459.8 226.9 452.0L226.9 359.9L324.3 423.4L324.3 637.8L292.9 625.2L292.9 455.7L260.4 436.4L260.4 480.7Q260.4 506.4 259.7 528.1Q259.0 549.7 256.1 565.5Q253.2 581.4 246.0 589.6Q238.8 597.9 229.5 597.1Q220.0 596.4 203.4 589.8ZM334.6 641.9L334.6 430.1L363.2 448.7L363.2 563.2L408.2 478.1L427.0 490.3L427.0 678.9L402.8 669.2L402.8 562.3L357.2 651.0ZM435.0 682.1L435.0 495.5L457.3 510.0L457.3 580.3L486.7 596.6L486.7 529.2L506.0 541.8L506.0 710.5L486.7 702.8L486.7 637.3L457.3 622.8L457.3 691.0Z"/></svg></div>
+<div class="plita"><h2><span class="net">Клин. </span>Двор остаётся открытым</h2><p>Концепция городского прохода. Стена не обходит двор, а поднимается над ним: под нижним ребром остаётся вход для всех.</p></div>
+</section>
+<section id="stena">
+<img src="img/stena.webp" alt="Стена из гладкого бетона над водой, в тёплом окне стоит человек">
+<h2>Стена</h2>
+<p>Концепция тихой галереи. Вода отдаёт свет стене, два окна открывают комнаты. Больше на фасаде ничего нет.</p>
+</section>
+</main>
+<footer id="pochta">
+<h2>Пришлите адрес участка. Начнём с того, как там ходит солнце.</h2>
+<a id="adres" href="mailto:dom@massa.example">dom@massa.example</a>
+<div class="niz"><button id="kopiya" class="knopka" type="button">Скопировать почту</button>
+<p>«Масса» - вымышленное бюро. Все три дома показаны как концепции, снимки передают их материал и свет.</p>
+<a href="#massa">К началу</a></div>
+</footer>
+<script>
+const $=s=>document.querySelector(s),massa=$('#massa'),bukvy=$('#bukvy'),titul=$('#titul'),kadr=$('#kadr');
+const tiho=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// точка входа: вершина первой буквы А
+const vhod=[['.shir',722,80,30],['.tel',285,42,46]].map(([s,x,y,k])=>({g:$('#bukvy '+s+' path'),x,y,k}));
+const mezhdu=(p,a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a)));
+function prokrutka(){
+  const r=massa.getBoundingClientRect(),p=mezhdu(-r.top,0,r.height-innerHeight);
+  const o=mezhdu(p,0,.52),e=o*o*(3-2*o);
+  for(const v of vhod){const k=tiho?1:Math.pow(v.k,e);v.g.setAttribute('transform',`translate(${v.x} ${v.y}) scale(${k}) translate(${-v.x} ${-v.y})`)}
+  bukvy.style.opacity=tiho?1-o:1;bukvy.style.visibility=o>=1?'hidden':'visible';
+  titul.style.opacity=1-mezhdu(p,.02,.14);titul.style.visibility=p>.14?'hidden':'visible';
+  otkryt=o>.9;if(p<.4)ruka=false;if(!ruka)svet(100-56*mezhdu(p,.5,.76));
+  kadr.style.setProperty('--ot',mezhdu(p,.44,.52));vremya.disabled=!otkryt;
+  kadr.style.setProperty('--z',tiho?1:1.14-.14*e);
+}
+// свет: граница идёт за курсором, пальцем или стрелками
+const vremya=$('#vremya'),metka=$('#metka'),chasy=$('#chasy');let ruka=false,otkryt=false;
+function svet(t){
+  t=Math.min(100,Math.max(0,t));const min=Math.round((420+t*8.4)/5)*5,s=String(min/60|0).padStart(2,'0')+':'+String(min%60).padStart(2,'0');
+  kadr.style.setProperty('--x',t*innerWidth/100+'px');metka.textContent=s;vremya.value=t;vremya.setAttribute('aria-valuetext',s);chasy.classList.toggle('sleva',t<36);
+}
+vremya.addEventListener('input',()=>{ruka=true;svet(+vremya.value)});
+kadr.addEventListener('pointermove',e=>{if(otkryt&&(e.pointerType==='mouse'||e.buttons)){ruka=true;svet(e.clientX/innerWidth*100)}});
+kadr.addEventListener('pointerdown',e=>{if(otkryt){ruka=true;svet(e.clientX/innerWidth*100)}});
+addEventListener('scroll',prokrutka,{passive:true});addEventListener('resize',()=>{svet(+vremya.value);prokrutka()});prokrutka();
+// на телефоне кадр прижат к левому краю стены, надпись вместе с ним
+const uzko=matchMedia('(max-width:760px)'),kray=()=>$('#nadpis').setAttribute('preserveAspectRatio',uzko.matches?'xMinYMid slice':'xMidYMid slice');uzko.addEventListener('change',kray);kray();
+$('#kopiya').addEventListener('click',async e=>{
+  const b=e.currentTarget;let ok=true;try{await navigator.clipboard.writeText('dom@massa.example')}catch(_){ok=false;getSelection().selectAllChildren($('#adres'))}
+  b.textContent=ok?'Почта скопирована':'Адрес выделен';setTimeout(()=>b.textContent='Скопировать почту',2200);
+});
+</script>
+</body>
+</html>

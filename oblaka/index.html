@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выше облаков. Отель в горах</title>
+<link rel="preload" href="Onest.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Выше облаков. Отель в горах">
+<meta property="og:image" content="https://egorbrodilo.github.io/img/four/oblaka-og.jpg">
+<meta name="theme-color" content="#222">
+<style>
+@font-face{font-family:Onest;src:url(Onest.woff2);font-weight:100 900;font-display:swap}
+:root{--sky:rgb(84,103,135);--ink:#fff;--snow:#edf1f5;--deep:#14223a;--glow:#ffb65c}
+*{box-sizing:border-box;margin:0}
+body{font:500 18px/1.45 Onest,sans-serif;background:var(--snow);color:var(--deep);-webkit-font-smoothing:antialiased}
+#hero{position:relative;height:100svh;min-height:640px;background:var(--sky);color:var(--ink);overflow:hidden}
+#name{position:absolute;left:3.2vw;top:86px;font-size:13.4vw;line-height:.86;font-weight:750;letter-spacing:-.05em;z-index:2;transition:color .3s}
+/* кадр часа: небо фото переходит в цвет страницы, передний план стоит перед буквами */
+#hero{--band:214px}
+.hour{position:absolute;width:var(--w);--w:max(100vw,calc((max(100svh,640px) - var(--band) - var(--y))*var(--r)));left:calc((100% - var(--w))*var(--fx));top:var(--y);display:block;height:auto;pointer-events:none}
+img.back{z-index:1;-webkit-mask-image:linear-gradient(transparent 0,#000 34%);mask-image:linear-gradient(transparent 0,#000 34%)}
+img.front{z-index:3}
+.dawn{--r:1.5;--fx:.2;--y:7.2vw}
+.noon{--r:1.25;--fx:.74;--y:-7.8vw}
+.dusk{--r:1.5;--fx:.12;--y:-1.4vw}
+.night{--r:1.5;--fx:.5;--y:4vw}
+.night.back{-webkit-mask-image:linear-gradient(transparent 0,#000 46%);mask-image:linear-gradient(transparent 0,#000 46%)}
+.noon,.dusk,.night{opacity:0}
+#panel{position:absolute;z-index:4;left:0;right:0;bottom:0;height:var(--band);padding:22px 3.4vw 0;background:var(--sky)}
+#line{font-size:27px;line-height:1.2;font-weight:650;letter-spacing:-.02em}
+#dial{--p:0;--tw:112px;position:relative;margin-top:28px;height:52px}
+#dial::before,#dial::after{content:"";position:absolute;left:0;top:24px;height:4px;border-radius:2px;background:currentColor}
+#dial::before{right:0;opacity:.35}
+#dial::after{width:calc(var(--p)*(100% - var(--tw)) + 20px)}
+#time{position:absolute;inset:0;width:100%;height:52px;margin:0;opacity:0;cursor:grab;-webkit-appearance:none;appearance:none;z-index:2;touch-action:pan-y}
+#time:active{cursor:grabbing}
+#time::-webkit-slider-thumb{-webkit-appearance:none;width:var(--tw);height:52px}
+#time::-moz-range-thumb{width:var(--tw);height:52px;border:0}
+#clock{position:absolute;z-index:1;left:calc(var(--p)*(100% - var(--tw)));top:0;width:var(--tw);height:52px;border-radius:26px;background:var(--glow);color:var(--deep);font-size:26px;line-height:52px;font-weight:750;letter-spacing:-.03em;text-align:center;font-variant-numeric:tabular-nums}
+#time:focus-visible + #clock{outline:3px solid currentColor;outline-color:var(--ink);outline-offset:3px}
+#hours{position:relative;height:44px}
+#hours button{position:absolute;left:calc(var(--at)*(100% - 112px) + 56px);transform:translateX(-50%);height:44px;padding:0 10px;border:0;background:none;color:inherit;font:600 17px Onest;cursor:pointer;border-radius:8px}
+#hours button[aria-pressed=true]{font-weight:800;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+#top{position:absolute;z-index:5;left:3.4vw;right:3.4vw;top:18px;display:flex;align-items:center;height:44px;font-weight:650}
+#top a{color:inherit;text-decoration:none;padding:9px 0;margin-right:32px}#top a:hover{text-decoration:underline;text-underline-offset:5px}
+#top span{width:calc(53vw)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h2{font-size:6.6vw;line-height:.94;font-weight:750;letter-spacing:-.045em}
+#house{position:relative;height:78vw;overflow:hidden;background:#bbc0d3}
+#house img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+#house h2{position:absolute;left:3.2vw;top:2.4vw;font-size:4.6vw}
+#house h2 br{display:none}
+#house p{position:absolute;right:3.4vw;top:5vw;width:23vw;font-size:20px;font-weight:600;line-height:1.35}
+#dates{display:grid;grid-template-columns:1fr 43vw;gap:4vw 5vw;padding:7vw 3.4vw 5vw 3.2vw;transition:background .3s}
+#range{margin-top:26px;font-size:27px;line-height:1.25;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+#month{display:flex;align-items:center;justify-content:space-between;font-size:27px;letter-spacing:-.02em}
+#month button{width:52px;height:52px;border:0;border-radius:26px;background:var(--deep);color:#fff;font:600 24px Onest;cursor:pointer}
+#month button:disabled{opacity:.25;cursor:default}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;margin-top:18px;text-align:center}
+#grid span{padding:8px 0;font-size:16px;font-weight:600}
+#grid button{height:4.6vw;max-height:72px;min-height:48px;border:0;background:none;color:inherit;font:650 24px Onest;letter-spacing:-.02em;cursor:pointer;border-radius:36px}
+#grid button:hover:not(:disabled){box-shadow:inset 0 0 0 3px var(--deep)}
+#grid button:disabled{color:#5f6b80;font-weight:500;cursor:default;text-decoration:line-through}
+#grid .in{background:var(--glow);border-radius:0}
+#grid .a,#grid .b{background:var(--deep);color:#fff}
+#grid .a.go{border-radius:36px 0 0 36px}#grid .b{border-radius:0 36px 36px 0}
+#ask fieldset{border:0;padding:0;margin-top:24px;display:flex;flex-wrap:wrap;gap:4px 26px}
+#ask legend{font-size:18px;font-weight:600;padding:0}
+#ask label{position:relative;font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:44px;cursor:pointer;border-bottom:4px solid transparent;min-width:22px;text-align:center}
+#ask input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#ask label:has(:checked){border-color:var(--glow)}
+#ask label:not(:has(:checked)){color:#4b586f}
+#ask label:has(:focus-visible){outline:3px solid;outline-offset:3px}
+#make,#copy,#book{display:inline-block;height:56px;padding:0 28px;border:0;border-radius:28px;font:700 20px/56px Onest;letter-spacing:-.01em;cursor:pointer;text-decoration:none}
+#make{margin-top:32px;background:var(--deep);color:#fff}
+#make:hover,#copy:hover{background:#2a3f63}
+#make:disabled{opacity:.45;cursor:default}
+#slip{grid-column:1/-1;display:grid;grid-template-columns:1fr 25vw;gap:5vw;align-items:end;margin:0 -3.4vw -5vw -3.2vw;padding:4.4vw 3.4vw 4.4vw 3.2vw;background:var(--glow);outline:0}
+#slip[hidden]{display:none}
+#text{font-size:4vw;line-height:1.04;font-weight:750;letter-spacing:-.04em;text-wrap:balance}
+#note{font-weight:600;margin-bottom:20px}#copy{background:var(--deep);color:#fff}
+#book{position:absolute;z-index:5;right:3.4vw;bottom:calc(var(--band) - 64px);height:48px;line-height:48px;padding:0 24px;font-size:18px;background:var(--ink);color:var(--sky)}
+#house p{left:3.4vw;right:auto;top:7.8vw;width:39vw}
+/* телефон: крупнее имя, лыжник и дом целиком, палец на ползунке */
+@media(max-width:760px){
+#hero{--band:212px}
+#name{left:16px;top:70px;font-size:24vw}
+#top{left:20px;right:20px;top:14px}#top a{display:none}
+#book{top:14px;right:16px;bottom:auto;height:44px;line-height:44px;padding:0 18px;font-size:16px}
+.dawn{--y:12vw}.noon{--fx:1;--y:17vw}.dusk{--fx:.06;--y:8vw}.night{--fx:.52;--y:10vw}
+#panel{padding:16px 20px 0}#line{font-size:21px;min-height:2.4em}#dial{margin-top:12px;--tw:104px}
+#hours{margin:0 -8px}#hours button{font-size:16px;padding:0 6px;left:calc(var(--at)*(100% - 104px) + 52px)}
+h2{font-size:12.4vw}
+#house{height:auto;background:#c1c5d8;display:flex;flex-direction:column;padding-top:44px}
+#house img{order:3;height:168vw;object-position:36% 12%;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+#house h2,#house p{position:static;width:auto;margin:0 20px}#house h2{font-size:10.6vw}#house h2 br{display:inline}#house p{margin:16px 20px 0;font-size:18px}
+#dates{display:flex;flex-direction:column;gap:0;padding:56px 20px 48px}#sum{display:contents}#cal{order:1}#ask{order:2;margin-top:12px}#slip{order:3}
+#cal{margin-top:36px}#grid{margin-top:8px}#grid button{height:50px;min-height:0;font-size:20px}
+#range,#month{font-size:22px}#range{margin-top:16px}
+#ask fieldset{gap:2px 20px}#ask label{font-size:23px}#make{width:100%}
+#slip{display:block;margin:48px -20px -48px;padding:36px 20px 40px}#slip[hidden]{display:none}#text{font-size:9.4vw}#note{margin-top:28px}#copy{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="hero">
+  <nav id="top"><span>Отель в горах</span><a href="#house">Дом у воды</a></nav>
+  <a id="book" href="#dates">Выбрать даты</a>
+  <h1 id="name">Выше<br>облаков</h1>
+  <img id="dawn" fetchpriority="high" class="hour back dawn" src="img/oblaka.webp" alt="Вершины над сплошными облаками на рассвете">
+  <img class="hour front dawn" src="img/oblaka-per.webp" alt="">
+  <img id="noon" class="hour back noon" src="img/lyzhi.webp" alt="Лыжник в прыжке над заснеженным хребтом">
+  <img class="hour front noon" src="img/lyzhi-per.webp" alt="">
+  <img id="dusk" class="hour back dusk" src="img/zakat.webp" alt="Деревянный домик на склоне в закатном солнце">
+  <img class="hour front dusk" src="img/zakat-per.webp" alt="">
+  <img id="night" class="hour back night" src="img/noch.webp" alt="Млечный Путь и падающая звезда над снежными горами">
+  <div id="panel">
+    <p id="line">Долина ещё под облаками, кофе уже на террасе.</p>
+    <div id="dial">
+      <input id="time" type="range" min="390" max="1410" step="5" value="390" aria-label="Время суток">
+      <span id="clock" aria-hidden="true">06:30</span>
+    </div>
+    <div id="hours"></div>
+  </div>
+</section>
+<section id="house">
+  <img id="lake" src="img/dom-ozero.webp" alt="Деревянный дом со светом в окнах у зимнего озера">
+  <h2>Свет в окнах <br>к вашему приезду</h2>
+  <p>Несколько домов у воды, лес за спиной. Печь топим заранее, снег с крыльца убираем до завтрака.</p>
+</section>
+<section id="dates">
+  <div id="sum" aria-live="polite"><h2 id="count">Сколько утр<br>над облаками?</h2><p id="range">Выберите день приезда, потом день отъезда.</p>
+    <form id="ask">
+      <fieldset id="who"><legend>Сколько вас</legend></fieldset>
+      <fieldset id="when"><legend>Что хотите застать</legend></fieldset>
+      <button id="make">Собрать заявку</button>
+    </form>
+  </div>
+  <div id="cal">
+    <div id="month"><button type="button" id="prev" aria-label="Предыдущий месяц">←</button><strong id="mname"></strong><button type="button" id="next" aria-label="Следующий месяц">→</button></div>
+    <div id="grid"></div>
+  </div>
+  <div id="slip" tabindex="-1" hidden>
+    <p id="text"></p>
+    <div><p id="note">Это демонстрационный сайт: заявка собрана здесь и никуда не отправлена.</p><button type="button" id="copy">Скопировать текст</button></div>
+  </div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),root=document.documentElement.style,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// час, слой, цвет неба, цвет снега ниже, цвет букв, строка
+const H=[
+ {t:390,k:'dawn',n:'рассвет',sky:[76,95,128],snow:[232,236,245],ink:'#fff',s:'Долина ещё под облаками, кофе уже на террасе.'},
+ {t:750,k:'noon',n:'полдень',sky:[196,212,214],snow:[241,245,246],ink:'#14223a',s:'Солнце на весь склон, тень только от вас.'},
+ {t:1110,k:'dusk',n:'закат',sky:[158,190,212],snow:[250,240,229],ink:'#14223a',s:'Лыжи у стены, печь уже растоплена.'},
+ {t:1410,k:'night',n:'ночь',sky:[13,36,74],snow:[214,221,238],ink:'#fff',s:'Фонари гасим, чтобы не мешали звёздам.'}];
+const mix=(a,b,f)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*f))+')';
+let near=H[0];
+function draw(t){
+  let i=0;while(i<H.length-2&&t>H[i+1].t)i++;
+  const a=H[i],b=H[i+1],q=Math.min(1,Math.max(0,((t-a.t)/(b.t-a.t)-.18)/.64)),f=q*q*(3-2*q);
+  H.forEach((h,j)=>document.querySelectorAll('.'+h.k).forEach(e=>{
+    e.style.opacity=j==i?(e.matches('.front')?1-f:Math.min(1,(1-f)/.4)):j==i+1?f:0}));
+  root.setProperty('--sky',mix(a.sky,b.sky,f));root.setProperty('--snow',mix(a.snow,b.snow,f));
+  near=f<.5?a:b;root.setProperty('--ink',near.ink);
+  if($('#line').textContent!=near.s)$('#line').textContent=near.s;
+  const c=String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.round(t%60)).padStart(2,'0');
+  $('#clock').textContent=c;$('#dial').style.setProperty('--p',(t-390)/1020);
+  document.querySelectorAll('#hours button').forEach((b,j)=>b.setAttribute('aria-pressed',H[j]==near));
+  $('#time').setAttribute('aria-valuetext',c+', '+near.n);
+}
+let run=0;
+$('#hours').innerHTML=H.map(h=>`<button type="button" style="--at:${(h.t-390)/1020}" onclick="go(${h.t})">${h.n[0].toUpperCase()+h.n.slice(1)}</button>`).join('');
+function go(t){ // плавно довести день до нужного часа
+  cancelAnimationFrame(run);const from=+$('#time').value,s=performance.now(),d=calm?0:500+Math.abs(t-from)*1.1;
+  (function step(n){const p=d?Math.max(0,Math.min(1,(n-s)/d)):1,e=p<.5?2*p*p:1-2*(1-p)*(1-p),v=from+(t-from)*e;
+    $('#time').value=v;draw(p<1?Math.round(v):t);if(p<1)run=requestAnimationFrame(step)})(s)}
+$('#time').addEventListener('input',e=>{cancelAnimationFrame(run);draw(+e.target.value)});
+const h0=/^#(\d\d)-(\d\d)$/.exec(location.hash);if(h0)$('#time').value=h0[1]*60+ +h0[2]; // ссылка на час: #18-30
+draw(+$('#time').value);
+
+// календарь: первый клик - приезд, второй - отъезд
+const DAY=864e5,now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),fmt=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}).replace(' ','\u00a0');
+const word=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
+let A=add(today,(12-today.getDay())%7+7),B=add(A,3),M=new Date(A.getFullYear(),A.getMonth(),1);
+const nights=()=>B?Math.round((B-A)/DAY):0;
+function cal(){
+  const y=M.getFullYear(),m=M.getMonth(),pad=(M.getDay()+6)%7,len=new Date(y,m+1,0).getDate();
+  const name=M.toLocaleDateString('ru-RU',{month:'long'});$('#mname').textContent=name[0].toUpperCase()+name.slice(1)+' '+y;
+  $('#prev').disabled=M<=today;
+  let h=['пн','вт','ср','чт','пт','сб','вс'].map(d=>`<span>${d}</span>`).join('');
+  for(let d=1;d<=len;d++){const x=new Date(y,m,d),c=+x==+A?'a'+(B?' go':''):B&&+x==+B?'b':B&&x>A&&x<B?'in':'';
+    h+=`<button type="button" data-d="${d}" class="${c}" aria-label="${fmt(x)}" aria-pressed="${!!c}"${x<today?' disabled':''}${d==1?` style="grid-column:${pad+1}"`:''}>${d}</button>`}
+  $('#grid').innerHTML=h;
+  const n=nights();$('#make').disabled=!n;$('#slip').hidden=true;
+  $('#count').innerHTML=n?`${n} ${word(n,'утро','утра','утр')}<br>над облаками`:'Сколько утр<br>над облаками?';
+  $('#range').textContent=n?`Приезд ${fmt(A)}, отъезд ${fmt(B)}.`:`Приезд ${fmt(A)}. Теперь выберите день отъезда.`;
+}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=new Date(M.getFullYear(),M.getMonth(),+b.dataset.d);
+  if(B||x<=A){A=x;B=null}else B=x;cal();$(`#grid [data-d="${b.dataset.d}"]`).focus()});
+$('#prev').onclick=()=>{M=new Date(M.getFullYear(),M.getMonth()-1,1);cal()};
+$('#next').onclick=()=>{M=new Date(M.getFullYear(),M.getMonth()+1,1);cal()};
+cal();
+
+// заявка: собираем текст на странице, ничего не отправляем
+$('#who').insertAdjacentHTML('beforeend',[1,2,3,4,5,6].map(n=>`<label><input type="radio" name="g" value="${n}"${n==2?' checked':''}>${n}</label>`).join(''));
+$('#when').insertAdjacentHTML('beforeend',H.map((h,i)=>`<label><input type="radio" name="h" value="${i}">${h.n}</label>`).join(''));
+const pick=()=>{const r=document.querySelectorAll('[name=h]')[H.indexOf(near)];if(r)r.checked=true};pick();
+$('#when').addEventListener('change',e=>go(H[e.target.value].t));   // час в заявке двигает и день на первом экране
+$('#time').addEventListener('input',pick);$('#hours').addEventListener('click',e=>{const i=[...e.currentTarget.children].indexOf(e.target);if(i>=0)document.querySelectorAll('[name=h]')[i].checked=true});
+$('#ask').addEventListener('change',()=>$('#slip').hidden=true); // выбор изменился - старая заявка неверна
+$('#ask').addEventListener('submit',e=>{e.preventDefault();if(!B)return;
+  const g=+$('[name=g]:checked').value,h=H[$('[name=h]:checked').value].n;
+  $('#text').textContent=`Приедем ${fmt(A)}, уедем ${fmt(B)}. Нас ${['','один','двое','трое','четверо','пятеро','шестеро'][g]}. Хотим застать ${h}.`.replace('Нас один','Гость один');
+  $('#slip').hidden=false;$('#copy').textContent='Скопировать текст';$('#slip').scrollIntoView({behavior:calm?'auto':'smooth',block:'end'});$('#slip').focus({preventScroll:true})});
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#text').textContent);$('#copy').textContent='Скопировано'}catch{getSelection().selectAllChildren($('#text'));$('#copy').textContent='Текст выделен'}};
+</script>
+</body>
+</html>

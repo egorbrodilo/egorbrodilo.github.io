@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru" data-glass="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Третий бокал. Винный бар</title>
+<link rel="preload" href="Onest.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Третий бокал. Винный бар">
+<meta property="og:image" content="https://egorbrodilo.github.io/img/four/bokal-og.jpg">
+<meta name="theme-color" content="#222">
+<style>
+@font-face{font-family:Onest;src:url(Onest.woff2);font-weight:100 900;font-display:block}
+:root{--bg:#f3b8be;--ink:#560d22;--rose:#f3b8be;--wine:#9c1c3b;--deep:#4b0a1e;--cream:#fbf0e4}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 18px/1.45 Onest,sans-serif;background:var(--bg);color:var(--ink)}
+[data-glass="2"]{--bg:var(--wine);--ink:var(--cream)}
+[data-glass="3"]{--bg:var(--deep);--ink:var(--cream)}
+body{transition:background-color .7s,color .5s}
+#vecher{position:relative;height:300vh}
+#stsena{position:sticky;top:0;height:100vh;overflow:hidden}
+#nazvanie{position:absolute;left:3.2vw;top:92px;font-size:min(16.5vw,28vh);font-weight:780;line-height:.89;letter-spacing:-.05em}
+/* стили: бокалы */
+#bokaly{position:absolute;inset:0}
+#bokaly img{position:absolute;opacity:0;transition:opacity .5s,translate .9s cubic-bezier(.2,.8,.2,1);translate:0 5vh}
+[data-glass="1"] #b1,[data-glass="2"] #b2,[data-glass="3"] #b3{opacity:1;translate:0 0}
+#b1{height:165vh;left:68vw;top:-9vh;transform:translateX(-46.4%)}
+#b2{height:160vh;left:71vw;top:-16vh;transform:translateX(-44.8%);-webkit-mask:linear-gradient(90deg,#0000 1%,#000 14%);mask:linear-gradient(90deg,#0000 1%,#000 14%)}
+#b3{width:92vw;left:13vw;top:-23vw}
+#shapka{position:absolute;inset:0 0 auto;padding:26px 3.2vw;display:flex;gap:20px;align-items:baseline;font-weight:600;letter-spacing:-.015em}
+#shapka a{color:inherit;text-decoration:none}#imya{font-size:24px;font-weight:760;letter-spacing:-.035em}
+#stol{margin-left:auto;border-bottom:2px solid}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+#slova{position:absolute;left:3.5vw;bottom:140px;max-width:17em;font-size:26px;font-weight:560;line-height:1.28;letter-spacing:-.02em}
+[data-glass="2"] #slova{font-size:32px;max-width:14em}
+[data-glass="3"] #slova{font-size:44px;font-weight:680;line-height:1.08;letter-spacing:-.035em;max-width:9em}
+/* стили: пара */
+/* стили: зал */
+/* стили: бронь */
+/* стили: телефон */
+</style>
+</head>
+<body>
+<main>
+<section id="vecher">
+<div id="stsena">
+<h1 id="nazvanie"><span data-w>Первый</span><br>бокал</h1>
+<div id="bokaly">
+<img id="b1" src="img/vsplesk-cut.webp" alt="Красное вино плещется в высоком бокале">
+<img id="b2" src="img/vinograd-cut.webp" alt="Круглый бокал красного вина с кистью винограда на краю">
+<img id="b3" src="img/kokteil-cut.webp" alt="Тёмно-красный напиток с апельсиновой цедрой в луче света">
+</div>
+<header id="shapka"><a id="imya" href="#vecher">Третий бокал</a><span><i style="font-style:normal">винный бар, </i>18+</span><a id="stol" href="#bron">Занять стол</a></header>
+<p id="slova">Вечер только сел за стол. Наливаем молодое красное, прохладное и лёгкое. Под него хорошо рассказывать, как прошёл&nbsp;день.</p>
+</div>
+</section>
+<!-- пара -->
+<style>
+#para{height:calc(100vh - 92px);min-height:600px;display:flex;flex-direction:column}
+#blyudo{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:50% 78%;-webkit-mask:linear-gradient(#0000,#000 14%);mask:linear-gradient(#0000,#000 14%)}
+#podacha{padding:0 3.2vw 34px;min-height:172px;display:grid;grid-template-columns:1fr 25vw;gap:3vw;align-items:end}
+#sous{font-size:5vw;font-weight:760;line-height:.95;letter-spacing:-.05em}
+#vino{font-size:24px;line-height:1.3;letter-spacing:-.02em}
+#vino b{display:block;font-size:32px;font-weight:720;line-height:1.1;letter-spacing:-.035em;margin-bottom:10px}
+</style>
+<section id="para">
+<img id="blyudo" src="img/podacha-cut.webp" alt="Повар поливает соусом утку с картофелем на белой тарелке">
+<div id="podacha">
+<h2 id="sous">Утка, соус из&nbsp;вишни</h2>
+<p id="vino"><b>Молодое красное</b>Вишня кислая, вино лёгкое. Начинать вечер с тяжёлого соуса рано.</p>
+</div>
+</section>
+<style>
+#vybor{position:sticky;bottom:0;z-index:5;height:92px;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr 1.5fr;background:var(--ink);color:var(--bg);transition:background-color .7s,color .5s}
+#vybor>*{display:flex;align-items:center;padding:0 28px;font:650 27px/1.1 Onest;letter-spacing:-.03em;color:inherit;background:none;border:0;text-align:left;text-decoration:none;cursor:pointer}
+#vybor>p{padding-left:3.2vw;font-size:19px;letter-spacing:-.015em;cursor:default}
+#vybor [aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:inset 0 5px var(--ink)}
+#vybor [data-n]:not([aria-pressed="true"]):hover,#dalshe:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+#vybor :focus-visible{outline:3px solid currentColor;outline-offset:-9px}
+#dalshe{justify-content:flex-end;padding-right:3.2vw!important}
+</style>
+<div id="vybor" role="group" aria-label="Какой сейчас бокал">
+<p>Какой у вас сейчас?</p>
+<button data-n="1" aria-pressed="true">Первый</button>
+<button data-n="2" aria-pressed="false">Второй</button>
+<button data-n="3" aria-pressed="false">Третий</button>
+<a id="dalshe" href="#para">Что к нему подать</a>
+</div>
+<!-- зал -->
+<style>
+#zal{position:relative;background:var(--cream);color:#560d22}
+#zal img{display:block;width:100%;height:100vh;object-fit:cover;object-position:50% 47%}
+#zal h2{padding:.5em 3.2vw .42em;font-size:9.4vw;font-weight:780;line-height:.9;letter-spacing:-.05em}
+</style>
+<section id="zal">
+<h2 id="mesto">Садитесь, где&nbsp;светлее</h2>
+<img src="img/zal-vecher.webp" alt="Вечерний зал: круглые мраморные столы, бокалы и латунная лампа">
+</section>
+<!-- бронь -->
+<style>
+#bron{background:var(--cream);color:#560d22;padding:9vw 3.2vw 32px}
+#fraza{font-size:6.6vw;font-weight:740;line-height:1.14;letter-spacing:-.05em}
+#fraza select{font:inherit;letter-spacing:inherit;color:var(--wine);-webkit-appearance:none;appearance:none;background:none;border:0;border-bottom:.06em solid;border-radius:0;padding:0;margin:0;height:1.12em;line-height:1.05;cursor:pointer}
+#sobrat{margin-top:44px;padding:24px 34px;font:680 24px/1 Onest;letter-spacing:-.025em;background:var(--wine);color:var(--cream);border:0;cursor:pointer}
+#sobrat:hover{background:#560d22}
+#itog{margin-top:48px;padding:34px 36px 36px;background:var(--rose);display:grid;grid-template-columns:1.55fr 1fr;gap:5vw}
+#itog[hidden]{display:none}
+#itog strong{font-size:44px;font-weight:740;line-height:1.05;letter-spacing:-.04em}
+#itog p{font-size:20px;line-height:1.4}
+#podval{margin-top:9vw;padding-top:22px;border-top:2px solid;display:flex;gap:32px;justify-content:space-between;font-size:17px}
+</style>
+<section id="bron">
+<form id="forma">
+<p id="fraza">Стол <select id="skolko" aria-label="Сколько гостей"><option>на одного</option><option selected>на двоих</option><option>на троих</option><option>на четверых</option></select>
+<select id="den" aria-label="День"><option>в среду</option><option>в четверг</option><option selected>в пятницу</option><option>в субботу</option></select>
+<select id="chas" aria-label="Время"><option>к 18:00</option><option>к 19:00</option><option selected>к 20:00</option><option>к 21:00</option></select>.<br>Сразу налейте <select id="nalit" aria-label="Какой бокал налить"><option value="1">первый</option><option value="2">второй</option><option value="3">третий</option></select>.</p>
+<button id="sobrat">Собрать бронь</button>
+</form>
+<div id="itog" hidden role="status"></div>
+<footer id="podval"><span>Третий бокал, винный бар</span><span>18+. Алкоголь вредит здоровью.</span></footer>
+</section>
+</main>
+<style>
+#bokaly{-webkit-mask:linear-gradient(#000 calc(100% - 92px),#0000);mask:linear-gradient(#000 calc(100% - 92px),#0000)}
+#slova,#vino,#itog p{text-wrap:pretty}
+#slova{max-width:16.2em}#vino{align-self:end}
+@media(max-width:760px){
+#b2{clip-path:polygon(0 0,100% 0,100% 52%,66% 52%,60% 56%,50% 58%,36% 56.5%,28% 52%,0 50%)}
+#stsena{height:100svh}
+#shapka{padding:18px 16px;gap:12px}#shapka span{font-size:16px}#shapka i{display:none}#imya{font-size:22px}
+#nazvanie{left:14px;top:64px;font-size:25.5vw}
+#bokaly{-webkit-mask:linear-gradient(#000 60%,#0000 69%);mask:linear-gradient(#000 60%,#0000 69%)}
+#b1{height:102svh;left:56vw;top:10svh}
+#b2{height:104svh;left:51vw;top:7svh;transform:translateX(-53%);-webkit-mask:none;mask:none}
+#b3{width:auto;height:142svh;left:54vw;top:3svh;transform:translateX(-66%)}
+#slova,[data-glass="2"] #slova,[data-glass="3"] #slova{left:16px;right:16px;bottom:148px;max-width:none}
+#slova{font-size:20px}[data-glass="2"] #slova{font-size:25px}[data-glass="3"] #slova{font-size:38px}
+#vybor{height:124px;grid-template:48px 76px/repeat(3,1fr)}
+#vybor>*{padding:0 16px;font-size:21px}
+#vybor>p{grid-column:1/3;padding:0 16px;font-size:16px}
+#dalshe{grid-area:1/2/2/4;font-size:16px!important;padding-right:16px!important;text-decoration:underline!important;text-underline-offset:5px}
+#vybor>p{grid-area:1/1/2/3}
+#para{height:calc(100svh - 124px)}
+#blyudo{object-position:47% 100%}
+#podacha{display:block;padding:14px 16px 26px}
+#sous{font-size:12.6vw;margin-bottom:20px}
+#vino{font-size:18px}#vino b{font-size:25px;margin-bottom:6px}
+#zal h2{font-size:15.4vw;padding:.7em 16px .5em}
+#zal img{height:82svh;object-position:46% 50%}
+#bron{padding:72px 16px 28px}
+#fraza{font-size:12.4vw;line-height:1.16}
+#sobrat{width:100%;margin-top:36px;font-size:22px}
+#itog{grid-template-columns:1fr;gap:20px;padding:24px 20px;margin-top:28px}#itog strong{font-size:32px}#itog p{font-size:17px}
+#podval{flex-direction:column;gap:6px;margin-top:64px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script>
+/* логика */
+const R=document.documentElement,$=s=>document.querySelector(s),V=$('#vecher');
+const G={
+1:{w:'Первый',t:'Вечер только сел за стол. Наливаем молодое красное, прохладное и лёгкое. Под него хорошо рассказывать, как прошёл\u00a0день.'},
+2:{w:'Второй',t:'Разговор пошёл. Берём спелое красное, оно плотнее и теплее.'},
+3:{w:'Третий',t:'Теперь можно помолчать.'}};
+/* пары для #sous и #vino */
+const P={1:['Утка, соус из\u00a0вишни','Молодое красное','Вишня кислая, вино лёгкое. Начинать вечер с тяжёлого соуса рано.'],
+2:['Утка, соус на\u00a0красном вине','Спелое красное','В соусе и в бокале одно и то же вино.'],
+3:['Утка, соус с\u00a0апельсином','Креплёное с цедрой','Сладко и чуть горько.']};
+function onGlass(n){$('#sous').textContent=P[n][0];$('#vino').innerHTML='<b>'+P[n][1]+'</b>'+P[n][2];
+const inPara=!inStage(),d=$('#dalshe');d.textContent=inPara?'Занять стол':'Что к нему подать';d.href=inPara?'#bron':'#para'}
+/* бронь: #skolko #den #chas #nalit */
+const S=['#skolko','#den','#chas','#nalit'].map($),M=document.createElement('span');
+M.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';$('#fraza').append(M);$('#fraza').style.position='relative';
+const fit=()=>S.forEach(s=>{M.textContent=s.selectedOptions[0].text;s.style.width=Math.ceil(M.getBoundingClientRect().width+2)+'px'});
+S.forEach(s=>s.onchange=()=>{fit();$('#itog').hidden=true});addEventListener('resize',fit);document.fonts.ready.then(fit);
+$('#forma').onsubmit=e=>{e.preventDefault();const [k,d,c,g]=S.map(s=>s.selectedOptions[0].text.replace(' ','\u00a0')),o=$('#itog');
+o.innerHTML=`<strong>Стол ${k}, ${d} ${c}. ${G[S[3].value].w} бокал: ${P[S[3].value][1].toLowerCase()}.</strong><p>Это макет сайта: бронь никуда не ушла, стол за вами не закреплён. Так выглядела бы заявка для бара.</p>`;
+o.hidden=false;o.scrollIntoView({block:'center'})};
+addEventListener('scroll',()=>onGlass(cur),{passive:true});
+let cur=1;
+function glass(n){n=+n;cur=n;R.dataset.glass=n;
+document.querySelectorAll('[data-w]').forEach(e=>e.textContent=G[n].w);
+if($('#slova'))$('#slova').textContent=G[n].t;
+document.querySelectorAll('#vybor [data-n]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n));
+if($('#nalit')&&$('#itog').hidden){$('#nalit').value=n;fit()}
+onGlass(n)}
+const inStage=()=>scrollY<V.offsetTop+V.offsetHeight-innerHeight*.6;
+let was=0,hold=0;
+/* по ссылкам #dalshe и #stol выбранный бокал не сбивается, пока едет прокрутка */
+const keep=ms=>{clearTimeout(hold);hold=setTimeout(()=>{hold=0},ms)};/* #vybor */
+document.querySelectorAll('#dalshe,#stol').forEach(a=>a.addEventListener('click',()=>keep(1200)));
+addEventListener('scroll',()=>{if(hold){keep(400);return}if(!inStage()){was=0;return}
+const n=Math.min(3,Math.max(1,Math.round((scrollY-V.offsetTop)/innerHeight)+1));if(n!=was){was=n;glass(n)}},{passive:true});
+document.querySelectorAll('#vybor [data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;
+if(inStage()){was=n;scrollTo({top:V.offsetTop+(n-1)*innerHeight,behavior:'instant'})}glass(n)});
+</script>
+</body>
+</html>
