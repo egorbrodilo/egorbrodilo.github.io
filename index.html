@@ -302,21 +302,17 @@ h1,h2,h3{font-family:"Manrope",sans-serif;font-weight:600;letter-spacing:-.02em;
 .pscr{aspect-ratio:9/19.5;overflow:hidden;border-radius:21px;background:#fff}
 .in .pscr img{animation-duration:26s}
 
-/* карточки: горизонтальная лента */
-.hs{position:relative}
-.hs-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
-.track{display:flex;gap:18px;padding:0 28px;will-change:transform}
-.tile{flex:none;height:min(66vh,560px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.tile button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
-.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.tile:hover img{transform:scale(1.05)}
-.tile.txt{display:flex;flex-direction:column;justify-content:space-between;padding:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 22%,var(--card)),var(--card))}
-.tile.txt h4{font-family:"Manrope";font-size:24px;line-height:1.15;margin:0;font-weight:600}
-.tile.txt p{margin:0;color:var(--muted);font-size:15px}
-.hs.static{height:auto!important}
-.hs.static .hs-pin{position:relative;height:auto;padding:10px 0 30px}
-.hs.static .track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;width:100%}
-.hs.static .tile{scroll-snap-align:start;height:auto;width:min(72vw,280px)}
+/* карточки: сетка обложек, по клику открывается весь набор */
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
+.cs button:not([hidden]){all:unset;display:block;width:100%;cursor:zoom-in}
+.cs .ph{display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--line)}
+.cs .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cs button:hover .ph img{transform:scale(1.03)}
+.cs button:focus-visible .ph{outline:3px solid var(--blue);outline-offset:3px}
+.cs b{display:block;margin-top:12px;font-size:17px;font-weight:700;line-height:1.25}
+.cs small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
+.cg-note{margin:28px 0 0;color:var(--muted);font-size:16px}
+@media (max-width:899px){.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.cs b{font-size:15px}}
 
 /* презентация */
 .deck{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
@@ -1159,66 +1155,20 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
     </div>
 
     <div class="wrap"><div class="dir rv" id="w-cards"><h3>Карточки для маркетплейсов</h3><span>12 наборов, бренды вымышлены</span></div></div>
-    <div class="hs" id="hs">
-      <div class="hs-pin">
-        <div class="track" id="track" data-g>
-          <div class="tile txt"><h4>Украшения «Грань»</h4><p>Золото на тёплом фоне: кольца-герой, предметная съёмка с характеристиками и печатка с ценой.</p></div>
-          <div class="tile"><button data-src="img/cards/jewel-1.jpg"><img src="img/cards/jewel-1.jpg" alt="Украшения «Грань»: обложка" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/jewel-2.jpg"><img src="img/cards/jewel-2.jpg" alt="Украшения «Грань»: на каждый день" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/jewel-3.jpg"><img src="img/cards/jewel-3.jpg" alt="Украшения «Грань»: печатка" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Керамика «Обжиг»</h4><p>Ручная керамика: кадр в рамке, набор стаканов на полке и карточка со своими ценами за штуку и набор.</p></div>
-          <div class="tile"><button data-src="img/cards/cer-1.jpg"><img src="img/cards/cer-1.jpg" alt="Керамика «Обжиг»: обложка" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/cer-2.jpg"><img src="img/cards/cer-2.jpg" alt="Керамика «Обжиг»: набор стаканов" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/cer-3.jpg"><img src="img/cards/cer-3.jpg" alt="Керамика «Обжиг»: чашки" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Кофе «Помол»</h4><p>Своя этикетка на крафтовой пачке, профиль вкуса шкалами и подписка из трёх сортов.</p></div>
-          <div class="tile"><button data-src="img/cards/coffee-1.jpg"><img src="img/cards/coffee-1.jpg" alt="Кофе «Помол»: обложка" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/coffee-2.jpg"><img src="img/cards/coffee-2.jpg" alt="Кофе «Помол»: профиль вкуса" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/coffee-3.jpg"><img src="img/cards/coffee-3.jpg" alt="Кофе «Помол»: подписка" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Свечи «Зола»</h4><p>Тёплый камень и золото: свеча в стекле, состав и подарочный набор.</p></div>
-          <div class="tile"><button data-src="img/cards/candle-1.jpg"><img src="img/cards/candle-1.jpg" alt="Свечи «Зола»: обложка" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/candle-2.jpg"><img src="img/cards/candle-2.jpg" alt="Свечи «Зола»: состав" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/candle-3.jpg"><img src="img/cards/candle-3.jpg" alt="Свечи «Зола»: подарочный набор" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Сумки и очки «Крой»</h4><p>Кожа растительного дубления: герой, детали с выносками и готовый образ с ценами.</p></div>
-          <div class="tile"><button data-src="img/cards/acc-1.jpg"><img src="img/cards/acc-1.jpg" alt="Сумки и очки «Крой»: обложка" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/acc-2.jpg"><img src="img/cards/acc-2.jpg" alt="Сумки и очки «Крой»: детали" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/acc-3.jpg"><img src="img/cards/acc-3.jpg" alt="Сумки и очки «Крой»: образ" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Трикотаж «Петля»</h4><p>Свитеры крупной вязки: стопка, состав крупными цифрами и палитра оттенков.</p></div>
-          <div class="tile"><button data-src="img/cards/knit-1.jpg"><img src="img/cards/knit-1.jpg" alt="Трикотаж «Петля»: обложка" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/knit-2.jpg"><img src="img/cards/knit-2.jpg" alt="Трикотаж «Петля»: состав" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/knit-3.jpg"><img src="img/cards/knit-3.jpg" alt="Трикотаж «Петля»: оттенки" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Картины «Пробел»</h4><p>Авторские абстракции: работа на стене, размеры в интерьере и серия из трёх.</p></div>
-          <div class="tile"><button data-src="img/cards/art-1.jpg"><img src="img/cards/art-1.jpg" alt="Картины «Пробел»: на стене" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/art-2.jpg"><img src="img/cards/art-2.jpg" alt="Картины «Пробел»: размеры" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/art-3.jpg"><img src="img/cards/art-3.jpg" alt="Картины «Пробел»: серия" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Сыворотка «Лума»</h4><p>Аптечный янтарный флакон, известняк и дневной свет. Этикетка оформлена под бренд.</p></div>
-          <div class="tile"><button data-src="img/cards/serum-1.jpg"><img src="img/cards/serum-1.jpg" alt="Сыворотка «Лума»: обложка" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/serum-2.jpg"><img src="img/cards/serum-2.jpg" alt="Сыворотка «Лума»: что даёт коже" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/serum-3.jpg"><img src="img/cards/serum-3.jpg" alt="Сыворотка «Лума»: формула" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/serum-4.jpg"><img src="img/cards/serum-4.jpg" alt="Сыворотка «Лума»: как применять" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Наушники «Волна Air Pro»</h4><p>Светлая студия и крупные цифры: 40 часов, шумоподавление, характеристики.</p></div>
-          <div class="tile"><button data-src="img/cards/phones-1.jpg"><img src="img/cards/phones-1.jpg" alt="Наушники «Волна Air Pro»: обложка" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/phones-2.jpg"><img src="img/cards/phones-2.jpg" alt="Наушники «Волна Air Pro»: автономность" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/phones-3.jpg"><img src="img/cards/phones-3.jpg" alt="Наушники «Волна Air Pro»: шумоподавление" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/phones-4.jpg"><img src="img/cards/phones-4.jpg" alt="Наушники «Волна Air Pro»: характеристики" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Смарт-часы «Пульс S2»</h4><p>Холодный серый, живой циферблат и строгая типографика.</p></div>
-          <div class="tile"><button data-src="img/cards/watch-1.jpg"><img src="img/cards/watch-1.jpg" alt="Смарт-часы «Пульс S2»: обложка" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/watch-2.jpg"><img src="img/cards/watch-2.jpg" alt="Смарт-часы «Пульс S2»: здоровье" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/watch-3.jpg"><img src="img/cards/watch-3.jpg" alt="Смарт-часы «Пульс S2»: автономность" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/cards/watch-4.jpg"><img src="img/cards/watch-4.jpg" alt="Смарт-часы «Пульс S2»: детали" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Заварочный чайник</h4><p>Тёплый минимализм, иконки нарисованы вручную. Главное фото по правилам WB.</p></div>
-          <div class="tile"><button data-src="img/tea1.jpg"><img src="img/tea1.jpg" alt="Заварочный чайник: главное фото" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/tea2.jpg"><img src="img/tea2.jpg" alt="Заварочный чайник: преимущества" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/tea3.jpg"><img src="img/tea3.jpg" alt="Заварочный чайник: характеристики" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/tea4.jpg"><img src="img/tea4.jpg" alt="Заварочный чайник: как заваривать" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Портативная колонка</h4><p>Тёмный техно-стиль с одним оранжевым акцентом, главное считывается за пару секунд.</p></div>
-          <div class="tile"><button data-src="img/spk1.jpg"><img src="img/spk1.jpg" alt="Портативная колонка: главное фото" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/spk2.jpg"><img src="img/spk2.jpg" alt="Портативная колонка: преимущества" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/spk3.jpg"><img src="img/spk3.jpg" alt="Портативная колонка: характеристики" loading="lazy"></button></div>
-          <div class="tile"><button data-src="img/spk4.jpg"><img src="img/spk4.jpg" alt="Портативная колонка: комплектация" loading="lazy"></button></div>
-          <div class="tile txt"><h4>Ваш товар</h4><p>Делаю на ваших фото, без перерисовки товара нейросетью. Юнит-экономику посчитаю в подарок.</p></div>
-        </div>
-      </div>
-    </div>
+    <div class="wrap"><div class="cg">
+      <div class="cs" data-g><button data-src="img/cards/jewel-1.jpg"><span class="ph"><img src="img/cards/c/jewel-1.webp" width="720" height="960" alt="Украшения «Грань»: обложка" loading="lazy" decoding="async"></span><b>Украшения «Грань»</b><small>3 карточки</small></button><button data-src="img/cards/jewel-2.jpg" hidden><img alt="Украшения «Грань»: на каждый день"></button><button data-src="img/cards/jewel-3.jpg" hidden><img alt="Украшения «Грань»: печатка"></button></div>
+      <div class="cs" data-g><button data-src="img/cards/cer-1.jpg"><span class="ph"><img src="img/cards/c/cer-1.webp" width="720" height="960" alt="Керамика «Обжиг»: обложка" loading="lazy" decoding="async"></span><b>Керамика «Обжиг»</b><small>3 карточки</small></button><button data-src="img/cards/cer-2.jpg" hidden><img alt="Керамика «Обжиг»: набор стаканов"></button><button data-src="img/cards/cer-3.jpg" hidden><img alt="Керамика «Обжиг»: чашки"></button></div>
+      <div class="cs" data-g><button data-src="img/cards/coffee-1.jpg"><span class="ph"><img src="img/cards/c/coffee-1.webp" width="720" height="960" alt="Кофе «Помол»: обложка" loading="lazy" decoding="async"></span><b>Кофе «Помол»</b><small>3 карточки</small></button><button data-src="img/cards/coffee-2.jpg" hidden><img alt="Кофе «Помол»: профиль вкуса"></button><button data-src="img/cards/coffee-3.jpg" hidden><img alt="Кофе «Помол»: подписка"></button></div>
+      <div class="cs" data-g><button data-src="img/cards/candle-1.jpg"><span class="ph"><img src="img/cards/c/candle-1.webp" width="720" height="960" alt="Свечи «Зола»: обложка" loading="lazy" decoding="async"></span><b>Свечи «Зола»</b><small>3 карточки</small></button><button data-src="img/cards/candle-2.jpg" hidden><img alt="Свечи «Зола»: состав"></button><button data-src="img/cards/candle-3.jpg" hidden><img alt="Свечи «Зола»: подарочный набор"></button></div>
+      <div class="cs" data-g><button data-src="img/cards/acc-1.jpg"><span class="ph"><img src="img/cards/c/acc-1.webp" width="720" height="960" alt="Сумки и очки «Крой»: обложка" loading="lazy" decoding="async"></span><b>Сумки и очки «Крой»</b><small>3 карточки</small></button><button data-src="img/cards/acc-2.jpg" hidden><img alt="Сумки и очки «Крой»: детали"></button><button data-src="img/cards/acc-3.jpg" hidden><img alt="Сумки и очки «Крой»: образ"></button></div>
+      <div class="cs" data-g><button data-src="img/cards/knit-1.jpg"><span class="ph"><img src="img/cards/c/knit-1.webp" width="720" height="960" alt="Трикотаж «Петля»: обложка" loading="lazy" decoding="async"></span><b>Трикотаж «Петля»</b><small>3 карточки</small></button><button data-src="img/cards/knit-2.jpg" hidden><img alt="Трикотаж «Петля»: состав"></button><button data-src="img/cards/knit-3.jpg" hidden><img alt="Трикотаж «Петля»: оттенки"></button></div>
+      <div class="cs" data-g><button data-src="img/cards/art-1.jpg"><span class="ph"><img src="img/cards/c/art-1.webp" width="720" height="960" alt="Картины «Пробел»: на стене" loading="lazy" decoding="async"></span><b>Картины «Пробел»</b><small>3 карточки</small></button><button data-src="img/cards/art-2.jpg" hidden><img alt="Картины «Пробел»: размеры"></button><button data-src="img/cards/art-3.jpg" hidden><img alt="Картины «Пробел»: серия"></button></div>
+      <div class="cs" data-g><button data-src="img/cards/serum-1.jpg"><span class="ph"><img src="img/cards/c/serum-1.webp" width="720" height="960" alt="Сыворотка «Лума»: обложка" loading="lazy" decoding="async"></span><b>Сыворотка «Лума»</b><small>4 карточки</small></button><button data-src="img/cards/serum-2.jpg" hidden><img alt="Сыворотка «Лума»: что даёт коже"></button><button data-src="img/cards/serum-3.jpg" hidden><img alt="Сыворотка «Лума»: формула"></button><button data-src="img/cards/serum-4.jpg" hidden><img alt="Сыворотка «Лума»: как применять"></button></div>
+      <div class="cs" data-g><button data-src="img/cards/phones-1.jpg"><span class="ph"><img src="img/cards/c/phones-1.webp" width="720" height="960" alt="Наушники «Волна Air Pro»: обложка" loading="lazy" decoding="async"></span><b>Наушники «Волна Air Pro»</b><small>4 карточки</small></button><button data-src="img/cards/phones-2.jpg" hidden><img alt="Наушники «Волна Air Pro»: автономность"></button><button data-src="img/cards/phones-3.jpg" hidden><img alt="Наушники «Волна Air Pro»: шумоподавление"></button><button data-src="img/cards/phones-4.jpg" hidden><img alt="Наушники «Волна Air Pro»: характеристики"></button></div>
+      <div class="cs" data-g><button data-src="img/cards/watch-1.jpg"><span class="ph"><img src="img/cards/c/watch-1.webp" width="720" height="960" alt="Смарт-часы «Пульс S2»: обложка" loading="lazy" decoding="async"></span><b>Смарт-часы «Пульс S2»</b><small>4 карточки</small></button><button data-src="img/cards/watch-2.jpg" hidden><img alt="Смарт-часы «Пульс S2»: здоровье"></button><button data-src="img/cards/watch-3.jpg" hidden><img alt="Смарт-часы «Пульс S2»: автономность"></button><button data-src="img/cards/watch-4.jpg" hidden><img alt="Смарт-часы «Пульс S2»: детали"></button></div>
+      <div class="cs" data-g><button data-src="img/tea1.jpg"><span class="ph"><img src="img/cards/c/tea1.webp" width="720" height="960" alt="Заварочный чайник: главное фото" loading="lazy" decoding="async"></span><b>Заварочный чайник</b><small>4 карточки</small></button><button data-src="img/tea2.jpg" hidden><img alt="Заварочный чайник: преимущества"></button><button data-src="img/tea3.jpg" hidden><img alt="Заварочный чайник: характеристики"></button><button data-src="img/tea4.jpg" hidden><img alt="Заварочный чайник: как заваривать"></button></div>
+      <div class="cs" data-g><button data-src="img/spk1.jpg"><span class="ph"><img src="img/cards/c/spk1.webp" width="720" height="960" alt="Портативная колонка: главное фото" loading="lazy" decoding="async"></span><b>Портативная колонка</b><small>4 карточки</small></button><button data-src="img/spk2.jpg" hidden><img alt="Портативная колонка: преимущества"></button><button data-src="img/spk3.jpg" hidden><img alt="Портативная колонка: характеристики"></button><button data-src="img/spk4.jpg" hidden><img alt="Портативная колонка: комплектация"></button></div>
+    </div><p class="cg-note">Делаю на ваших фото, без перерисовки товара нейросетью. Юнит-экономику посчитаю в подарок.</p></div>
 
     <div class="wrap">
       <div class="dir rv" id="w-deck"><h3>Презентации</h3><span>Концепт, цифры условные</span></div>
@@ -1606,23 +1556,6 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
     if(img.complete)set();else img.addEventListener('load',set,{once:true});
   })}
   shifts(); addEventListener('resize',shifts);
-
-  /* карточки: горизонтальная лента на прокрутке */
-  var hs=$('#hs'), track=$('#track');
-  function hsSetup(){
-    var big=innerWidth>=900&&!reduce;
-    hs.classList.toggle('static',!big);
-    if(!big){track.style.transform='';hs.style.height='';return}
-    var dist=track.scrollWidth-innerWidth;
-    hs.style.height=(dist+innerHeight)+'px'; hs.dataset.dist=dist; hsMove();
-  }
-  function hsMove(){
-    if(hs.classList.contains('static'))return;
-    var r=hs.getBoundingClientRect(), dist=+hs.dataset.dist||0, p=Math.min(Math.max(-r.top/(hs.offsetHeight-innerHeight),0),1);
-    track.style.transform='translate3d('+(-p*dist)+'px,0,0)';
-  }
-  addEventListener('scroll',function(){requestAnimationFrame(hsMove)},{passive:true});
-  addEventListener('resize',hsSetup); addEventListener('load',hsSetup); hsSetup();
 
   /* калькулятор юнит-экономики (формулы как в Excel-файле, прочие расходы как в примере) */
   var calc=$('#calc'), fixed={acq:.015,rlog:50,storage:10,accept:25,tax:.06,other:20};
