@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Залы Flacon для карточки 2ГИС: пример</title>
+<meta name="description" content="Пример позиции зала Mone с актуальной ценой и тексты для четырёх залов студии.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17191a;--soft:#5b6264;--wall:#f1f3f3;--card:#fff;--glass:#d5dedc;--cognac:#a9582b}
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.55 Onest,Arial,sans-serif;color:var(--ink);background:var(--wall)}
+main{max-width:1080px;margin:auto;padding:44px 24px 72px}
+h1{font-weight:800;font-size:clamp(32px,5.2vw,56px);line-height:1.04;letter-spacing:-.03em;max-width:15em}
+h2{font-weight:800;font-size:clamp(25px,3.2vw,36px);line-height:1.12;letter-spacing:-.02em;margin:72px 0 22px}
+.lead{margin:18px 0 34px;max-width:40em;color:var(--soft)}
+.pos{background:var(--card);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr}
+.pos>img{width:100%;height:100%;object-fit:cover;min-height:340px;display:block}
+.pos div.t{padding:34px}
+.name{font-weight:800;font-size:34px;letter-spacing:-.02em;line-height:1.1}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.price b{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.price span,.small{color:var(--soft);font-size:15px}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:12px 0 6px;scroll-snap-type:x mandatory}
+.strip img{height:300px;width:auto;border-radius:14px;scroll-snap-align:start;flex:none}
+.cmp{display:grid;grid-template-columns:1fr 1.6fr;gap:16px}
+.cmp>div{border-radius:18px;padding:26px 28px}
+.was{background:var(--glass)}.now{background:var(--ink);color:#fff}
+.cmp h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.hall{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:26px 0;border-top:1px solid #cfd6d5}
+.hall img{width:190px;height:190px;object-fit:cover;border-radius:14px;display:block}
+.hall h3{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.hall p{margin:8px 0;max-width:44em}
+button{font:700 15px Onest,Arial,sans-serif;border:0;border-radius:10px;background:var(--cognac);color:#fff;padding:11px 18px;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:760px){main{padding:30px 16px 56px}.pos,.cmp{grid-template-columns:1fr}.pos>img{min-height:0;aspect-ratio:3/2}.pos div.t{padding:24px}.strip img{height:230px}.hall{grid-template-columns:96px 1fr;gap:16px}.hall img{width:96px;height:96px}h2{margin-top:52px}}
+</style></head><body><main>
+<h1>Так зал Mone может выглядеть в карточке 2ГИС</h1>
+<p class="lead">Пример для руководителя студии Flacon. Фото, цены и описания взяты из вашей группы ВКонтакте 30 декабря 2026 года.</p>
+<section class="pos"><img src="img/mone.jpg" alt="Зал Mone: чёрный диван, кожаное кресло и стена из стеклоблоков" width="1280" height="853">
+<div class="t"><p class="name">Зал Mone</p>
+<div class="price"><div><b>2 000 ₽/час</b><span>пн-чт</span></div><div><b>2 200 ₽/час</b><span>пт-вс</span></div></div>
+<p>95 м², потолки 4,5 м, окна 3 м. Циклорама 5×3 м, рабочая зона, стена из стеклоблоков, паркет ёлочкой. Окна не на солнечную сторону, есть блэкаут-шторы.</p></div></section>
+<div class="strip" tabindex="0" aria-label="Фото зала Mone"><img src="img/mone-cyc.jpg" alt="Циклорама зала Mone"><img src="img/mone-desk.jpg" alt="Рабочая зона со стеклянным столом"><img src="img/mone-sofa.jpg" alt="Диван и высокая белая стена"><img src="img/mone-detail.jpg" alt="Столик у стеклоблоков"><img src="img/mone-manekeny.jpg" alt="Манекены у окна"></div>
+<h2>Что изменится для клиента на карте</h2>
+<div class="cmp"><div class="was"><h3>Сейчас в 2ГИС</h3><p>Одна позиция: зал MOON за 1 600 ₽. Цена от 15 ноября 2023 года, а самого зала уже нет.</p></div>
+<div class="now"><h3>После обновления</h3><p>Четыре действующих зала, у каждого своё фото, площадь и цена 2 000 ₽ в будни и 2 200 ₽ с пятницы по воскресенье. Человек выбирает зал прямо на карте и приходит с понятной суммой.</p></div></div>
+<h2>Готовые тексты для всех залов</h2>
+<div id="halls"></div>
+</main><script>
+var P='Аренда: пн-чт 2 000 ₽/час, пт-вс 2 200 ₽/час.';
+var H=[['Mone','mone','95 м², потолки 4,5 м, окна 3 м. Циклорама 5×3 м, рабочая зона, стена из стеклоблоков, паркет ёлочкой. Окна не на солнечную сторону, есть блэкаут-шторы.'],
+['Воздух','vozduh','70 м², потолки 4,5 м, окна 3 м. Зона с камином, накрытый стол с посудой, шоколадный бархатный диван, золотые винтажные зеркала, молдинги. Подходит для свадебных, индивидуальных и предметных съёмок.'],
+['Креман','kreman','100 м², потолки 4,5 м, панорамные окна на солнечную сторону, без штор. Кухня с островом, зона с ванной и раковиной, зона с кроватью, стеклянные двери 3 м.'],
+['Брют','brut','130 м², потолки 4,5 м, панорамные окна на солнечную сторону. Угловая циклорама 7×5 м высотой 3,5 м, интерьерная и рабочая зоны, импульсный и постоянный свет.']];
+var b=document.getElementById('halls');
+H.forEach(function(h){var a=document.createElement('article');a.className='hall';a.innerHTML='<img src="img/'+h[1]+'.jpg" alt="Зал '+h[0]+'" loading="lazy"><div><h3>'+h[0]+'</h3><p>'+h[2]+'</p><p class="small">'+P+'</p><button type="button">Скопировать текст</button></div>';
+var k=a.querySelector('button');k.onclick=function(){var t='Зал '+h[0]+'. '+h[2]+' '+P;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){k.textContent='Скопировано'},function(){k.textContent='Выделите текст вручную'});setTimeout(function(){k.textContent='Скопировать текст'},2000)};b.appendChild(a)});
+</script></body></html>
