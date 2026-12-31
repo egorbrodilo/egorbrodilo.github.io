@@ -21,6 +21,8 @@
 <script>
 (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
 </script>
+<link rel="canonical" href="https://egorbrodilo.github.io/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Егор Бродило: сайты, презентации, аналитика", "url": "https://egorbrodilo.github.io/", "image": "https://egorbrodilo.github.io/img/og-home4.jpg", "areaServed": "RU", "founder": {"@type": "Person", "name": "Егор Бродило"}, "sameAs": ["https://t.me/egorbrodilo", "https://kwork.ru/user/egorbrodilo", "https://github.com/egorbrodilo", "https://freelance.ru/egorbrodilo"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Сайты и лендинги"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 12000, "priceCurrency": "RUB"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аналитика в Excel"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 1500, "priceCurrency": "RUB"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Презентации"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 1500, "priceCurrency": "RUB"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ИИ-помощники"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3000, "priceCurrency": "RUB"}}]}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Егор Бродило: делаю то, что другим кажется невозможным. Быстро">
 <meta property="og:description" content="Четыре сайта меньше чем за час, каждый с нуля и без шаблонов, карточки, презентации и ИИ-автоматизация.">
@@ -508,6 +510,10 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
 .case .term{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:26px 0 0;padding-top:20px;border-top:1px solid var(--line)}
 .case .term b{font-family:"Manrope",sans-serif;font-size:clamp(28px,2.8vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--blue)}
 .case .term span{color:var(--muted);font-size:15.5px}
+.lede-price{display:block;margin:10px 0 0;font-weight:700;color:#fff;text-wrap:balance}
+.asks{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;justify-content:inherit}
+.asks a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:999px;font-size:15.5px;font-weight:600;color:inherit;text-decoration:none;opacity:.85}
+.asks a:hover,.asks a:focus-visible{opacity:1}
 .case-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .case-links .btn{min-height:48px;font-size:15.5px;padding:0 22px}
 .st-dark{background:var(--text);color:var(--bg)}
@@ -605,7 +611,7 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
       <p class="status"><i></i>Беру новые проекты</p>
       <h1 id="hero-title"><span class="ln"><span>Делаю то, что другим</span></span><span class="ln"><span>кажется невозможным.</span></span><span class="ln"><span>Быстро.</span></span></h1>
       <div class="stage-side">
-        <p class="lede">Четыре сайта ниже собраны вживую меньше чем за час: 90 правок подряд, без шаблонов и конструкторов. Откройте любой и попробуйте сами.</p>
+        <p class="lede">Четыре сайта ниже собраны вживую меньше чем за час: 90 правок подряд, без шаблонов и конструкторов. Откройте любой и попробуйте сами. <b class="lede-price">Лендинг от 12 000 ₽ за 3-5 дней, расчёт в Excel или презентация от 1 500 ₽.</b></p>
         <div class="actions">
           <a class="btn st-main" href="#works">Все работы</a>
           <a class="btn st-ghost" href="#contact">Обсудить задачу</a>
@@ -657,17 +663,30 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
         <h2 id="cases-title">Избранные проекты</h2>
         <p>Задача, решение и реальный срок. Все остальные работы ниже, в разделе <a href="#works">«Работы»</a>.</p>
       </div>
-      <article class="case" id="case-yt">
-        <div class="case-media"><div class="m-stack"><img class="m-a" src="img/flow/f-yt-11.webp" width="1280" height="720" alt="Превью: было 4000+ магазинов, закрыто" loading="lazy" decoding="async"><img class="m-b" src="img/flow/f-yt-13.webp" width="1280" height="720" alt="Превью: 105 млрд и банкротство" loading="lazy" decoding="async"></div></div>
+      <article class="case" id="case-sverka">
+        <div class="case-media"><div class="m-stack"><img class="m-a" src="img/sverka-itog.jpg" width="1600" height="1000" alt="Итог сверки: сколько позиций без отклонений и что можно брать без проверки" loading="lazy" decoding="async"><img class="m-b" src="img/sverka-problems.jpg" width="1440" height="900" alt="Список ошибок выгрузки с приоритетом и подсказкой" loading="lazy" decoding="async"></div></div>
         <div class="case-text">
-          <p class="who">Деловой канал</p>
-          <h3>Превью для YouTube</h3>
+          <p class="who">Реальная работа, данные обезличены</p>
+          <h3>Сверка Revit и Larix для инженера</h3>
           <dl>
-            <div><dt>Задача</dt><dd>Ролик о банкротстве крупной сети: превью должно цеплять в ленте и читаться на экране телефона.</dd></div>
-            <div><dt>Что сделали</dt><dd>Варианты на реальных фото Pexels: заголовок в 2-4 слова, контраст под маленький экран, разные сюжеты для теста.</dd></div>
+            <div><dt>Задача</dt><dd>Понять, каким объёмам из сметной программы можно верить, до того как заявка на материалы уйдёт поставщику.</dd></div>
+            <div><dt>Что сделал</dt><dd>Интерактивный отчёт по вентиляции: расхождения, причины ошибок в правилах выгрузки и черновик заявки на недостающее.</dd></div>
           </dl>
-          <p class="term"><b>Один вечер</b><span>16 вариантов превью</span></p>
-          <div class="case-links"><a class="btn st-dark" href="#contact">Обсудить превью</a></div>
+          <p class="term"><b>48 из 69</b><span>позиций без отклонений после исправлений, было 44</span></p>
+          <div class="case-links"><a class="btn st-dark" href="#w-sverka">Смотреть кейс</a></div>
+        </div>
+      </article>
+      <article class="case" id="case-avto">
+        <div class="case-media"><div class="m-stack"><img class="m-a" src="img/avto-sales.jpg" width="1440" height="850" alt="Лист «Продажи»: прибыль и маржа по каждой сделке" loading="lazy" decoding="async"><img class="m-b" src="img/avto-summary.jpg" width="1600" height="1066" alt="Лист «Сводка»: прибыль, остаток денег, итоги по товарам" loading="lazy" decoding="async"></div></div>
+        <div class="case-text">
+          <p class="who">Реальная работа, цифры в примере условные</p>
+          <h3>Учёт для продавцов автозапчастей</h3>
+          <dl>
+            <div><dt>Задача</dt><dd>Два партнёра возят фары и рули партиями. Нужно видеть, что в пути, что на складе, сколько заработали и кто сколько вложил.</dd></div>
+            <div><dt>Что сделал</dt><dd>Таблица на формулах: выбрали партию, и себестоимость, прибыль и маржа считаются сами. Перенёс в Google Таблицы для обоих.</dd></div>
+          </dl>
+          <p class="term"><b>Один день</b><span>три версии по правкам владельцев</span></p>
+          <div class="case-links"><a class="btn st-dark" href="uchet-avtozapchastei-demo.xlsx" download>Скачать демо, .xlsx</a></div>
         </div>
       </article>
       <article class="case" id="case-cards">
@@ -677,10 +696,23 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
           <h3>Карточки для WB и Ozon</h3>
           <dl>
             <div><dt>Задача</dt><dd>Карточка должна продать товар за секунду, пока покупатель листает ленту.</dd></div>
-            <div><dt>Что сделали</dt><dd>Товар крупно, свет и мягкие тени как в студии, две-три выгоды без мелкого текста. Чужие логотипы убраны, этикетки свои.</dd></div>
+            <div><dt>Что сделал</dt><dd>Товар крупно, свет и мягкие тени как в студии, две-три выгоды без мелкого текста. Чужие логотипы убраны, этикетки свои.</dd></div>
           </dl>
           <p class="term"><b>Один вечер</b><span>три набора: украшения, керамика, кофе</span></p>
           <div class="case-links"><a class="btn st-dark" href="#w-cards">Все 12 наборов</a></div>
+        </div>
+      </article>
+      <article class="case" id="case-yt">
+        <div class="case-media"><div class="m-stack"><img class="m-a" src="img/flow/f-yt-11.webp" width="1280" height="720" alt="Превью: было 4000+ магазинов, закрыто" loading="lazy" decoding="async"><img class="m-b" src="img/flow/f-yt-13.webp" width="1280" height="720" alt="Превью: 105 млрд и банкротство" loading="lazy" decoding="async"></div></div>
+        <div class="case-text">
+          <p class="who">Деловой канал</p>
+          <h3>Превью для YouTube</h3>
+          <dl>
+            <div><dt>Задача</dt><dd>Ролик о банкротстве крупной сети: превью должно цеплять в ленте и читаться на экране телефона.</dd></div>
+            <div><dt>Что сделал</dt><dd>Варианты на реальных фото Pexels: заголовок в 2-4 слова, контраст под маленький экран, разные сюжеты для теста.</dd></div>
+          </dl>
+          <p class="term"><b>Один вечер</b><span>16 вариантов превью</span></p>
+          <div class="case-links"><a class="btn st-dark" href="#contact">Обсудить превью</a></div>
         </div>
       </article>
     </div>
@@ -1383,7 +1415,7 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
             <li>рерайт с уникальностью от 95% по text.ru, скриншот проверки прикладываю;</li>
             <li>статьи, описания товаров, тексты для сайтов и постов; учебные работы не беру.</li>
           </ul>
-          <p class="res">Первую 1 000 знаков правлю бесплатно, чтобы вы оценили результат до оплаты.</p>
+          <p class="res">Первые 1 000 знаков правлю бесплатно, чтобы вы оценили результат до оплаты.</p>
         </div>
       </article>
 
@@ -1466,7 +1498,7 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
           <div class="stat rv"><b data-count="4">4</b><span>года учился по гранту ректора</span></div>
           <div class="stat rv" style="--d:.08s"><b data-count="2" data-suf="×">2×</b><span>чемпион Москвы и области по дзюдо</span></div>
           <div class="stat rv" style="--d:.16s"><b data-count="6">6</b><span>лет в борьбе: дисциплина и упорство</span></div>
-          <div class="stat rv" style="--d:.24s"><b data-count="6">6</b><span>направлений, в которых беру задачу целиком</span></div>
+          <div class="stat rv" style="--d:.24s"><b data-count="8">8</b><span>направлений, в которых беру задачу целиком</span></div>
         </div>
       </div>
     </div>
@@ -1477,6 +1509,11 @@ dialog img{max-width:min(94vw,1400px);max-height:84vh;width:auto;height:auto;mar
       <h2 class="rv">Расскажите о задаче, а я предложу решение</h2>
       <p class="sub rv" style="--d:.1s">Напишите, что нужно сделать и к какой дате. Отвечу, назову цену и срок. Если удобнее через биржу с безопасной сделкой, я есть на Kwork и Freelance.ru.</p>
       <a class="btn btn-main mag rv" style="--d:.15s" href="https://t.me/egorbrodilo" target="_blank" rel="noopener">Написать в Telegram</a>
+      <div class="asks rv" style="--d:.2s">
+        <a href="https://t.me/egorbrodilo?text=%D0%95%D0%B3%D0%BE%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%81%D0%B0%D0%B9%D1%82.%20%D0%A7%D0%B5%D0%BC%20%D0%B7%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC%D1%81%D1%8F%3A%20" target="_blank" rel="noopener">Нужен сайт</a>
+        <a href="https://t.me/egorbrodilo?text=%D0%95%D0%B3%D0%BE%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%B8%D0%BB%D0%B8%20%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D0%BE%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%3A%20" target="_blank" rel="noopener">Нужен расчёт или таблица</a>
+        <a href="https://t.me/egorbrodilo?text=%D0%95%D0%B3%D0%BE%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.%20%D0%A2%D0%B5%D0%BC%D0%B0%20%D0%B8%20%D1%87%D0%B8%D1%81%D0%BB%D0%BE%20%D1%81%D0%BB%D0%B0%D0%B9%D0%B4%D0%BE%D0%B2%3A%20" target="_blank" rel="noopener">Нужна презентация</a>
+      </div>
       <ul class="clist">
         <li class="rv"><a href="https://t.me/egorbrodilo" target="_blank" rel="noopener"><small>Telegram</small><b>@egorbrodilo</b></a></li>
         <li class="rv" style="--d:.06s"><a href="tel:+79150628964"><small>Телефон</small><b>8 915 062-89-64</b></a></li>
